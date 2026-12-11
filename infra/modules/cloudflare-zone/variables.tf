@@ -77,9 +77,10 @@ variable "blocked_paths" {
 }
 
 variable "rate_limit" {
-  description = "Rate limiting per IP på stiene i listen (felles grense). null for ingen."
+  description = "Rate limiting per IP på stiene i paths og stiene som starter med path_prefixes (felles grense). null for ingen."
   type = object({
     paths           = list(string)
+    path_prefixes   = optional(list(string), [])
     description     = optional(string, "Rate limiting per IP")
     requests        = number
     period_seconds  = number

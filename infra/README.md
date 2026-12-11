@@ -33,6 +33,10 @@ infra/
   endre sonen og skrive state. Begge miljøene tillater bare `main`, så ingen branch eller pull request får nøklene,
   passfrasen eller `ALERT_EMAIL`. Prisen er at planen ikke vises på pull requests, bare i kjøringen etter merge,
   før apply godkjennes.
+- **Én rate limiting-regel for hele sonen.** Gratisplanen gir én regel, bare feltet Path, telling per IP og 10 sekunder.
+  Regelen dekker derfor både `/api/status` og `/api/csp` her og det åpne API-et til flyloggen på
+  `flights.hofstad.net` (`/api/mcp` og alt under `/api/v1/`, se hofstadnet/flights), med felles teller. Stier med
+  variabel del står i `path_prefixes`.
 
 ## Flyt
 

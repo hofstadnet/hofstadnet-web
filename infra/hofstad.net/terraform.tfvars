@@ -59,9 +59,12 @@ blocked_paths = {
   starts_with = ["/wp-admin", "/wp-includes", "/wp-json", "/.env", "/.git"]
 }
 
+# Regelen gjelder hele sonen, også flights.hofstad.net: /api/mcp og /api/v1/... er det åpne API-et til flyloggen
+# (hofstadnet/flights), som Access slipper gjennom til Workeren. Gratisplanen har bare én regel, så den deles.
 rate_limit = {
-  paths           = ["/api/status", "/api/csp"]
-  description     = "Begrens /api/status og /api/csp per IP"
+  paths           = ["/api/status", "/api/csp", "/api/mcp"]
+  path_prefixes   = ["/api/v1/"]
+  description     = "Begrens /api/status, /api/csp og API-et til flyloggen per IP"
   requests        = 20
   period_seconds  = 10
   timeout_seconds = 10

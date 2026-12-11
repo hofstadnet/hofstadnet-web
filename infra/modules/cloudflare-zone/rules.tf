@@ -45,6 +45,15 @@ resource "cloudflare_ruleset" "waf" {
   }]
 }
 
+# Gratisplanen gir én regel og bare feltet Path, så alle stiene deler regelen og telleren. Eksakte stier står i
+# «paths», og stier med variabel del (f.eks. /api/v1/flights/<id>) i «path_prefixes».
+locals {
+  rate_limit_expression = var.rate_limit == null ? "" : join(" or ", concat(
+    length(var.rate_limit.paths) > 0 ? ["(http.request.uri.path in {${join(" ", [for p in var.rate_limit.paths : "\"${p}\""])}})"] : [],
+    [for p in var.rate_limit.path_prefixes : "starts_with(http.request.uri.path, \"${p}\")"],
+  ))
+}
+
 resource "cloudflare_ruleset" "rate_limit" {
   count = var.rate_limit == null ? 0 : 1
 
@@ -54,7 +63,7 @@ resource "cloudflare_ruleset" "rate_limit" {
   phase   = "http_ratelimit"
   rules = [{
     description = var.rate_limit.description
-    expression  = "(http.request.uri.path in {${join(" ", [for p in var.rate_limit.paths : "\"${p}\""])}})"
+    expression  = local.rate_limit_expression
     action      = "block"
     enabled     = true
     ratelimit = {

@@ -1,0 +1,27 @@
+---
+import Page from '../../layouts/Page.astro';
+import { t, urls, otherLang, type Lang } from '../../i18n';
+// Flylogg: offentlig side om flyloggen på flights.hofstad.net, med innlogging og lenke til personvernsiden for den.
+// Hjemmesiden til Google-appen for innloggingen. Teksten står i src/i18n/nb.ts og en.ts («flightLog») og skal si det
+// samme på begge språk.
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const text = t(lang).flightLog;
+const u = urls(lang);
+---
+<Page lang={lang} alternate={urls(otherLang(lang)).flightLog} translation title={text.title} description={text.description}>
+  <article class="post">
+    <h1>{text.title}</h1>
+    <p class="summary">{text.summary}</p>
+    <p><a class="cta" href="https://flights.hofstad.net/">{text.login}</a></p>
+    <p>{text.loginNote}</p>
+    {text.sections.map((s) => (
+      <>
+        <h2>{s.heading}</h2>
+        <p>{s.text}</p>
+      </>
+    ))}
+    <h2>{text.privacyHeading}</h2>
+    <p>{text.privacyText} <a href={u.flightLogPrivacy}>{text.privacyLink}</a></p>
+  </article>
+</Page>

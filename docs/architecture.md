@@ -100,6 +100,8 @@ Adresser:
 | `/stikkord/` og `/stikkord/<stikkord>/` | `/en/tags/` og `/en/tags/<stikkord>/` | Innlegg per stikkord. Stikkordene er ulike på hvert språk. |
 | `/sok/` | `/en/search/` | Søk uten JavaScript, brukt av 404-siden og søkefeltet i Google |
 | `/personvern/` | `/en/privacy/` | Hva siden samler inn |
+| `/flylogg/` | `/en/flylogg/` | Om Flylogg på flights.hofstad.net, med lenke til innloggingen. Hjemmesiden til Google-appen for innloggingen. |
+| `/flylogg/personvern/` | `/en/flylogg/privacy/` | Hva Flylogg lagrer, hvem som ser det og hvordan det slettes. Personvernsiden til Google-appen. |
 | `/rss.xml` | `/en/rss.xml` | RSS med hele innleggene |
 | `/404.html` | `/en/404.html` | Vises for ukjente adresser. Cloudflare leverer den nærmeste, så adresser under `/en/` får den engelske. Har `noindex` og ingen canonical. |
 | `/sitemap-index.xml` | | Nettstedskart for begge språk, med `lastmod` og lenker mellom språkversjonene |
@@ -187,6 +189,7 @@ konsekvenser og alternativene som ble vurdert.
 | [0004](decisions/0004-english-under-en.md) | Engelsk under `/en/`, med egen samling og uten videresending etter `Accept-Language` |
 | [0005](decisions/0005-no-forms-or-cookies.md) | Ingen skjemaer og ingen informasjonskapsler |
 | [0006](decisions/0006-logs-without-ip.md) | Logger uten IP og nettleserinfo |
+| [0007](decisions/0007-flylogg-pages.md) | Offentlige sider for Flylogg på hofstad.net |
 
 ### Videre utvikling
 

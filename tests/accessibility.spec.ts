@@ -96,6 +96,8 @@ const translations = [
   { nb: '/innlegg/clug-roadie-mtb-sykkelstativ/', en: '/en/posts/clug-roadie-mtb-sykkelstativ/' },
   { nb: '/omrade/luft/', en: '/en/area/air/' },
   { nb: '/personvern/', en: '/en/privacy/' },
+  { nb: '/flylogg/', en: '/en/flylogg/' },
+  { nb: '/flylogg/personvern/', en: '/en/flylogg/privacy/' },
 ];
 
 for (const pair of translations) {
@@ -180,6 +182,18 @@ test('CSP-rapporter tas imot uten å svare med innhold', async ({ request }) => 
 
   const get = await request.get('/api/csp');
   expect(get.status()).toBe(405);
+});
+
+// Flylogg-siden er hjemmesiden til Google-appen: knappen går til innloggingen, og personvernsiden er lenket på begge
+// språk.
+test('Flylogg-siden lenker til innloggingen og personvernsiden', async ({ page }) => {
+  for (const [home, privacy] of [['/flylogg/', '/flylogg/personvern/'], ['/en/flylogg/', '/en/flylogg/privacy/']]) {
+    await page.goto(home);
+    await expect(page.locator('a.cta')).toHaveAttribute('href', 'https://flights.hofstad.net/');
+    await page.locator(`main a[href="${privacy}"]`).click();
+    await expect(page).toHaveURL(privacy);
+    await expect(page.locator(`main a[href="${home}"]`)).toBeVisible();
+  }
 });
 
 // Sider uten eget bilde deles med standardbildet, med taglinjen på sidens språk

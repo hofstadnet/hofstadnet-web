@@ -149,7 +149,7 @@ npm run flight-stats -- "<mappe med IGC-filer>" --exclude "<navn>,<navn>"
 | `src/content/posts/` | Innleggene, én fil per innlegg |
 | `src/content/posts-en/` | Engelske versjoner av innleggene, med samme filnavn |
 | `src/content.config.ts` | Innholdsmodellen innleggene valideres mot |
-| `src/pages/` | Tynne ruter for forside, innlegg, arkiv, områder, stikkord, søk, RSS, personvern, Flylogg og 404, norsk på rot og engelsk i `src/pages/en/`. Filnavnene følger adressene. |
+| `src/pages/` | Tynne ruter for forside, innlegg, arkiv, områder, stikkord, søk, RSS, personvern og 404, norsk på rot og engelsk i `src/pages/en/`. Filnavnene følger adressene. |
 | `src/components/pages/` | Innholdet i hver side, felles for begge språk |
 | `src/components/`, `src/layouts/` | Byggeklossene sidene er satt sammen av |
 | `src/i18n/` | Tekster på norsk og engelsk (`src/i18n/nb.ts`, `src/i18n/en.ts`), adresser per språk (`src/i18n/urls.ts`) og tekstene til skriptene (`src/i18n/client.ts`) |

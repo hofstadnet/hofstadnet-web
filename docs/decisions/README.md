@@ -15,5 +15,6 @@ ble tatt, står i git-historikken.
 | [0004](0004-english-under-en.md) | Engelsk under `/en/`, med egen samling og uten videresending etter `Accept-Language` | Vedtatt |
 | [0005](0005-no-forms-or-cookies.md) | Ingen skjemaer og ingen informasjonskapsler | Vedtatt |
 | [0006](0006-logs-without-ip.md) | Logger uten IP og nettleserinfo | Vedtatt |
-| [0007](0007-flylogg-pages.md) | Offentlige sider for Flylogg på hofstad.net | Vedtatt |
+| [0007](0007-flylogg-pages.md) | Offentlige sider for Flylogg på hofstad.net | Erstattet av [0009](0009-flylogg-pages-in-flylogg.md) |
 | [0008](0008-no-pull-request-target.md) | Ingen `pull_request_target`, og automatisk merge av Dependabot på `pull_request` | Vedtatt |
+| [0009](0009-flylogg-pages-in-flylogg.md) | Sidene for Flylogg ligger i Flylogg | Vedtatt |

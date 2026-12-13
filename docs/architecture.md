@@ -187,8 +187,8 @@ konsekvenser og alternativene som ble vurdert.
 | [0004](decisions/0004-english-under-en.md) | Engelsk under `/en/`, med egen samling og uten videresending etter `Accept-Language` |
 | [0005](decisions/0005-no-forms-or-cookies.md) | Ingen skjemaer og ingen informasjonskapsler |
 | [0006](decisions/0006-logs-without-ip.md) | Logger uten IP og nettleserinfo |
-| [0007](decisions/0007-flylogg-pages.md) | Offentlige sider for Flylogg på hofstad.net (erstattet av 0008) |
-| [0008](decisions/0008-flylogg-pages-in-flylogg.md) | Sidene for Flylogg ligger i Flylogg |
+| [0007](decisions/0007-flylogg-pages.md) | Offentlige sider for Flylogg på hofstad.net (erstattet av 0009) |
+| [0009](decisions/0009-flylogg-pages-in-flylogg.md) | Sidene for Flylogg ligger i Flylogg |
 
 ### Videre utvikling
 

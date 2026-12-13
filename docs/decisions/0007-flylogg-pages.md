@@ -1,6 +1,6 @@
 # 0007: Offentlige sider for Flylogg på hofstad.net
 
-- **Status:** Erstattet av [0008](0008-flylogg-pages-in-flylogg.md)
+- **Status:** Erstattet av [0009](0009-flylogg-pages-in-flylogg.md)
 
 ## Bakgrunn
 Flylogg på flights.hofstad.net ligger bak Cloudflare Access, så ingenting der kan leses uten innlogging. Google krever

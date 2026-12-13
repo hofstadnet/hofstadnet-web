@@ -13,8 +13,8 @@ const areaSlugs = {
 type AreaId = keyof (typeof areaSlugs)['nb'];
 
 const sections = {
-  nb: { home: '/', posts: '/innlegg/', area: '/omrade/', tags: '/stikkord/', search: '/sok/', privacy: '/personvern/', flightLog: '/flylogg/', flightLogPrivacy: '/flylogg/personvern/', rss: '/rss.xml' },
-  en: { home: '/en/', posts: '/en/posts/', area: '/en/area/', tags: '/en/tags/', search: '/en/search/', privacy: '/en/privacy/', flightLog: '/en/flylogg/', flightLogPrivacy: '/en/flylogg/privacy/', rss: '/en/rss.xml' },
+  nb: { home: '/', posts: '/innlegg/', area: '/omrade/', tags: '/stikkord/', search: '/sok/', privacy: '/personvern/', rss: '/rss.xml' },
+  en: { home: '/en/', posts: '/en/posts/', area: '/en/area/', tags: '/en/tags/', search: '/en/search/', privacy: '/en/privacy/', rss: '/en/rss.xml' },
 } as const;
 
 /** Adressene for ett språk, per sidetype */
@@ -30,8 +30,6 @@ export function urls(lang: Lang) {
     tag: (id: string) => `${s.tags}${id}/`,
     search: s.search,
     privacy: s.privacy,
-    flightLog: s.flightLog,
-    flightLogPrivacy: s.flightLogPrivacy,
     rss: s.rss,
   };
 }
@@ -49,7 +47,7 @@ export function counterpart(path: string): { lang: Lang; path: string; kind: 'pa
   const to = otherLang(from);
   const a = sections[from];
   const b = urls(to);
-  for (const key of ['home', 'posts', 'tags', 'search', 'privacy', 'flightLog', 'flightLogPrivacy', 'rss'] as const) {
+  for (const key of ['home', 'posts', 'tags', 'search', 'privacy', 'rss'] as const) {
     if (path === a[key]) return { lang: to, path: b[key], kind: 'page' };
   }
   if (path.startsWith(a.posts)) return { lang: to, path: b.post(path.slice(a.posts.length, -1)), kind: 'post' };

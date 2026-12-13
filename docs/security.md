@@ -136,6 +136,8 @@ krever godkjenning. Repoet har ingen secrets.
   og major-versjoner merges manuelt.
 - Arbeidsflyter har bare lesetilgang som utgangspunkt og `persist-credentials: false`. Jobber som trenger mer, ber om
   det selv.
+- Ingen arbeidsflyt bruker `pull_request_target`, som GitHub blokkerer i offentlige repoer. Automatisk merge av
+  Dependabot kjører på `pull_request` ([0008](decisions/0008-no-pull-request-target.md)).
 - Secret scanning med push protection, Dependabot-varsler og sikkerhetsoppdateringer er slått på.
 - `.gitleaks.toml` unntar tokenet til Cloudflare Web Analytics, som er offentlig og står i HTML-en, så en kjøring
   av gitleaks på repoet ikke gir falske treff.

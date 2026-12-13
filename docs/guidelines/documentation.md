@@ -23,6 +23,7 @@ Dokumentasjonen beskriver hvordan siden er nå. Den oppdateres i samme pull requ
 | `.github/workflows/`, tester, grenser i Lighthouse, overvåking, varsler, fremgangsmåter | `docs/operations.md` |
 | `infra/` | `infra/README.md`, og sonebeskrivelsen i `docs/security.md` |
 | Hva siden samler inn eller sender til andre | Personvernsiden på begge språk («privacy» i `src/i18n/nb.ts` og `src/i18n/en.ts`) |
+| Hva Flylogg (flights.hofstad.net) lagrer eller sender til andre | Personvernsiden for Flylogg på begge språk («flightLogPrivacy» i `src/i18n/nb.ts` og `src/i18n/en.ts`) |
 | Regler for hvordan arbeid gjøres | `docs/guidelines/`, og lenken i `AGENTS.md` |
 
 En ny arbeidsflyt må inn i tabellen i `docs/operations.md`, ellers stopper kontrollen.

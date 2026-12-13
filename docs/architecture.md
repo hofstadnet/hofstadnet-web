@@ -190,6 +190,7 @@ konsekvenser og alternativene som ble vurdert.
 | [0005](decisions/0005-no-forms-or-cookies.md) | Ingen skjemaer og ingen informasjonskapsler |
 | [0006](decisions/0006-logs-without-ip.md) | Logger uten IP og nettleserinfo |
 | [0007](decisions/0007-flylogg-pages.md) | Offentlige sider for Flylogg på hofstad.net |
+| [0008](decisions/0008-no-pull-request-target.md) | Ingen `pull_request_target`, og automatisk merge av Dependabot på `pull_request` |
 
 ### Videre utvikling
 

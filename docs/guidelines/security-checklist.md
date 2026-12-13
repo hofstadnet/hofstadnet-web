@@ -28,7 +28,9 @@ Gå gjennom punktene som gjelder endringen, før pull requesten lages. Bakgrunne
 - [ ] Nye actions er låst til commit-SHA, med versjonen i en kommentar.
 - [ ] `permissions` er `contents: read` eller `{}` på toppnivå. Jobber som trenger mer, ber om det selv, med en
       kommentar om hvorfor.
-- [ ] `pull_request_target` brukes bare uten checkout, så arbeidsflyten aldri kjører kode fra PR-en.
+- [ ] Ingen `pull_request_target`. GitHub blokkerer hendelsen i offentlige repoer
+      ([0008](../decisions/0008-no-pull-request-target.md)). Jobber som trenger skrivetilgang i PR-er fra Dependabot,
+      bruker `pull_request` og ber om tilgangen med `permissions`.
 - [ ] `actions/checkout` har `persist-credentials: false`.
 - [ ] Verdier fra hendelser (titler, branch-navn, kommentarer) brukes via `env`, aldri direkte i `run`.
 - [ ] Nye jobbnavn som skal være påkrevde, er lagt inn i regelsettet for `main`.

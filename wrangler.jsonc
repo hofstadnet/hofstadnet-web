@@ -4,7 +4,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hofstadnet-web",
   "compatibility_date": "2026-11-21",
+  // Kall til hofstad.net fra overvåkingen går gjennom den offentlige adressen, med regler og videresendinger
+  "compatibility_flags": ["global_fetch_strictly_public"],
   "main": "./worker/index.js",
+  // Overvåkingen hvert 5. minutt (worker/monitor.js)
+  "triggers": { "crons": ["*/5 * * * *"] },
   "assets": {
     // Den ferdig bygde siden. _headers og _redirects i denne mappen leses av Cloudflare.
     "directory": "./dist",

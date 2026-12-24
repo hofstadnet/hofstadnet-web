@@ -70,6 +70,9 @@ flowchart LR
     expiry["Utløp<br/>domene, tokens og nøkler"]
   end
   status["hofstadnet/status<br/>Upptime, satt til hvert 5. minutt"]
+  cron["Workeren hvert 5. minutt<br/>worker/monitor.js"]
+  cron -->|"sjekker"| site
+  cron -->|"e-post ved feil"| mail["Eieren"]
   health -->|"sjekker"| site
   weekly -->|"sjekker"| site
   status -->|"sjekker"| site
@@ -118,6 +121,9 @@ hofstad.net og www.hofstad.net. `workers_dev` er slått av. Forhåndsvisninger a
   `src/lib/livetrack-status.js`. Ukjente svar logges, og siden viser da en nøytral tekst.
 - **`POST /api/csp`** tar imot rapporter når nettleseren stopper noe på grunn av Content-Security-Policy eller
   Trusted Types (`worker/csp-report.js`). Se [security.md](security.md#rapporter-om-brudd).
+
+Hvert 5. minutt sjekker Workeren siden gjennom den offentlige adressen (`worker/monitor.js`, Cron Trigger) og logger feil,
+som Cloudflare varsler på e-post ([beslutning 0010](decisions/0010-monitoring-from-cloudflare.md)).
 
 Workeren har ingen hemmeligheter og tar ingen parametere. Begge adressene har rate limiting i Cloudflare. Hvert kall
 gir én logglinje uten personopplysninger (se [security.md](security.md#logger)).

@@ -54,6 +54,7 @@ Workers Logs inneholder bare linjene Workeren skriver selv, og ingen personopply
 | Linje | Eksempel |
 |---|---|
 | Én linje per kall til `/api/` (`console.log`) | `api path=/api/status status=200 result=not-live cache=hit`, `api path=/api/csp status=204 reports=1` |
+| Overvåkingen hvert 5. minutt (`console.log`, eller `console.error` ved feil) | `monitor result=ok`, `monitor check=forside result=status-503` |
 | Brudd på CSP og Trusted Types (`console.error`) | Se [Rapporter om brudd](#rapporter-om-brudd) |
 | Ukjent svar fra LiveTrack24 (`console.warn`) | `LiveTrack24: unknown-format (5120 tegn)`, `LiveTrack24: http-error 503`, `LiveTrack24: no-response TimeoutError`. Fast årsakskode og lengde, aldri innholdet i svaret |
 

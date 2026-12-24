@@ -6,6 +6,7 @@
 //  - ingen IP-adresse, nettleserinfo eller spørrestrenger lagres, bare side, direktiv og hvor det blokkerte kom fra
 //  - «sample» (utdrag av blokkert kode) lagres ikke, fordi det kan inneholde tekst fra siden eller skjemaer
 //  - maks 16 kB per forespørsel, også uten Content-Length (body.js), og maks 10 rapporter per forespørsel
+//  - like brudd i samme forespørsel logges én gang
 //  - brudd fra nettleserutvidelser og andre opphav enn siden selv ignoreres, de er ikke feil på siden
 //  - svaret er alltid 204 uten innhold, så endepunktet kan ikke brukes til å hente noe (svaret lages i index.js)
 
@@ -22,16 +23,23 @@ const DIRECTIVES = new Set([
   'require-trusted-types-for', 'trusted-types',
 ]);
 
-// Gjør en adresse om til opphav + sti (uten spørrestreng og fragment), eller et nøkkelord som «inline»
+// Det blokkerte kan være et nøkkelord i stedet for en adresse. Bare de kjente nøkkelordene logges.
+const KEYWORDS = new Set(['inline', 'eval', 'wasm-eval', 'self', 'trusted-types-policy', 'trusted-types-sink']);
+// Stiene på siden har bare disse tegnene. Andre stier logges som «/other».
+const PATH = /^\/[\w./-]{0,120}$/;
+
+// Gjør en adresse om til noe som kan logges: opphav og sti for siden selv, bare opphavet for andre nettsteder,
+// skjemaet for data:, blob: o.l., og kjente nøkkelord. Alt annet blir «other».
 function shorten(value) {
   if (typeof value !== 'string' || value === '') return undefined;
-  if (!/^[a-z][a-z0-9+.-]*:/i.test(value)) return value.slice(0, 40);
+  if (KEYWORDS.has(value)) return value;
   try {
     const u = new URL(value);
-    if (u.protocol === 'http:' || u.protocol === 'https:') return `${u.origin}${u.pathname}`.slice(0, 200);
-    return `${u.protocol}`;
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return /^[a-z-]{1,20}:$/.test(u.protocol) ? u.protocol : 'other';
+    if (!HOSTS.has(u.hostname)) return u.origin.slice(0, 100);
+    return u.origin + (PATH.test(u.pathname) ? u.pathname : '/other');
   } catch {
-    return undefined;
+    return 'other';
   }
 }
 
@@ -75,25 +83,25 @@ export async function handleCspReport(request) {
     return 0;
   }
 
-  let logged = 0;
+  const lines = new Set();
 
   for (const r of parseReports(data)) {
     if (!isFromSite(r.page)) continue;
     const source = shorten(r.source);
     // Utvidelser i nettleseren (chrome-extension:, moz-extension: …) er ikke feil på siden
     if (source && !/^https?:/.test(source) && source.endsWith(':')) continue;
-    console.error(JSON.stringify({
+    lines.add(JSON.stringify({
       type: 'csp-violation',
       page: shorten(r.page),
       // Eldre rapporter (violated-directive) kan ha verdiene etter navnet, f.eks. «img-src 'self'»
       directive: DIRECTIVES.has(String(r.directive ?? '').split(' ')[0]) ? String(r.directive).split(' ')[0] : 'other',
       blocked: shorten(r.blocked),
       source,
-      line: Number.isFinite(r.line) ? r.line : undefined,
-      column: Number.isFinite(r.column) ? r.column : undefined,
+      line: Number.isSafeInteger(r.line) ? r.line : undefined,
+      column: Number.isSafeInteger(r.column) ? r.column : undefined,
       disposition: r.disposition === 'report' ? 'report' : 'enforce',
     }));
-    logged += 1;
   }
-  return logged;
+  for (const line of lines) console.error(line);
+  return lines.size;
 }

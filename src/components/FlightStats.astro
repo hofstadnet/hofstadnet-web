@@ -19,6 +19,15 @@ const last = data.lastFlight;
 const num = (n: number, decimals = 0) => n.toLocaleString(text.locale, { maximumFractionDigits: decimals, minimumFractionDigits: decimals });
 const years = [...data.perYear].reverse();
 const maxHours = Math.max(...data.perYear.map((y) => y.hours));
+// Vinger med få turer samles på én linje, ellers fyller prøveturer det meste av listen.
+const MIN_WING_FLIGHTS = 10;
+const rare = data.wings.filter((w) => w.flights < MIN_WING_FLIGHTS);
+const wings = rare.length > 1
+  ? [
+      ...data.wings.filter((w) => w.flights >= MIN_WING_FLIGHTS),
+      { name: f.otherWings(rare.length), flights: rare.reduce((sum, w) => sum + w.flights, 0) },
+    ]
+  : data.wings;
 const firstYear = new Date(data.firstFlight).getFullYear();
 ---
 <section class="flight-stats" id={text.anchors.flightStats} aria-labelledby="flight-stats-title">
@@ -68,7 +77,7 @@ const firstYear = new Date(data.firstFlight).getFullYear();
 
   <h3 class="flight-stats-subtitle">{f.wings}</h3>
   <ul class="flight-stats-wings">
-    {data.wings.map((w) => <li><span>{w.name}</span> <span>{f.wingFlights(w.flights)}</span></li>)}
+    {wings.map((w) => <li><span>{w.name}</span> <span>{f.wingFlights(w.flights)}</span></li>)}
   </ul>
 
   <p class="flight-stats-links">

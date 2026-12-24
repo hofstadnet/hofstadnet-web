@@ -5,8 +5,8 @@ name: Helsesjekk
 # Workeren, med et ferskt tidspunkt og en kjent status. «unknown» er en trygg reserve på siden, men betyr at
 # LiveTrack24 ikke svarer eller har endret formatet. Den meldes først når den varer i minst to minutter. Åpner en issue (etikett «bug») når noe er galt, kommenterer når feilene endrer seg, og lukker issuen når
 # alt er i orden igjen. Kjøringen feiler så lenge noe er galt.
-# GitHub kan kjøre den litt sent, og slår av tidsplanen etter 60 dager uten commits i repoet (da sendes e-post; slå den
-# på igjen under Actions). Kjører ingen kode fra repoet og trenger ingen hemmeligheter.
+# GitHub kjører den ofte flere timer for sent (docs/operations.md), og slår av tidsplanen etter 60 dager uten commits i
+# repoet (da sendes e-post; slå den på igjen under Actions). Kjører ingen kode fra repoet og trenger ingen hemmeligheter.
 
 on:
   schedule:

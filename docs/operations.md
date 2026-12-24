@@ -90,8 +90,8 @@ Feiler jobben med «Flylogg svarte 401», er tokenet utløpt eller trukket tilba
 Innstillinger → API og MCP, legg det inn med `gh secret set FLYLOGG_TOKEN --env flight-stats`, og sett den nye datoen i
 utløpslisten i hofstadnet/operations.
 
-Reserven i `src/data/flight-stats.json` lages fra IGC-filer med `npm run flight-stats`
-(se [README](../README.md#flystatistikk)) og sjekkes inn i en PR.
+Reserven i `src/data/flight-stats.json` er en kopi av filen på utgivelsen, sjekket inn i en PR. Uten Flylogg kan den
+lages fra IGC-filer med `npm run flight-stats` (se [README](../README.md#flystatistikk)).
 
 ### Endre utseendet
 

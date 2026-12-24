@@ -129,6 +129,7 @@ export const nb = {
     date: 'Dato',
     wing: 'Vinge',
     wings: 'Vinger',
+    otherWings: (n: number) => `${n} andre vinger`,
     wingFlights: (n: number) => (n === 1 ? '1 tur' : `${n} turer`),
   },
   posts: { eyebrow: 'Blogg', title: 'Alle innlegg', description: 'Alle innlegg på Hofstad.NET, nyeste først.' },

@@ -123,6 +123,7 @@ export const en: Dictionary = {
     date: 'Date',
     wing: 'Wing',
     wings: 'Wings',
+    otherWings: (n) => `${n} other wings`,
     wingFlights: (n) => (n === 1 ? '1 flight' : `${n} flights`),
   },
   posts: { eyebrow: 'Blog', title: 'All posts', description: 'All posts on Hofstad.NET, newest first.' },

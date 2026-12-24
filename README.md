@@ -133,7 +133,8 @@ forklaringer blir engelske også i RSS. Eksempel: `src/content/posts-en/clug-roa
 
 Statistikken på «I lufta» og «Siste tur» på forsiden er summer fra Flylogg, som hentes hver mandag
 ([beslutning 0011](docs/decisions/0011-flight-totals-from-flylogg.md)). Tester, forhåndsvisninger og lokale bygg bruker
-`src/data/flight-stats.json`, som også er reserven. Den lages lokalt fra IGC-filer:
+`src/data/flight-stats.json`, som også er reserven, en kopi av de hentede tallene. Uten Flylogg kan den lages fra
+IGC-filer:
 
 ```bash
 npm run flight-stats -- "<mappe med IGC-filer>" --exclude "<navn>,<navn>"

@@ -41,6 +41,8 @@
   // som tar med IP-adresse, nettleserinfo og hele adressen.
   // traces: av, fordi sporingen tar med nettleserinfo (user_agent.original), hele adressen med spørrestreng (url.full)
   // og flere hoder fra forespørselen.
+  // issues: på for overvåkingen (worker/monitor.js), som kjører uten noen besøkende. Kall fra besøkende skal aldri lage en
+  // issue, fordi Cloudflare da lagrer nettleserinfo og land. De logger derfor aldri med console.error (worker/index.js).
   "observability": {
     "enabled": true,
     "logs": { "enabled": true, "invocation_logs": false, "head_sampling_rate": 1 },

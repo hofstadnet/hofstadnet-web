@@ -50,7 +50,10 @@ async function status(request, ctx) {
 
   const data = await fetchStatus(fetch);
   const response = json(data, 200, { 'Cache-Control': `public, max-age=${CACHE_SECONDS}` });
-  if (cache) ctx.waitUntil(cache.put(key, response.clone()));
+  if (cache) {
+    // Fanges her, fordi den går etter at svaret er sendt. Feiler den, hentes statusen på nytt ved neste kall.
+    ctx.waitUntil(cache.put(key, response.clone()).catch(() => console.warn('cache-put failed')));
+  }
   return { response, log: { result: data.status, cache: cache ? 'miss' : 'none' } };
 }
 
@@ -90,6 +93,17 @@ async function api(request, ctx, pathname) {
   return status(request, ctx);
 }
 
+// Uventet feil i koden. Et kall som ender med en feil, console.error eller en 5xx-kode, blir en «issue» i Workers
+// Observability, og der lagrer Cloudflare nettleserinfo og land for den besøkende. Derfor svarer Workeren som når
+// statusen er ukjent. Overvåkingen (monitor.js) ser det og varsler, uten opplysninger om noen besøkende.
+function failed(pathname) {
+  const noStore = { 'Cache-Control': 'no-store' };
+  const response = pathname === '/api/csp'
+    ? new Response(null, { status: 204, headers: noStore })
+    : json({ status: 'unknown', checked: new Date().toISOString() }, 200, noStore);
+  return { response, log: { result: 'failed' } };
+}
+
 const KNOWN = new Set(['/api/status', '/api/csp']);
 
 export default {
@@ -100,7 +114,13 @@ export default {
       if (isPreview(hostname)) {
         return json({ error: 'Finnes ikke i forhåndsvisningen' }, 404, { 'Cache-Control': 'no-store' });
       }
-      const { response, log } = await api(request, ctx, pathname);
+      let answer;
+      try {
+        answer = await api(request, ctx, pathname);
+      } catch {
+        answer = failed(pathname);
+      }
+      const { response, log } = answer;
       // Ukjente adresser logges som «other», så tekst fra adressen aldri havner i loggen
       console.log(logLine({ path: KNOWN.has(pathname) ? pathname : 'other', status: response.status, ...log }));
       return response;

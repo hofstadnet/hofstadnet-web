@@ -56,7 +56,7 @@ og CodeQL. Dermed må også Kvalitet være grønn før en Dependabot-oppdatering
 | Sikkerhetshoder, sertifikat, videresending fra www og `/api/status` | `health.yml`, satt til hver time | Issue (etikett «bug»), lukkes når alt er i orden |
 | Besøk og Core Web Vitals | Cloudflare Web Analytics | — |
 | Logger og feil i Workeren (én linje per kall, uten IP) | Workers & Pages → hofstadnet-web → Observability | E-post ved ny feiltype |
-| Brudd på CSP og Trusted Types hos besøkende | Workers Logs (`type: csp-violation`) | E-post ved ny feiltype |
+| Brudd på CSP og Trusted Types hos besøkende | Workers Logs (`type: csp-violation`) | — |
 | DDoS-angrep mot sonen | Cloudflare Notifications | E-post |
 | Nye sertifikater for hofstad.net | Sertifikatsjekken i hofstadnet/operations, daglig | Issue i `hofstadnet/operations` |
 | Avvik mellom Cloudflare og `infra/` | `infra.yml`, mandager | Issue |
@@ -141,7 +141,9 @@ Infrastruktur → Run workflow på `main`, og apply godkjennes.
    `hofstadnet-tofu-state` med de samme kommandoene og `--env cloudflare`.
 3. Kjør Infrastruktur → Run workflow. Planen skal vise «No changes».
 
-### Når et CSP-varsel kommer
+### Se etter brudd på CSP
+
+Bruddene gir ikke varsel (se [security.md](security.md#logger)). Se etter dem når utseende, skript eller hoder er endret.
 
 Søk etter `csp-violation` i Workers Logs. `directive` viser hvilken regel som slo inn, og `source` og `line` hvor.
 `blocked: trusted-types-sink` betyr at et skript har prøvd å sette inn HTML som tekst.

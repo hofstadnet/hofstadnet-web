@@ -1,6 +1,6 @@
 // POST /api/csp tar imot rapporter fra nettleseren når Content-Security-Policy eller Trusted Types stopper noe
-// (se report-uri/report-to i public/_headers). Rapportene skrives til Workers Logs med console.error, så en ny type
-// brudd blir en «issue» i Workers Observability og gir e-postvarsel.
+// (se report-uri/report-to i public/_headers). Rapportene skrives til Workers Logs med console.warn. console.error
+// ville laget en «issue» i Workers Observability, og der lagrer Cloudflare nettleserinfo og land for kallet.
 //
 // Personvern og angrepsflate:
 //  - ingen IP-adresse, nettleserinfo eller spørrestrenger lagres, bare side, direktiv og hvor det blokkerte kom fra
@@ -102,6 +102,6 @@ export async function handleCspReport(request) {
       disposition: r.disposition === 'report' ? 'report' : 'enforce',
     }));
   }
-  for (const line of lines) console.error(line);
+  for (const line of lines) console.warn(line);
   return lines.size;
 }

@@ -36,7 +36,8 @@ Hodene ligger i `public/_headers` og følger med hver publisering. Workeren sett
 ### Rapporter om brudd
 
 CSP-en har `report-uri /api/csp` og `report-to csp` (`Reporting-Endpoints`), så nettlesere melder fra når noe blir
-stoppet. `worker/csp-report.js` logger side, direktiv, blokkert opphav og kildefil i Workers Logs med `console.error`, slik at en ny type brudd blir en «issue» og gir varsel på e-post.
+stoppet. `worker/csp-report.js` logger side, direktiv, blokkert opphav og kildefil i Workers Logs med
+`console.warn`. Bruddene gir ikke varsel, se [Logger](#logger).
 
 Alle kan sende til adressen, så bare kjente verdier logges: direktiver og nøkkelord fra en fast liste, stier bare for
 siden selv og bare med vanlige tegn, og bare opphavet for andre nettsteder. Resten blir `other`. Like brudd i samme
@@ -55,7 +56,7 @@ Workers Logs inneholder bare linjene Workeren skriver selv, og ingen personopply
 |---|---|
 | Én linje per kall til `/api/` (`console.log`) | `api path=/api/status status=200 result=not-live cache=hit`, `api path=/api/csp status=204 reports=1` |
 | Overvåkingen hvert 5. minutt (`console.log`, eller `console.error` ved feil) | `monitor result=ok`, `monitor check=forside result=status-503` |
-| Brudd på CSP og Trusted Types (`console.error`) | Se [Rapporter om brudd](#rapporter-om-brudd) |
+| Brudd på CSP og Trusted Types (`console.warn`) | Se [Rapporter om brudd](#rapporter-om-brudd) |
 | Ukjent svar fra LiveTrack24 (`console.warn`) | `LiveTrack24: unknown-format (5120 tegn)`, `LiveTrack24: http-error 503`, `LiveTrack24: no-response TimeoutError`. Fast årsakskode og lengde, aldri innholdet i svaret |
 
 - Linjen per kall har bare faste verdier fra koden: adressen, statuskoden, resultatet, mellomlageret og antall
@@ -65,6 +66,11 @@ Workers Logs inneholder bare linjene Workeren skriver selv, og ingen personopply
   nettleserinfo og hele adressen.
 - Sporing (`traces`) er slått av, fordi Cloudflare tar med nettleserinfo (`user_agent.original`), hele adressen med
   spørrestreng (`url.full`) og hoder som `accept-language` i sporene.
+- **Issues** (feilgrupperingen i Workers Observability) lagrer nettleserinfo (`user-agent`) og land (`cf-ipcountry`) for
+  kall fra besøkende som ender med `console.error`, en feil i koden eller en 5xx-kode. Kall til `/api/` gjør derfor ingen
+  av delene: uventede feil fanges, og svaret er «unknown» eller 204. Bare overvåkingen bruker `console.error`, og den
+  kjører uten noen besøkende. Stopper Cloudflare selv et kall, for eksempel ved for høyt minnebruk, kan det likevel bli
+  en issue. Detaljene slettes etter 7 dager.
 - Loggene lagres hos Cloudflare i inntil 7 dager (gratisplanen).
 
 ## Cloudflare-sonen

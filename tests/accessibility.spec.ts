@@ -46,6 +46,20 @@ for (const path of pages) {
   }
 }
 
+// Breddene mellom 320 og 1280 px: vanlige telefoner, og rundt bruddpunktene i stilarkene (350, 460, 620 og 900 px)
+for (const path of ['/', '/en/', '/omrade/luft/', '/en/area/air/', '/innlegg/clug-roadie-mtb-sykkelstativ/']) {
+  test(`${path} får plass på alle skjermbredder`, async ({ page }) => {
+    await page.goto(path);
+    const tooWide: string[] = [];
+    for (const width of [320, 350, 351, 360, 375, 390, 402, 412, 430, 440, 460, 461, 480, 540, 620, 621, 768, 900, 901, 1024]) {
+      await page.setViewportSize({ width, height: 844 });
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      if (extra > 0) tooWide.push(`${width} px: ${extra} px for bred`);
+    }
+    expect(tooWide).toEqual([]);
+  });
+}
+
 // Søket og galleriet bygger elementer med JavaScript. Kjør dem med de samme hodene som i drift, så brudd på
 // Trusted Types eller CSP (f.eks. innerHTML eller en ny Worker-adresse) blir oppdaget her og ikke av besøkende.
 test('søk og galleri virker under Trusted Types', async ({ page }) => {

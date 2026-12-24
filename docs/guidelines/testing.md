@@ -11,7 +11,7 @@ det er satt opp i hofstad.net. Arbeidsflytene og grensene er beskrevet i [docs/o
 | Enhetstester | `tests/unit/`: tolkingen av LiveTrack24, IGC-analysen for flystatistikken, og logglinjene og størrelsesgrensen i Workeren | `npm run test:unit` |
 | Statisk kontroll | `astro check` (typer og innholdsmodell), `tofu validate`, zizmor | `npm run build` |
 | Bygg-kontroller | Ingen innebygd kode, gyldig `security.txt`, dokumentasjonen | `node scripts/check-csp.mjs`, `node scripts/check-security-txt.mjs`, `node scripts/check-docs.mjs` |
-| Ende-til-ende og tilgjengelighet | `tests/accessibility.spec.ts`: alle sider i nettstedskartet, mørk og lys, 320 og 1280 px, CSP-brudd og JavaScript-feil, søk, galleri og `/api/csp` | `npm run test:e2e` |
+| Ende-til-ende og tilgjengelighet | `tests/accessibility.spec.ts`: alle sider i nettstedskartet, mørk og lys, 320 og 1280 px, hovedsidene på alle bredder mellom, CSP-brudd og JavaScript-feil, søk, galleri og `/api/csp` | `npm run test:e2e` |
 | Visuelle tester | `tests/visual.spec.ts` og `tests/screenshots/` (bare Linux) | `npm run test:e2e` i CI |
 | Ytelse | `lighthouserc.json` med poenggrenser og ytelsesbudsjett | `npm run test:lighthouse` |
 | Infrastruktur | Planen på pull requesten | `infra.yml` |

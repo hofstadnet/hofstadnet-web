@@ -128,7 +128,8 @@ krever godkjenning. Repoet har ingen secrets.
 - Regelsettet på `main` krever pull request og grønne sjekker (`build`, `accessibility`, `lighthouse`,
   `dependency-review`, `workflow-security`), stopper ved CodeQL-funn med høy alvorlighet, og blokkerer force-push
   og sletting.
-- Actions er låst til commit-SHA. npm-pakker installeres fra låsefil med `npm ci --ignore-scripts`, og
+- Actions er låst til commit-SHA. npm-pakker installeres fra låsefil uten installasjonsskript, både i
+  arbeidsflytene (`npm ci --ignore-scripts`) og i Workers Builds og lokalt (`ignore-scripts` i `.npmrc`), og
   `npm audit signatures` stopper bygget hvis en pakke mangler gyldig signatur fra registeret. Svarer registeret med
   feil, prøves det tre ganger før bygget stopper.
 - Dependabot foreslår nye versjoner én gang i måneden, tidligst 7 dager etter utgivelse, og 30 dager for

@@ -1,16 +1,11 @@
 ---
 import Arrow from './Arrow.astro';
 import { MAP } from '../lib/livetrack-status.js';
-import flightStats from '../data/flight-stats.json';
-import { t, urls, type Lang } from '../i18n';
+import { t, type Lang } from '../i18n';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const text = t(lang);
 const s = text.status;
-// Siste loggførte tur med spor, fra flytallene (scripts/use-flight-stats.mjs)
-const lastFlight = flightStats.lastFlight;
-const firstYear = new Date(flightStats.firstFlight).getFullYear();
-const statsUrl = `${urls(lang).area('luft')}#${text.anchors.flightStats}`;
 // Flystatus: grønn prikk og «Sporing aktiv» når sporingen på LiveTrack24 er aktiv. Det er bare sporingen som
 // kan sjekkes, så både overskriften og teksten under handler om sporingen, og når statusen sist ble sjekket. role="status" gjør at
 // skjermlesere leser opp endringer.
@@ -23,15 +18,6 @@ const statsUrl = `${urls(lang).area('luft')}#${text.anchors.flightStats}`;
     <p class="now"><span class="dot" aria-hidden="true"></span><span data-status-text>{s.text}</span></p>
     <p data-status-detail>{s.detail}</p>
   </div>
-  {lastFlight && (
-    <dl class="last-flight" aria-label={s.lastFlight}>
-      <div><dt>{s.date}</dt><dd><time datetime={lastFlight.date}>{s.formatDate(lastFlight.date)}</time></dd></div>
-      <div><dt>{s.duration}</dt><dd>{s.formatDuration(lastFlight.minutes)}</dd></div>
-      <div><dt>{s.distance}</dt><dd>{lastFlight.trackKm.toLocaleString(text.locale, { maximumFractionDigits: 1 })} km</dd></div>
-      <div><dt>{s.highest}</dt><dd>{lastFlight.altitudeM.toLocaleString(text.locale)} m</dd></div>
-    </dl>
-  )}
-  <a class="alt stats" href={statsUrl}>{s.allFlights(flightStats.totals.flights.toLocaleString(text.locale), firstYear)}</a>
   <a class="go" href={MAP} target="_blank" rel="noopener">
     <span>{s.openMap}</span><span aria-hidden="true"><Arrow /></span>
   </a>
@@ -41,13 +27,3 @@ const statsUrl = `${urls(lang).area('luft')}#${text.anchors.flightStats}`;
 <script>
   import '../scripts/status.js';
 </script>
-
-<style>
-  /* Fire tall på én rad, mindre enn statusen over, så de ikke konkurrerer med den */
-  .last-flight { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 8px; }
-  .last-flight dt { font-size: 10px; letter-spacing: .06em; }
-  .status .stats { margin-top: 0; }
-  .last-flight dd { font-size: .95rem; font-weight: 600; white-space: nowrap; }
-  /* Smaleste skjermer: to og to, så datoen ikke går inn i flytiden */
-  @media (max-width: 350px) { .last-flight { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; } }
-</style>

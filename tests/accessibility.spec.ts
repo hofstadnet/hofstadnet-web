@@ -159,16 +159,6 @@ test('søket finner innlegg på språket til siden', async ({ page }) => {
   expect(await norwegian.evaluateAll((links) => links.every((a) => a.getAttribute('href')?.startsWith('/innlegg/')))).toBe(true);
 });
 
-// Fra statuskortet på forsiden skal veien til hele flystatistikken være ett trykk, på begge språk
-for (const [home, stats] of [['/', '/omrade/luft/#flystatistikk'], ['/en/', '/en/area/air/#flight-statistics']]) {
-  test(`statuskortet på ${home} lenker til flystatistikken`, async ({ page }) => {
-    await page.goto(home);
-    await page.locator('[data-flight-status] a.stats').click();
-    await expect(page).toHaveURL(stats);
-    await expect(page.locator('.flight-stats')).toBeInViewport();
-  });
-}
-
 // Et søk uten treff gir en vei videre, og den forsvinner når søket treffer
 test('søk uten treff lenker til alle innlegg', async ({ page }) => {
   await page.goto('/sok/?q=xyzxyz');

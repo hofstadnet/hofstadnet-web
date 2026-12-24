@@ -1,14 +1,14 @@
 # 0011: Flytall fra Flylogg, som summer
 
-- **Status:** Vedtatt
+- **Status:** Erstattet av [0012](0012-no-flight-statistics.md)
 
 ## Bakgrunn
 Flytallene ble regnet ut for hånd fra IGC-filer, og ble fort gamle. Flylogg har turene, også de som er ført uten spor.
 
 ## Beslutning
-`flight-stats.yml` henter egne turer fra og med 2020 hver mandag og regner ut summene. Filen legges på utgivelsen
-«flight-stats» i dette repoet. Når Workers Builds bygger `main`, hentes og kontrolleres filen
-(`scripts/use-flight-stats.mjs`). Andre bygg bruker `src/data/flight-stats.json`, som også er reserven.
+En ukentlig arbeidsflyt henter egne turer fra og med 2020 og regner ut summene. Filen legges på utgivelsen
+«flight-stats» i dette repoet. Når Workers Builds bygger `main`, hentes og kontrolleres filen. Andre bygg bruker en
+reserve i repoet.
 
 ## Konsekvenser
 - Tallene er høyst rundt en uke gamle, uten håndarbeid.

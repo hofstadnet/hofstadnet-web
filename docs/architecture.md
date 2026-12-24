@@ -99,7 +99,7 @@ Adresser:
 |---|---|---|
 | `/` | `/en/` | Forside med flystatus, lenker og nyeste innlegg |
 | `/innlegg/` og `/innlegg/<filnavn>/` | `/en/posts/` og `/en/posts/<filnavn>/` | Arkiv og innlegg. Samme filnavn på begge språk. |
-| `/omrade/<id>/` | `/en/area/<navn>/` | Innlegg per område. «I lufta» begynner med flystatistikken: totaler, siste tur, timer per år og vinger. Engelske navn: `air`, `nature`, `water`, `photo-video`, `screen`. |
+| `/omrade/<id>/` | `/en/area/<navn>/` | Innlegg per område. Engelske navn: `air`, `nature`, `water`, `photo-video`, `screen`. |
 | `/stikkord/` og `/stikkord/<stikkord>/` | `/en/tags/` og `/en/tags/<stikkord>/` | Innlegg per stikkord. Stikkordene er ulike på hvert språk. |
 | `/sok/` | `/en/search/` | Søk uten JavaScript, brukt av 404-siden og søkefeltet i Google |
 | `/personvern/` | `/en/privacy/` | Hva siden samler inn |
@@ -128,14 +128,10 @@ som Cloudflare varsler på e-post ([beslutning 0010](decisions/0010-monitoring-f
 Workeren har ingen hemmeligheter og tar ingen parametere. Begge adressene har rate limiting i Cloudflare. Hvert kall
 gir én logglinje uten personopplysninger (se [security.md](security.md#logger)).
 
-### Flystatus og flystatistikk
+### Flystatus
 
-- **Status nå:** forsiden henter `/api/status` og viser «Sporing aktiv» når sporingen hos LiveTrack24 er aktiv.
-  Live-kartet åpnes hos LiveTrack24 i ny fane. Besøkende kontakter ikke LiveTrack24 før de åpner kartet.
-- **Siste tur og statistikk:** statuskortet lenker til hele statistikken på siden for «I lufta»
-  (`/omrade/luft/#flystatistikk`). Tallene er summer fra Flylogg, hentet hver mandag og lagt inn når `main` bygges
-  ([beslutning 0011](decisions/0011-flight-totals-from-flylogg.md)). Reserven er `src/data/flight-stats.json`. Ingen av
-  filene inneholder spor eller koordinater.
+Forsiden henter `/api/status` og viser «Sporing aktiv» når sporingen hos LiveTrack24 er aktiv.
+Live-kartet åpnes hos LiveTrack24 i ny fane. Besøkende kontakter ikke LiveTrack24 før de åpner kartet.
 
 pgpilot.app brukes som vanlig lenke. Tjenesten har ikke noe offentlig API for live-status, og siden kan ikke bygges
 inn (`X-Frame-Options: DENY`).

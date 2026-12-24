@@ -8,7 +8,7 @@ det er satt opp i hofstad.net. Arbeidsflytene og grensene er beskrevet i [docs/o
 
 | Lag | Her | Kommando |
 |---|---|---|
-| Enhetstester | `tests/unit/`: tolkingen av LiveTrack24, IGC-analysen for flystatistikken, og logglinjene og størrelsesgrensen i Workeren | `npm run test:unit` |
+| Enhetstester | `tests/unit/`: tolkingen av LiveTrack24 og logglinjene og størrelsesgrensen i Workeren | `npm run test:unit` |
 | Statisk kontroll | `astro check` (typer og innholdsmodell), `tofu validate`, zizmor | `npm run build` |
 | Bygg-kontroller | Ingen innebygd kode, gyldig `security.txt`, dokumentasjonen | `node scripts/check-csp.mjs`, `node scripts/check-security-txt.mjs`, `node scripts/check-docs.mjs` |
 | Ende-til-ende og tilgjengelighet | `tests/accessibility.spec.ts`: alle sider i nettstedskartet, mørk og lys, 320 og 1280 px, hovedsidene på alle bredder mellom, CSP-brudd og JavaScript-feil, søk, galleri og `/api/csp` | `npm run test:e2e` |
@@ -33,4 +33,4 @@ Testene kjører mot det ferdige bygget med de samme sikkerhetshodene som i drift
       [docs/operations.md](../operations.md#endre-utseendet).
 - [ ] Ny logikk uten nettleser (for eksempel tolking i `src/lib/` eller utregning i `scripts/`) får enhetstester i
       `tests/unit/`, med Node sin testkjører og uten nettverk. Logikk som ligger inne i et skript, flyttes ut i en
-      modul med rene funksjoner (som `scripts/lib/igc.mjs`), så den kan testes.
+      modul med rene funksjoner (som `src/lib/livetrack-status.js`), så den kan testes.

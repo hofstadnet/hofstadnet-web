@@ -61,7 +61,7 @@ Workers Builds siden, og `infra.yml` oppdaterer Cloudflare-sonen etter godkjenni
 flowchart LR
   site["hofstad.net"]
   subgraph repo["hofstadnet/hofstadnet-web"]
-    health["Helsesjekk hver time<br/>hoder, sertifikat, www, /api/status"]
+    health["Helsesjekk, satt til hver time<br/>hoder, sertifikat, www, /api/status"]
     weekly["Mandager<br/>produksjonstester, avvik i infra, tokenutløp"]
   end
   subgraph ops["hofstadnet/operations, utenfor dette repoet"]
@@ -69,7 +69,7 @@ flowchart LR
     certs["Daglig sertifikatsjekk<br/>Certificate Transparency"]
     expiry["Utløp<br/>domene, tokens og nøkler"]
   end
-  status["hofstadnet/status<br/>Upptime hvert 5. minutt"]
+  status["hofstadnet/status<br/>Upptime, satt til hvert 5. minutt"]
   health -->|"sjekker"| site
   weekly -->|"sjekker"| site
   status -->|"sjekker"| site

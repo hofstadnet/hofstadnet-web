@@ -36,8 +36,11 @@ Hodene ligger i `public/_headers` og følger med hver publisering. Workeren sett
 ### Rapporter om brudd
 
 CSP-en har `report-uri /api/csp` og `report-to csp` (`Reporting-Endpoints`), så nettlesere melder fra når noe blir
-stoppet. `worker/csp-report.js` logger side, direktiv (bare kjente navn, ellers `other`), blokkert opphav og kildefil i Workers Logs med
-`console.error`, slik at en ny type brudd blir en «issue» og gir varsel på e-post.
+stoppet. `worker/csp-report.js` logger side, direktiv, blokkert opphav og kildefil i Workers Logs med `console.error`, slik at en ny type brudd blir en «issue» og gir varsel på e-post.
+
+Alle kan sende til adressen, så bare kjente verdier logges: direktiver og nøkkelord fra en fast liste, stier bare for
+siden selv og bare med vanlige tegn, og bare opphavet for andre nettsteder. Resten blir `other`. Like brudd i samme
+forespørsel logges én gang.
 
 Det lagres ikke IP, nettleserinfo, spørrestrenger, fragmenter eller kodeutdrag (`sample`). Rapporter fra
 nettleserutvidelser og andre nettsteder ignoreres. Maks 16 kB og 10 rapporter per forespørsel, og svaret er alltid
@@ -125,7 +128,8 @@ krever godkjenning. Repoet har ingen secrets.
 - Regelsettet på `main` krever pull request og grønne sjekker (`build`, `accessibility`, `lighthouse`,
   `dependency-review`, `workflow-security`), stopper ved CodeQL-funn med høy alvorlighet, og blokkerer force-push
   og sletting.
-- Actions er låst til commit-SHA. npm-pakker installeres fra låsefil med `npm ci --ignore-scripts`, og
+- Actions er låst til commit-SHA. npm-pakker installeres fra låsefil uten installasjonsskript, både i
+  arbeidsflytene (`npm ci --ignore-scripts`) og i Workers Builds og lokalt (`ignore-scripts` i `.npmrc`), og
   `npm audit signatures` stopper bygget hvis en pakke mangler gyldig signatur fra registeret. Svarer registeret med
   feil, prøves det tre ganger før bygget stopper.
 - Dependabot foreslår nye versjoner én gang i måneden, tidligst 7 dager etter utgivelse, og 30 dager for

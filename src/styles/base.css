@@ -114,9 +114,9 @@ html[data-status="air"] .status .dot { background: var(--orange); animation: pin
   header.top nav a.search-button { justify-content: center; min-width: 32px; min-height: 30px; padding: 0; margin-left: 2px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); }
   .hero header.top nav a.search-button { border-color: rgba(255, 255, 255, .4); color: #fff; }
 }
-/* Vanlige telefoner (360–400 px): logo og meny på én linje. «Lenker» skjules, fordi lenkene ligger rett under
-   flystatusen på forsiden. */
-@media (max-width: 400px) {
+/* Telefoner (til og med 460 px, også de store): logo og meny på én linje. «Lenker» skjules, fordi lenkene ligger rett
+   under flystatusen på forsiden, og menyen ellers blir bredere enn skjermen. */
+@media (max-width: 460px) {
   .top { column-gap: 6px; }
   .top > a img { height: 30px; }
   .top nav a.links-link { display: none; }

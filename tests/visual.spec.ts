@@ -35,8 +35,9 @@ async function ready(page: Page) {
   await page.evaluate(() => document.fonts.ready);
   // Bilder som lastes «lazy», hentes først når de er synlige. Rull gjennom siden så alle er med.
   await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
-    window.scrollTo(0, 0);
+    for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 40)); }
+    // «instant», fordi siden ellers ruller mykt og dekkfeltene kan havne feil i bildet.
+    window.scrollTo({ top: 0, behavior: 'instant' });
   });
   await page.waitForLoadState('networkidle');
 }

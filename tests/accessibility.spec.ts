@@ -46,6 +46,20 @@ for (const path of pages) {
   }
 }
 
+// Breddene mellom 320 og 1280 px: vanlige telefoner, og rundt bruddpunktene i stilarkene (350, 460, 620 og 900 px)
+for (const path of ['/', '/en/', '/omrade/luft/', '/en/area/air/', '/innlegg/clug-roadie-mtb-sykkelstativ/']) {
+  test(`${path} får plass på alle skjermbredder`, async ({ page }) => {
+    await page.goto(path);
+    const tooWide: string[] = [];
+    for (const width of [320, 350, 351, 360, 375, 390, 402, 412, 430, 440, 460, 461, 480, 540, 620, 621, 768, 900, 901, 1024]) {
+      await page.setViewportSize({ width, height: 844 });
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      if (extra > 0) tooWide.push(`${width} px: ${extra} px for bred`);
+    }
+    expect(tooWide).toEqual([]);
+  });
+}
+
 // Søket og galleriet bygger elementer med JavaScript. Kjør dem med de samme hodene som i drift, så brudd på
 // Trusted Types eller CSP (f.eks. innerHTML eller en ny Worker-adresse) blir oppdaget her og ikke av besøkende.
 test('søk og galleri virker under Trusted Types', async ({ page }) => {
@@ -143,6 +157,27 @@ test('søket finner innlegg på språket til siden', async ({ page }) => {
   const norwegian = page.locator('.search-results a');
   await expect(norwegian.first()).toHaveAttribute('href', /^\/innlegg\/clug-roadie-mtb-sykkelstativ\/$/);
   expect(await norwegian.evaluateAll((links) => links.every((a) => a.getAttribute('href')?.startsWith('/innlegg/')))).toBe(true);
+});
+
+// Fra statuskortet på forsiden skal veien til hele flystatistikken være ett trykk, på begge språk
+for (const [home, stats] of [['/', '/omrade/luft/#flystatistikk'], ['/en/', '/en/area/air/#flight-statistics']]) {
+  test(`statuskortet på ${home} lenker til flystatistikken`, async ({ page }) => {
+    await page.goto(home);
+    await page.locator('[data-flight-status] a.stats').click();
+    await expect(page).toHaveURL(stats);
+    await expect(page.locator('.flight-stats')).toBeInViewport();
+  });
+}
+
+// Et søk uten treff gir en vei videre, og den forsvinner når søket treffer
+test('søk uten treff lenker til alle innlegg', async ({ page }) => {
+  await page.goto('/sok/?q=xyzxyz');
+  const more = page.locator('[data-search-more]');
+  await expect(more.locator('a')).toHaveAttribute('href', '/innlegg/');
+  await expect(more).toBeVisible();
+  await page.locator('#search-input').fill('sykkel');
+  await expect(page.locator('.search-results a').first()).toBeVisible();
+  await expect(more).toBeHidden();
 });
 
 // Søkeknappen er en lenke med role="button" og skal åpnes med både Enter og Mellomrom, som en vanlig knapp

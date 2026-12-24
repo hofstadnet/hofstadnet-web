@@ -99,7 +99,7 @@ Adresser:
 |---|---|---|
 | `/` | `/en/` | Forside med flystatus, lenker og nyeste innlegg |
 | `/innlegg/` og `/innlegg/<filnavn>/` | `/en/posts/` og `/en/posts/<filnavn>/` | Arkiv og innlegg. Samme filnavn på begge språk. |
-| `/omrade/<id>/` | `/en/area/<navn>/` | Innlegg per område. «I lufta» har også flystatistikk. Engelske navn: `air`, `nature`, `water`, `photo-video`, `screen`. |
+| `/omrade/<id>/` | `/en/area/<navn>/` | Innlegg per område. «I lufta» begynner med flystatistikken: totaler, siste tur, timer per år og vinger. Engelske navn: `air`, `nature`, `water`, `photo-video`, `screen`. |
 | `/stikkord/` og `/stikkord/<stikkord>/` | `/en/tags/` og `/en/tags/<stikkord>/` | Innlegg per stikkord. Stikkordene er ulike på hvert språk. |
 | `/sok/` | `/en/search/` | Søk uten JavaScript, brukt av 404-siden og søkefeltet i Google |
 | `/personvern/` | `/en/privacy/` | Hva siden samler inn |
@@ -130,9 +130,11 @@ gir én logglinje uten personopplysninger (se [security.md](security.md#logger))
 
 ### Flystatus og flystatistikk
 
-- **Status nå:** forsiden henter `/api/status` og viser «I lufta nå» når sporingen hos LiveTrack24 er aktiv.
+- **Status nå:** forsiden henter `/api/status` og viser «Sporing aktiv» når sporingen hos LiveTrack24 er aktiv.
   Live-kartet åpnes hos LiveTrack24 i ny fane. Besøkende kontakter ikke LiveTrack24 før de åpner kartet.
-- **Siste tur og statistikk:** regnes ut lokalt fra IGC-filer med `npm run flight-stats` og lagres som summer i
+- **Siste tur og statistikk:** statuskortet lenker til hele statistikken på siden for «I lufta» 
+  (`/omrade/luft/#flystatistikk`). Tallene
+  regnes ut lokalt fra IGC-filer med `npm run flight-stats` og lagres som summer i
   `src/data/flight-stats.json`. Filen inneholder ingen spor eller koordinater.
 
 pgpilot.app brukes som vanlig lenke. Tjenesten har ikke noe offentlig API for live-status, og siden kan ikke bygges

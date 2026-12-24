@@ -49,8 +49,8 @@ og CodeQL. Dermed må også Kvalitet være grønn før en Dependabot-oppdatering
 
 | Hva | Hvor | Varsel |
 |---|---|---|
-| Oppetid for forsiden, `/api/status`, søket og RSS (de norske adressene) | status.hofstad.net, hvert 5. minutt | Issue i `hofstadnet/status` |
-| Sikkerhetshoder, sertifikat, videresending fra www og `/api/status` | `health.yml`, hver time | Issue (etikett «bug»), lukkes når alt er i orden |
+| Oppetid for forsiden, `/api/status`, søket og RSS (de norske adressene) | status.hofstad.net, satt til hvert 5. minutt | Issue i `hofstadnet/status` |
+| Sikkerhetshoder, sertifikat, videresending fra www og `/api/status` | `health.yml`, satt til hver time | Issue (etikett «bug»), lukkes når alt er i orden |
 | Besøk og Core Web Vitals | Cloudflare Web Analytics | — |
 | Logger og feil i Workeren (én linje per kall, uten IP) | Workers & Pages → hofstadnet-web → Observability | E-post ved ny feiltype |
 | Brudd på CSP og Trusted Types hos besøkende | Workers Logs (`type: csp-violation`) | E-post ved ny feiltype |
@@ -62,6 +62,11 @@ og CodeQL. Dermed må også Kvalitet være grønn før en Dependabot-oppdatering
 | Døde eksterne lenker | `link-check.yml`, mandager | Feilet kjøring |
 | Innstillinger i GitHub (regelsett, tilganger, miljøer, sikkerhet) | Revisjonen i hofstadnet/operations, mandager | Issue i `hofstadnet/operations` |
 | Utløp av domenet, tokens og nøkler | Varsler om utløp i hofstadnet/operations | Issue i `hofstadnet/operations` |
+
+GitHub kjører planlagte arbeidsflyter når det er ledig kapasitet, og hopper over kjøringer. Oppetidssjekken og
+helsesjekken går i praksis med flere timers mellomrom, oftest tre til åtte. Et kort avbrudd blir derfor ikke alltid
+oppdaget, og oppetiden på statussiden bygger på få målinger. Arbeidsflytene kan kjøres for hånd (Run workflow) for svar med
+en gang. Feil i Workeren varsles av Cloudflare uten denne forsinkelsen.
 
 Varsler fra Cloudflare går til adressen i secreten `ALERT_EMAIL`. Adressen står ikke i repoet.
 

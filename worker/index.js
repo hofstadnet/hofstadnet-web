@@ -66,6 +66,10 @@ export function logLine(fields) {
   return ['api', ...Object.entries(fields).filter(([, v]) => v !== undefined).map(([k, v]) => `${k}=${v}`)].join(' ');
 }
 
+// Forhåndsvisninger av pull requests ligger på workers.dev, utenfor WAF og rate limiting for hofstad.net. Der svarer
+// Workeren 404 på /api/ uten å logge, så ingen kan fylle loggen eller sende trafikk til LiveTrack24 den veien.
+const isPreview = (hostname) => hostname.endsWith('.workers.dev');
+
 async function api(request, ctx, pathname) {
   if (pathname === '/api/csp') {
     if (request.method !== 'POST') {
@@ -87,9 +91,12 @@ const KNOWN = new Set(['/api/status', '/api/csp']);
 
 export default {
   async fetch(request, env, ctx) {
-    const { pathname } = new URL(request.url);
+    const { pathname, hostname } = new URL(request.url);
 
     if (pathname.startsWith('/api/')) {
+      if (isPreview(hostname)) {
+        return json({ error: 'Finnes ikke i forhåndsvisningen' }, 404, { 'Cache-Control': 'no-store' });
+      }
       const { response, log } = await api(request, ctx, pathname);
       // Ukjente adresser logges som «other», så tekst fra adressen aldri havner i loggen
       console.log(logLine({ path: KNOWN.has(pathname) ? pathname : 'other', status: response.status, ...log }));

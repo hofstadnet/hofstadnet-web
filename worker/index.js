@@ -8,6 +8,8 @@
 //
 // POST /api/csp tar imot rapporter om brudd på Content-Security-Policy og Trusted Types (se csp-report.js).
 //
+// Hvert 5. minutt sjekker Workeren at siden svarer som den skal (se monitor.js).
+//
 // Minst mulig angrepsflate:
 //  - bare GET og HEAD på /api/status og bare POST på /api/csp, ingen parametere og ingen hemmeligheter
 //  - begge adressene har rate limiting per IP i Cloudflare (infra/hofstad.net/terraform.tfvars)
@@ -20,6 +22,7 @@
 // (invocation_logs) og sporing er slått av i wrangler.jsonc, fordi de tar med slike opplysninger.
 import { fetchStatus } from '../src/lib/livetrack-status.js';
 import { handleCspReport } from './csp-report.js';
+import { monitor } from './monitor.js';
 
 const CACHE_SECONDS = 60;
 
@@ -98,5 +101,9 @@ export default {
 
     // Alt annet er statiske filer
     return env.ASSETS.fetch(request);
+  },
+
+  async scheduled() {
+    await monitor(fetch);
   },
 };

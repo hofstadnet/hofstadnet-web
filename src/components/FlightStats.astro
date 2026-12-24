@@ -16,7 +16,7 @@ const years = [...data.perYear].reverse();
 const maxHours = Math.max(...data.perYear.map((y) => y.hours));
 const firstYear = new Date(data.firstFlight).getFullYear();
 ---
-<section class="flight-stats" aria-labelledby="flight-stats-title">
+<section class="flight-stats" id={text.anchors.flightStats} aria-labelledby="flight-stats-title">
   <p class="eyebrow">{f.eyebrow}</p>
   <h2 id="flight-stats-title">{f.title(firstYear)}</h2>
 
@@ -30,7 +30,7 @@ const firstYear = new Date(data.firstFlight).getFullYear();
   <h3 class="flight-stats-subtitle">{f.perYear}</h3>
   <table class="flight-stats-years">
     <thead>
-      <tr><th scope="col">{f.year}</th><th scope="col"><span class="sr">{f.bar}</span></th><th scope="col">{f.hoursColumn}</th><th scope="col">{f.flightsColumn}</th></tr>
+      <tr><th scope="col">{f.year}</th><td aria-hidden="true"></td><th scope="col">{f.hoursColumn}</th><th scope="col">{f.flightsColumn}</th></tr>
     </thead>
     <tbody>
       {years.map((y) => (
@@ -55,7 +55,7 @@ const firstYear = new Date(data.firstFlight).getFullYear();
 </section>
 
 <style>
-  .flight-stats { margin: 8px 0 40px; padding: 22px 22px 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); }
+  .flight-stats { scroll-margin-top: 16px; margin: 8px 0 40px; padding: 22px 22px 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); }
   .flight-stats h2 { margin: 0 0 16px; font: 700 1.6rem/1.15 var(--display); color: var(--ink); }
   .flight-stats-totals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 22px; }
   .flight-stats-totals div { border-top: 2px solid var(--rule); padding-top: 10px; }
@@ -71,7 +71,6 @@ const firstYear = new Date(data.firstFlight).getFullYear();
   .flight-stats-years td.bar { width: auto; text-align: left; }
   .bar svg { display: block; width: 100%; height: 10px; }
   .bar rect { fill: var(--icon); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .flight-stats-source { margin: 14px 0 0; font-size: 13.5px; color: var(--soft); }
   @media (max-width: 640px) {
     .flight-stats { padding: 18px 16px 14px; }

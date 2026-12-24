@@ -26,6 +26,6 @@ const image = await shareImage(posts);
   {posts.length > 0 ? (
     <ul class="rows archive">{posts.map((p) => <Tile post={p} />)}</ul>
   ) : (
-    <p class="empty">{t(lang).area.empty}</p>
+    <p class="empty">{t(lang).area.empty} <a href={urls(lang).posts}>{t(lang).area.all}</a></p>
   )}
 </Page>

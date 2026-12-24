@@ -112,7 +112,8 @@ Sidene i `src/pages/` er tynne ruter per språk. Innholdet ligger i `src/compone
 ### Worker (`worker/`)
 
 Workeren kjøres bare for adresser under `/api/` (`run_worker_first` i `wrangler.jsonc`) og svarer bare på
-hofstad.net og www.hofstad.net. `workers_dev` er slått av.
+hofstad.net og www.hofstad.net. `workers_dev` er slått av. Forhåndsvisninger av pull requests har egne adresser på
+`workers.dev` (`preview_urls`), der Workeren svarer 404 på alt under `/api/`.
 
 - **`GET /api/status`** svarer med `live`, `not-live` eller `unknown` (og tidspunktet `checked`) ut fra LiveTrack24 sin
   offentlige statusrute.

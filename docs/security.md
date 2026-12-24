@@ -87,6 +87,9 @@ Oppsettet er kode i `infra/` og endres bare via pull request. Se [infra/README.m
   bli liggende, ellers mister eieren tilgangen i Search Console.
 - **WAF:** Cloudflares gratis regelsett og én egen regel som blokkerer `.php`, `/wp-admin`, `/wp-includes`,
   `/wp-json`, `/.env` og `/.git`.
+- **Forhåndsvisninger** av pull requests ligger på `workers.dev`, utenfor WAF og rate limiting. De viser bare statiske
+  filer: Workeren svarer 404 på `/api/` uten å logge, så ingen kan fylle loggen eller sende trafikk til LiveTrack24 den
+  veien. De er åpne for alle, som repoet, og Cloudflare ber søkemotorer om ikke å indeksere dem.
 - **Rate limiting:** over 20 kall på 10 sekunder fra samme IP til `/api/status` og `/api/csp` blokkeres i 10 sekunder.
 - **Roboter:** KI-roboter som henter innhold til trening blokkeres. Bot Fight Mode er av, fordi den legger inn et
   innebygd skript som CSP-en stopper, og fordi den kan stoppe RSS-lesere.

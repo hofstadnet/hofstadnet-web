@@ -51,6 +51,7 @@ og CodeQL. Dermed må også Kvalitet være grønn før en Dependabot-oppdatering
 
 | Hva | Hvor | Varsel |
 |---|---|---|
+| Forsidene med sikkerhetshoder, søket, RSS, videresending fra www og `/api/status` | Workeren (`worker/monitor.js`), hvert 5. minutt | E-post fra Cloudflare |
 | Oppetid for forsiden, `/api/status`, søket og RSS (de norske adressene) | status.hofstad.net, satt til hvert 5. minutt | Issue i `hofstadnet/status` |
 | Sikkerhetshoder, sertifikat, videresending fra www og `/api/status` | `health.yml`, satt til hver time | Issue (etikett «bug»), lukkes når alt er i orden |
 | Besøk og Core Web Vitals | Cloudflare Web Analytics | — |
@@ -66,9 +67,10 @@ og CodeQL. Dermed må også Kvalitet være grønn før en Dependabot-oppdatering
 | Utløp av domenet, tokens og nøkler | Varsler om utløp i hofstadnet/operations | Issue i `hofstadnet/operations` |
 
 GitHub kjører planlagte arbeidsflyter når det er ledig kapasitet, og hopper over kjøringer. Oppetidssjekken og
-helsesjekken går i praksis med flere timers mellomrom, oftest tre til åtte. Et kort avbrudd blir derfor ikke alltid
-oppdaget, og oppetiden på statussiden bygger på få målinger. Arbeidsflytene kan kjøres for hånd (Run workflow) for svar med
-en gang. Feil i Workeren varsles av Cloudflare uten denne forsinkelsen.
+helsesjekken går i praksis med flere timers mellomrom, oftest tre til åtte, og oppetiden på statussiden bygger på få
+målinger. Workeren sjekker derfor siden selv hvert 5. minutt
+([beslutning 0010](decisions/0010-monitoring-from-cloudflare.md)). Sjekkene fra GitHub dekker det den ikke ser:
+sertifikatet, og at hele Cloudflare eller Workeren er nede. De kan kjøres for hånd (Run workflow) for svar med en gang.
 
 Varsler fra Cloudflare går til adressen i secreten `ALERT_EMAIL`. Adressen står ikke i repoet.
 
@@ -111,6 +113,18 @@ Issuen lister det som er galt. Den oppdateres når listen endrer seg, og lukkes 
 - **www videresender ikke:** sjekk videresendingsregelen i `infra/` og kjør Infrastruktur → Run workflow.
 - **Sertifikatet utløper snart:** Cloudflare fornyer Universal SSL selv. Sjekk SSL/TLS → Edge Certificates, og at
   CAA-postene i `infra/` tillater utstederne (se [security.md](security.md#cloudflare-sonen)).
+
+### Når overvåkingen varsler
+
+E-posten «ny feil i Workeren» med en linje som `monitor check=forside result=status-503` betyr at sjekken har feilet to
+ganger med 70 sekunder mellom.
+
+1. Åpne siden selv, og kjør «Helsesjekk» for hånd for flere detaljer.
+2. `check` sier hva som feilet, og `result` hvorfor: en statuskode, `mangler-<hode>`, `tidsavbrudd`, `ingen-kontakt`, eller
+   for `/api/status` `unknown` (LiveTrack24 svarer ikke), `ugyldig-svar` og `gammelt-svar`.
+3. Kom feilen med en publisering, [rull tilbake](#rulle-tilbake).
+4. Merk issuen som **Resolved** når feilen er rettet: Workers & Pages → hofstadnet-web → Observability → Issues. Ellers
+   sender ikke Cloudflare e-post neste gang.
 
 ### Når avvikssjekken lager en issue
 

@@ -35,7 +35,7 @@ caa_issuers = ["letsencrypt.org", "pki.goog", "ssl.com"]
 caa_iodef = ""
 
 settings = {
-  ssl                      = "full"
+  ssl                      = "strict"
   min_tls_version          = "1.2"
   tls_1_3                  = "on"
   always_use_https         = "on"

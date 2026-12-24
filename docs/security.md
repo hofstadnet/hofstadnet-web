@@ -54,6 +54,7 @@ Workers Logs inneholder bare linjene Workeren skriver selv, og ingen personopply
 | Linje | Eksempel |
 |---|---|
 | Én linje per kall til `/api/` (`console.log`) | `api path=/api/status status=200 result=not-live cache=hit`, `api path=/api/csp status=204 reports=1` |
+| Overvåkingen hvert 5. minutt (`console.log`, eller `console.error` ved feil) | `monitor result=ok`, `monitor check=forside result=status-503` |
 | Brudd på CSP og Trusted Types (`console.error`) | Se [Rapporter om brudd](#rapporter-om-brudd) |
 | Ukjent svar fra LiveTrack24 (`console.warn`) | `LiveTrack24: unknown-format (5120 tegn)`, `LiveTrack24: http-error 503`, `LiveTrack24: no-response TimeoutError`. Fast årsakskode og lengde, aldri innholdet i svaret |
 
@@ -70,7 +71,8 @@ Workers Logs inneholder bare linjene Workeren skriver selv, og ingen personopply
 
 Oppsettet er kode i `infra/` og endres bare via pull request. Se [infra/README.md](../infra/README.md).
 
-- **DNSSEC** med DS-posten hos registraren. TLS 1.2 som minimum, TLS 1.3, «Always Use HTTPS».
+- **DNSSEC** med DS-posten hos registraren. TLS 1.2 som minimum, TLS 1.3, «Always Use HTTPS». Får sonen en opprinnelse
+  bak Cloudflare, må den ha et gyldig sertifikat («Full (strict)»). I dag svarer Workeren uten noen opprinnelse.
 - **CAA:** `infra/` legger inn `letsencrypt.org`, `pki.goog` og `ssl.com`. Cloudflare legger i tillegg automatisk til
   `comodoca.com` og `digicert.com` når sonen har egne CAA-poster, så Universal SSL kan bytte utsteder. Andre utstedere
   kan ikke lage sertifikater for domenet. Det er ingen `iodef`-adresse: få utstedere sender slike rapporter, og
@@ -79,7 +81,8 @@ Oppsettet er kode i `infra/` og endres bare via pull request. Se [infra/README.m
   Certificate Transparency-loggene hver dag og lager en issue for sertifikater fra ukjente utstedere eller for ukjente
   navn. Den erstatter CT-varslingen i Cloudflare. Eieren kan slå av CT-varslingen når sjekken kjører.
 - **E-post:** domenet tar bare imot (Email Routing). SPF, DKIM og DMARC med `p=reject` og streng samsvar, så e-post
-  som utgir seg for å komme fra `@hofstad.net`, avvises. `www` har «null MX».
+  som utgir seg for å komme fra `@hofstad.net`, avvises. `www` har «null MX». SPF slutter med `~all`, som er
+  Cloudflares verdi for Email Routing. DMARC gjør at forfalsket e-post likevel avvises.
 - **GitHub Pages:** domenet er verifisert for organisasjonen hofstadnet, så ingen andre kan ta i bruk
   `status.hofstad.net` eller andre underdomener på GitHub Pages.
 - **Google Search Console:** eierskapet er bekreftet med en TXT-post (`google-site-verification`) i `infra/`. Den må

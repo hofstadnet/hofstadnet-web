@@ -71,3 +71,25 @@ test('/api/csp logger bare kjente direktivnavn, aldri fritekst', async () => {
   }
   assert.deepEqual(lines.map((l) => l.directive), ['img-src', 'other']);
 });
+
+test('/api/csp logger bare kjente verdier, og like brudd én gang', async () => {
+  const report = (body) => ({ type: 'csp-violation', body: { documentURL: 'https://hofstad.net/om/', effectiveDirective: 'img-src', blockedURL: 'inline', ...body } });
+  const lines = [];
+  const original = console.error;
+  console.error = (line) => lines.push(JSON.parse(line));
+  try {
+    assert.equal(await handleCspReport(chunked([JSON.stringify([
+      report({}),
+      report({}),
+      report({ blockedURL: 'dette er fritekst' }),
+      report({ blockedURL: 'https://eksempel.no/fritekst/i/stien?q=1' }),
+      report({ blockedURL: 'data:text/html,fritekst' }),
+      report({ blockedURL: 'trusted-types-sink', documentURL: 'https://hofstad.net/fritekst%20i%20stien' }),
+    ])])), 5);
+  } finally {
+    console.error = original;
+  }
+  assert.deepEqual(lines.map((l) => l.blocked), ['inline', 'other', 'https://eksempel.no', 'data:', 'trusted-types-sink']);
+  assert.deepEqual([lines[0].page, lines[4].page], ['https://hofstad.net/om/', 'https://hofstad.net/other']);
+  assert.ok(!JSON.stringify(lines).includes('fritekst'));
+});

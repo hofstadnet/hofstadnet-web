@@ -36,8 +36,11 @@ Hodene ligger i `public/_headers` og følger med hver publisering. Workeren sett
 ### Rapporter om brudd
 
 CSP-en har `report-uri /api/csp` og `report-to csp` (`Reporting-Endpoints`), så nettlesere melder fra når noe blir
-stoppet. `worker/csp-report.js` logger side, direktiv (bare kjente navn, ellers `other`), blokkert opphav og kildefil i Workers Logs med
-`console.error`, slik at en ny type brudd blir en «issue» og gir varsel på e-post.
+stoppet. `worker/csp-report.js` logger side, direktiv, blokkert opphav og kildefil i Workers Logs med `console.error`, slik at en ny type brudd blir en «issue» og gir varsel på e-post.
+
+Alle kan sende til adressen, så bare kjente verdier logges: direktiver og nøkkelord fra en fast liste, stier bare for
+siden selv og bare med vanlige tegn, og bare opphavet for andre nettsteder. Resten blir `other`. Like brudd i samme
+forespørsel logges én gang.
 
 Det lagres ikke IP, nettleserinfo, spørrestrenger, fragmenter eller kodeutdrag (`sample`). Rapporter fra
 nettleserutvidelser og andre nettsteder ignoreres. Maks 16 kB og 10 rapporter per forespørsel, og svaret er alltid

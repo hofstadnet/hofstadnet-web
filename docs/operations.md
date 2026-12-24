@@ -5,7 +5,9 @@ Publisering, automatiske kontroller, overvåking og fremgangsmåter for vanlige 
 ## Publisering
 
 - **Siden:** Cloudflare Workers Builds bygger med `npm run build` og publiserer med `npx wrangler deploy` hver gang
-  `main` endres. Pull requests får en egen forhåndsvisning. Oppsettet ligger i `wrangler.jsonc`.
+  `main` endres. Pull requests får en egen forhåndsvisning på
+  `workers.dev`, med lenken i en kommentar på pull requesten. Der viser flystatusen den nøytrale teksten, fordi `/api/`
+  ikke svarer. Oppsettet ligger i `wrangler.jsonc`.
 - **Cloudflare-sonen:** `infra.yml` kjører OpenTofu. Pull requests får formatering og validering. Etter merge
   vises planen i kjøringen, og apply krever godkjenning i miljøet `cloudflare`. Se [infra/README.md](../infra/README.md).
 - **Statussiden:** [status.hofstad.net](https://status.hofstad.net) er Upptime i repoet

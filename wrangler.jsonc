@@ -23,6 +23,9 @@
   // Forhåndsvisninger av pull requests (Workers Builds kjører «wrangler preview»).
   // Tom blokk betyr samme oppsett som i drift.
   "previews": {},
+  // Adressene til forhåndsvisningene ligger på workers.dev, som står i kommentaren på pull requesten. Der gjelder ikke
+  // WAF og rate limiting for hofstad.net, så Workeren svarer 404 på /api/ (worker/index.js). Cloudflare setter noindex.
+  "preview_urls": true,
   // Produksjon skal bare nås på egne domener, ikke på hofstadnet-web.<konto>.workers.dev
   "workers_dev": false,
   // Wrangler skal ikke sende bruksstatistikk til Cloudflare

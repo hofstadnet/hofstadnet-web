@@ -126,7 +126,10 @@ export const nb = {
     hoursColumn: 'Timer',
     flightsColumn: 'Turer',
     source: (date: string) => `Regnet ut fra IGC-loggene fra variometer og telefon, sist oppdatert ${date}.`,
-    wing: (name: string) => `Flest turer med ${name}.`,
+    date: 'Dato',
+    wing: 'Vinge',
+    wings: 'Vinger',
+    wingFlights: (n: number) => (n === 1 ? '1 tur' : `${n} turer`),
   },
   posts: { eyebrow: 'Blogg', title: 'Alle innlegg', description: 'Alle innlegg på Hofstad.NET, nyeste først.' },
   post: {

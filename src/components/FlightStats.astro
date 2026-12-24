@@ -4,12 +4,17 @@
 //
 // Søylene er SVG med bredde som attributt, ikke som style, så de virker med streng CSP.
 import data from '../data/flight-stats.json';
+import Arrow from './Arrow.astro';
+import { MAP } from '../lib/livetrack-status.js';
+import { formatDateLong } from '../lib/posts';
 import { t, type Lang } from '../i18n';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const text = t(lang);
 const f = text.flightStats;
+const s = text.status;
+const last = data.lastFlight;
 
 const num = (n: number, decimals = 0) => n.toLocaleString(text.locale, { maximumFractionDigits: decimals, minimumFractionDigits: decimals });
 const years = [...data.perYear].reverse();
@@ -26,6 +31,19 @@ const firstYear = new Date(data.firstFlight).getFullYear();
     <div><dt>{f.highest}</dt><dd>{num(data.totals.highestM)} <small>{f.altitudeUnit}</small></dd></div>
     <div><dt>{f.bestGain}</dt><dd>{num(data.totals.bestAltitudeGainM)} <small>m</small></dd></div>
   </dl>
+
+  {last && (
+    <>
+      <h3 class="flight-stats-subtitle">{s.lastFlight}</h3>
+      <dl class="flight-stats-last">
+        <div><dt>{f.date}</dt><dd><time datetime={last.date}>{formatDateLong(new Date(last.date), lang)}</time></dd></div>
+        <div><dt>{s.duration}</dt><dd>{s.formatDuration(last.minutes)}</dd></div>
+        <div><dt>{s.distance}</dt><dd>{num(last.trackKm, 1)} km</dd></div>
+        <div><dt>{s.highest}</dt><dd>{num(last.altitudeM)} {f.altitudeUnit}</dd></div>
+        {last.wing && <div><dt>{f.wing}</dt><dd>{last.wing}</dd></div>}
+      </dl>
+    </>
+  )}
 
   <h3 class="flight-stats-subtitle">{f.perYear}</h3>
   <table class="flight-stats-years">
@@ -48,9 +66,18 @@ const firstYear = new Date(data.firstFlight).getFullYear();
     </tbody>
   </table>
 
+  <h3 class="flight-stats-subtitle">{f.wings}</h3>
+  <ul class="flight-stats-wings">
+    {data.wings.map((w) => <li><span>{w.name}</span> <span>{f.wingFlights(w.flights)}</span></li>)}
+  </ul>
+
+  <p class="flight-stats-links">
+    <a href={MAP} target="_blank" rel="noopener">{s.openMap} <Arrow /></a>
+    <a href="https://pgpilot.app/view/krishofs" target="_blank" rel="noopener">{s.openPgpilot} <Arrow /></a>
+  </p>
+
   <p class="flight-stats-source">
-    {f.source(new Date(data.generated).toLocaleDateString(text.locale, { day: 'numeric', month: 'long', year: 'numeric' }))}{' '}
-    {data.wings[0] && f.wing(data.wings[0].name)}
+    {f.source(new Date(data.generated).toLocaleDateString(text.locale, { day: 'numeric', month: 'long', year: 'numeric' }))}
   </p>
 </section>
 
@@ -68,9 +95,18 @@ const firstYear = new Date(data.firstFlight).getFullYear();
   .flight-stats-years thead th:first-child { text-align: left; padding-left: 0; }
   .flight-stats-years tbody th { text-align: left; font-weight: 600; color: var(--ink); width: 3.5em; padding: 5px 0; }
   .flight-stats-years td { text-align: right; color: var(--text); padding: 5px 0 5px 10px; width: 4.5em; }
-  .flight-stats-years td.bar { width: auto; text-align: left; }
+  .flight-stats-years td.bar, .flight-stats-years thead td { width: auto; text-align: left; }
   .bar svg { display: block; width: 100%; height: 10px; }
   .bar rect { fill: var(--icon); }
+  .flight-stats-last { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 22px; }
+  .flight-stats-last dt { font-size: 12px; color: var(--soft); }
+  .flight-stats-last dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .flight-stats-years { margin-bottom: 22px; }
+  .flight-stats-wings { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
+  .flight-stats-wings li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--rule); color: var(--text); }
+  .flight-stats-wings li span:first-child { font-weight: 600; color: var(--ink); }
+  .flight-stats-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 0; }
+  .flight-stats-links a { display: inline-block; padding: 4px 0; }
   .flight-stats-source { margin: 14px 0 0; font-size: 13.5px; color: var(--soft); }
   @media (max-width: 640px) {
     .flight-stats { padding: 18px 16px 14px; }

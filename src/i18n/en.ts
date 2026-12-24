@@ -120,7 +120,10 @@ export const en: Dictionary = {
     hoursColumn: 'Hours',
     flightsColumn: 'Flights',
     source: (date) => `Calculated from the IGC logs from variometer and phone, last updated ${date}.`,
-    wing: (name) => `Most flights on the ${name}.`,
+    date: 'Date',
+    wing: 'Wing',
+    wings: 'Wings',
+    wingFlights: (n) => (n === 1 ? '1 flight' : `${n} flights`),
   },
   posts: { eyebrow: 'Blog', title: 'All posts', description: 'All posts on Hofstad.NET, newest first.' },
   post: {

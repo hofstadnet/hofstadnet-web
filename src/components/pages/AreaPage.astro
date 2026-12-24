@@ -7,7 +7,7 @@ import { getPosts, inArea, shareImage } from '../../lib/posts';
 import { areaText, type AreaId } from '../../lib/areas';
 import { t, urls, otherLang, type Lang } from '../../i18n';
 
-// Innleggene i ett område. «I lufta» har også flystatistikk.
+// Innleggene i ett område. «I lufta» begynner med flystatistikken, før menyen med områdene.
 interface Props { lang: Lang; id: AreaId; }
 const { lang, id } = Astro.props;
 const area = areaText(id, lang);
@@ -21,8 +21,8 @@ const image = await shareImage(posts);
     <h1>{area.name}</h1>
     <p>{area.description}</p>
   </div>
-  <Areas lang={lang} posts={all} active={id} />
   {id === 'luft' && <FlightStats lang={lang} />}
+  <Areas lang={lang} posts={all} active={id} />
   {posts.length > 0 ? (
     <ul class="rows archive">{posts.map((p) => <Tile post={p} />)}</ul>
   ) : (

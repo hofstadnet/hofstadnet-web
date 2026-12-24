@@ -7,6 +7,7 @@ Regler og sjekklister for arbeid i repoet. De gjelder både mennesker og kodeage
 | Retningslinje | Når |
 |---|---|
 | [Navngivning](#navngivning) | Alltid |
+| [task-review.md](task-review.md) | Nye oppgaver, feil, ideer og funn, før noe bygges |
 | [documentation.md](documentation.md) | Før hver pull request som endrer kode, oppsett eller arbeidsflyter |
 | [security-checklist.md](security-checklist.md) | Endringer i hoder, Workeren, arbeidsflyter, avhengigheter eller `infra/` |
 | [ux-checklist.md](ux-checklist.md) | Endringer i utseende, komponenter, stilark eller skript i nettleseren |

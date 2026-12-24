@@ -46,8 +46,8 @@ export const nb = {
     shareImage: '/og-image-1200x630.png',
   },
   skip: 'Hopp til innhold',
-  // Ankere på forsiden. De er en del av adressen (/#lenker) og er derfor på sidens språk.
-  anchors: { links: 'lenker', flightStatus: 'flystatus', blog: 'blogg' },
+  // Ankere på forsiden, og flystatistikken på siden for «I lufta». De er en del av adressen (/#lenker) og er derfor på sidens språk.
+  anchors: { links: 'lenker', flightStatus: 'flystatus', blog: 'blogg', flightStats: 'flystatistikk' },
   header: {
     home: 'Hofstad.NET, forsiden',
     menu: 'Hovedmeny',
@@ -104,10 +104,11 @@ export const nb = {
     lastFlight: 'Siste loggførte tur',
     date: 'Siste tur',
     duration: 'Flytid',
-    distance: 'Distanse',
+    distance: 'Fløyet',
     highest: 'Høyest',
     openMap: 'Åpne live-kartet',
     openPgpilot: 'Åpne i pgpilot',
+    allFlights: (n: string, year: number) => `${n} turer siden ${year}: se statistikken`,
     formatDuration: (min: number) => (min >= 60 ? `${Math.floor(min / 60)} t ${min % 60} m` : `${min} min`),
     // Kort dato som får plass på én rad, f.eks. «11.10.26»
     formatDate: (iso: string) => { const [y, m, d] = iso.split('-'); return `${d}.${m}.${y.slice(2)}`; },
@@ -122,11 +123,13 @@ export const nb = {
     bestGain: 'Beste høydegevinst',
     perYear: 'Timer per år',
     year: 'År',
-    bar: 'Søyle',
     hoursColumn: 'Timer',
     flightsColumn: 'Turer',
     source: (date: string) => `Regnet ut fra IGC-loggene fra variometer og telefon, sist oppdatert ${date}.`,
-    wing: (name: string) => `Flest turer med ${name}.`,
+    date: 'Dato',
+    wing: 'Vinge',
+    wings: 'Vinger',
+    wingFlights: (n: number) => (n === 1 ? '1 tur' : `${n} turer`),
   },
   posts: { eyebrow: 'Blogg', title: 'Alle innlegg', description: 'Alle innlegg på Hofstad.NET, nyeste først.' },
   post: {
@@ -140,7 +143,7 @@ export const nb = {
     contents: 'Innhold',
     contentsLabel: 'Innhold i innlegget',
   },
-  area: { empty: 'Ingen innlegg her ennå.' },
+  area: { empty: 'Ingen innlegg her ennå.', all: 'Se alle innlegg' },
   tags: {
     label: 'Stikkord',
     eyebrow: 'Blogg',
@@ -158,6 +161,7 @@ export const nb = {
     heading: 'Søk i innleggene',
     label: 'Søkeord',
     placeholder: 'F.eks. paraglider, video, Clug',
+    all: 'Se alle innlegg',
     noscript: ['Søket trenger JavaScript. Se', 'alle innlegg', 'i stedet.'],
   },
   notFound: {

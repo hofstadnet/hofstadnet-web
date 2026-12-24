@@ -20,6 +20,7 @@ const text = t(lang).search;
   <p class="search-status" aria-live="polite" data-search-status>
     <noscript>{text.noscript[0]} <a href={urls(lang).posts}>{text.noscript[1]}</a> {text.noscript[2]}</noscript>
   </p>
+  <p class="search-more" data-search-more hidden><a href={urls(lang).posts}>{text.all}</a></p>
   <ol class="search-results" data-search-results></ol>
 </Page>
 
@@ -35,6 +36,7 @@ const text = t(lang).search;
   .search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .search-status { min-height: 1.5em; margin: 14px 0 6px; font-size: 14px; color: var(--soft); }
+  .search-more { margin: 0 0 48px; font-size: 15px; }
   .search-results { list-style: none; margin: 0 0 48px; padding: 0; }
   .search-results :global(li) { padding: 16px 0; border-top: 1px solid var(--rule); }
   .search-results :global(a) { font: 700 1.25rem/1.2 var(--display); color: var(--ink); text-decoration: none; }

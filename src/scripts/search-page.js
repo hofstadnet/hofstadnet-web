@@ -9,6 +9,8 @@ const form = document.querySelector('[data-search]');
 const input = document.getElementById('search-input');
 const status = document.querySelector('[data-search-status]');
 const list = document.querySelector('[data-search-results]');
+// Lenken til alle innlegg vises når søket ikke gir treff eller ikke virker
+const more = document.querySelector('[data-search-more]');
 
 let counter = 0;
 async function run(terms) {
@@ -17,6 +19,7 @@ async function run(terms) {
   const url = new URL(location.href);
   if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
   history.replaceState(null, '', url);
+  if (more) more.hidden = true;
 
   if (!q) { list.replaceChildren(); status.textContent = ''; return; }
   status.textContent = text.searching;
@@ -25,8 +28,10 @@ async function run(terms) {
     if (response === null || current !== counter) return;
     list.replaceChildren(...resultList(response.results));
     status.textContent = response.count === 0 ? text.noResults(q) : text.resultsFor(response.count, q);
+    if (more) more.hidden = response.count > 0;
   } catch {
     status.textContent = text.unavailable;
+    if (more) more.hidden = false;
   }
 }
 

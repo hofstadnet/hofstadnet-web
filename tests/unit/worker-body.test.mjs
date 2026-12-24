@@ -45,15 +45,15 @@ test('grensen gjelder byte, ikke tegn', async () => {
 test('/api/csp avviser rapporter over 16 kB uten Content-Length', async () => {
   const report = { 'csp-report': { 'document-uri': 'https://hofstad.net/', 'effective-directive': 'img-src', 'blocked-uri': 'https://eksempel.no/x.png' } };
   const errors = [];
-  const original = console.error;
-  console.error = (line) => errors.push(line);
+  const original = console.warn;
+  console.warn = (line) => errors.push(line);
   try {
     const small = JSON.stringify(report);
     assert.equal(await handleCspReport(chunked([small])), 1);
     const padded = JSON.stringify({ ...report, padding: 'x'.repeat(17 * 1024) });
     assert.equal(await handleCspReport(chunked([padded.slice(0, 9000), padded.slice(9000)])), 0);
   } finally {
-    console.error = original;
+    console.warn = original;
   }
   assert.equal(errors.length, 1);
 });
@@ -61,13 +61,13 @@ test('/api/csp avviser rapporter over 16 kB uten Content-Length', async () => {
 test('/api/csp logger bare kjente direktivnavn, aldri fritekst', async () => {
   const report = (directive) => JSON.stringify({ 'csp-report': { 'document-uri': 'https://hofstad.net/', 'violated-directive': directive, 'blocked-uri': 'inline' } });
   const lines = [];
-  const original = console.error;
-  console.error = (line) => lines.push(JSON.parse(line));
+  const original = console.warn;
+  console.warn = (line) => lines.push(JSON.parse(line));
   try {
     await handleCspReport(chunked([report("img-src 'self'")]));
     await handleCspReport(chunked([report('hei, dette er fritekst')]));
   } finally {
-    console.error = original;
+    console.warn = original;
   }
   assert.deepEqual(lines.map((l) => l.directive), ['img-src', 'other']);
 });
@@ -75,8 +75,8 @@ test('/api/csp logger bare kjente direktivnavn, aldri fritekst', async () => {
 test('/api/csp logger bare kjente verdier, og like brudd én gang', async () => {
   const report = (body) => ({ type: 'csp-violation', body: { documentURL: 'https://hofstad.net/om/', effectiveDirective: 'img-src', blockedURL: 'inline', ...body } });
   const lines = [];
-  const original = console.error;
-  console.error = (line) => lines.push(JSON.parse(line));
+  const original = console.warn;
+  console.warn = (line) => lines.push(JSON.parse(line));
   try {
     assert.equal(await handleCspReport(chunked([JSON.stringify([
       report({}),
@@ -87,7 +87,7 @@ test('/api/csp logger bare kjente verdier, og like brudd én gang', async () => 
       report({ blockedURL: 'trusted-types-sink', documentURL: 'https://hofstad.net/fritekst%20i%20stien' }),
     ])])), 5);
   } finally {
-    console.error = original;
+    console.warn = original;
   }
   assert.deepEqual(lines.map((l) => l.blocked), ['inline', 'other', 'https://eksempel.no', 'data:', 'trusted-types-sink']);
   assert.deepEqual([lines[0].page, lines[4].page], ['https://hofstad.net/om/', 'https://hofstad.net/other']);

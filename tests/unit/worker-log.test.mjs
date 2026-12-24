@@ -10,14 +10,16 @@ const IP = '203.0.113.7';
 const AGENT = 'Mozilla/5.0 (test-agent)';
 let lines;
 let errors;
+let warnings;
 const original = { log: console.log, error: console.error, warn: console.warn, fetch: globalThis.fetch, caches: globalThis.caches };
 
 beforeEach(() => {
   lines = [];
   errors = [];
+  warnings = [];
   console.log = (line) => lines.push(String(line));
   console.error = (line) => errors.push(String(line));
-  console.warn = () => {};
+  console.warn = (line) => warnings.push(String(line));
   globalThis.fetch = async () => new Response(`<a href="/user/${USER}">${USER}</a> is not live`);
   delete globalThis.caches;
 });
@@ -68,7 +70,7 @@ test('/api/status fra mellomlageret logger cache=hit', async () => {
   ]);
 });
 
-test('/api/csp logger antall rapporter, og bruddet med console.error', async () => {
+test('/api/csp logger antall rapporter, og bruddet uten console.error', async () => {
   const body = JSON.stringify([{ type: 'csp-violation', body: {
     documentURL: 'https://hofstad.net/?q=hemmelig', effectiveDirective: 'script-src-elem',
     blockedURL: 'inline', sourceFile: 'https://hofstad.net/_astro/x.js?q=hemmelig', lineNumber: 1,
@@ -78,8 +80,9 @@ test('/api/csp logger antall rapporter, og bruddet med console.error', async () 
   }), {}, ctx);
   assert.equal(response.status, 204);
   assert.deepEqual(lines, ['api path=/api/csp status=204 reports=1']);
-  assert.equal(errors.length, 1);
-  assertClean(errors[0]);
+  assert.equal(errors.length, 0);
+  assert.equal(warnings.length, 1);
+  assertClean(warnings[0]);
 });
 
 test('ugyldig rapport logger reports=0', async () => {
@@ -92,4 +95,26 @@ test('feil metode og ukjent adresse logges uten tekst fra adressen', async () =>
   await worker.fetch(request('/api/csp'), {}, ctx);
   await worker.fetch(request('/api/hemmelig?q=hemmelig'), {}, ctx);
   assert.deepEqual(lines, ['api path=/api/csp status=405', 'api path=other status=404']);
+});
+
+// En issue i Workers Observability lagrer nettleserinfo. Kall fra besøkende skal derfor aldri kaste, gi 5xx eller bruke
+// console.error, heller ikke når koden feiler.
+test('uventet feil gir et vanlig svar uten console.error', async () => {
+  globalThis.caches = { default: { match: async () => { throw new Error(`feil ${AGENT}`); } } };
+  const status = await worker.fetch(request('/api/status'), {}, ctx);
+  assert.equal(status.status, 200);
+  assert.equal((await status.json()).status, 'unknown');
+  assert.equal(status.headers.get('Cache-Control'), 'no-store');
+  assert.deepEqual(lines, ['api path=/api/status status=200 result=failed']);
+  assert.equal(errors.length, 0);
+});
+
+test('feil i mellomlageret etter svaret blir ikke en ufanget feil', async () => {
+  globalThis.caches = { default: { match: async () => undefined, put: async () => { throw new Error(AGENT); } } };
+  let pending;
+  const response = await worker.fetch(request('/api/status'), {}, { waitUntil: (p) => { pending = p; } });
+  assert.equal(response.status, 200);
+  await assert.doesNotReject(pending);
+  assert.deepEqual(warnings, ['cache-put failed']);
+  assert.equal(errors.length, 0);
 });

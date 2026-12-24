@@ -103,7 +103,6 @@ html[data-theme="light"] .hero .top .mode .i-sun, html[data-theme="dark"] .hero 
 .hero .top img { filter: drop-shadow(0 1px 6px rgba(13,34,48,.45)); }
 @media (min-width: 621px) { .hero .top img { height: 52px; } }
 .status { background: rgba(13,34,48,.5); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); border: 1px solid rgba(255,255,255,.16); border-top: 4px solid var(--ice); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
-.status dl { border-top-color: rgba(255,255,255,.2); }
 /* Tett nok bakgrunn til at lys tekst har minst 4,5:1 i kontrast også over lys side */
 html[data-theme="light"] .status { background: rgba(18,53,74,.92); }
 .box { -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); box-shadow: 0 10px 30px rgba(0,0,0,.12); }

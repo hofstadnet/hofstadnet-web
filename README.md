@@ -36,7 +36,6 @@ npm run dev
 | `npm run test:unit` | Enhetstester for logikk uten nettleser og for Workeren (`tests/unit/`), med Node sin testkjører. |
 | `npm run test:e2e` | Playwright: tilgjengelighet, CSP, søk, galleri, `/api/csp` og skjermbilder. |
 | `npm run test:lighthouse` | Lighthouse med poenggrenser og ytelsesbudsjett. |
-| `npm run flight-stats` | Regner ut flystatistikken fra IGC-filer (se under). |
 | `node scripts/check-csp.mjs` | Kontrollerer at den bygde siden ikke har innebygd kode. |
 | `node scripts/check-docs.mjs` | Kontrollerer at stier, kommandoer og arbeidsflyter i dokumentasjonen finnes. |
 
@@ -129,21 +128,6 @@ Innlegg med video eller galleri lagres som `.mdx` også på engelsk, med de samm
 engelske titler, bildetekster og alt-tekster. Sett `lang="en"` på `<Gallery>` og `<Video>`, så knapper og
 forklaringer blir engelske også i RSS. Eksempel: `src/content/posts-en/clug-roadie-mtb-sykkelstativ.mdx`.
 
-### Flystatistikk
-
-Statistikken på «I lufta» og «Siste tur» på forsiden er summer fra Flylogg, som hentes hver mandag
-([beslutning 0011](docs/decisions/0011-flight-totals-from-flylogg.md)). Tester, forhåndsvisninger og lokale bygg bruker
-`src/data/flight-stats.json`, som også er reserven, en kopi av de hentede tallene. Uten Flylogg kan den lages fra
-IGC-filer:
-
-```bash
-npm run flight-stats -- "<mappe med IGC-filer>" --exclude "<navn>,<navn>"
-```
-
-- Flere mapper kan gis etter hverandre. Samme tur i flere mapper telles én gang.
-- `--exclude` hopper over spor fra andre piloter i felles mapper.
-- IGC-filer sjekkes aldri inn, og JSON-filen inneholder ingen spor, koordinater eller startsteder.
-
 ## Mappestruktur
 
 | Sti | Innhold |
@@ -158,13 +142,12 @@ npm run flight-stats -- "<mappe med IGC-filer>" --exclude "<navn>,<navn>"
 | `src/lib/` | Områder, hjelpefunksjoner for innlegg, ruter, RSS, strukturert data og tolking av flystatus |
 | `src/scripts/`, `src/styles/` | Skript og stilark |
 | `src/assets/images/` | Bilder som optimaliseres ved bygg |
-| `src/data/` | Flystatistikk |
 | `public/` | Filer som kopieres uendret, blant annet `_headers`, `_redirects` og `.well-known/security.txt` |
 | `worker/` | Workeren for `/api/status` og `/api/csp` |
 | `wrangler.jsonc` | Oppsett for Cloudflare Workers |
 | `infra/` | Cloudflare-sonen som kode (OpenTofu) |
 | `tests/` | Playwright-tester og godkjente skjermbilder |
-| `scripts/` | Forhåndsvisning, flystatistikk og kontroller som kjøres i bygget |
+| `scripts/` | Forhåndsvisning og kontroller som kjøres i bygget |
 | `.github/` | Arbeidsflyter, Dependabot og CODEOWNERS |
 
 ## Lisens

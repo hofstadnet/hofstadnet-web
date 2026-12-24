@@ -9,7 +9,7 @@ import { test, expect, type Page } from '@playwright/test';
 // artefakten «screenshots» og legg bildene i tests/screenshots/ i en PR.
 //
 // Ting som endrer seg uten at koden endres, dekkes til (samme størrelse, ensfarget): flystatusen fra
-// LiveTrack24 og tallene for siste tur og flystatistikk. Oppsettet rundt dem sjekkes fortsatt.
+// LiveTrack24. Oppsettet rundt den sjekkes fortsatt.
 
 test.skip(process.platform !== 'linux', 'Skjermbildene er laget på Linux');
 test.skip(process.env.PRODUCTION === '1', 'Sammenligner bare bygget fra repoet');
@@ -28,7 +28,7 @@ const views = [
 ] as const;
 
 function masks(page: Page) {
-  return [page.locator('[data-flight-status] [role="status"]'), page.locator('.last-flight'), page.locator('.flight-stats')];
+  return [page.locator('[data-flight-status] [role="status"]')];
 }
 
 async function ready(page: Page) {

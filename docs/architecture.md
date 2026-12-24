@@ -132,10 +132,10 @@ gir én logglinje uten personopplysninger (se [security.md](security.md#logger))
 
 - **Status nå:** forsiden henter `/api/status` og viser «Sporing aktiv» når sporingen hos LiveTrack24 er aktiv.
   Live-kartet åpnes hos LiveTrack24 i ny fane. Besøkende kontakter ikke LiveTrack24 før de åpner kartet.
-- **Siste tur og statistikk:** statuskortet lenker til hele statistikken på siden for «I lufta» 
-  (`/omrade/luft/#flystatistikk`). Tallene
-  regnes ut lokalt fra IGC-filer med `npm run flight-stats` og lagres som summer i
-  `src/data/flight-stats.json`. Filen inneholder ingen spor eller koordinater.
+- **Siste tur og statistikk:** statuskortet lenker til hele statistikken på siden for «I lufta»
+  (`/omrade/luft/#flystatistikk`). Tallene er summer fra Flylogg, hentet hver mandag og lagt inn når `main` bygges
+  ([beslutning 0011](decisions/0011-flight-totals-from-flylogg.md)). Reserven er `src/data/flight-stats.json`. Ingen av
+  filene inneholder spor eller koordinater.
 
 pgpilot.app brukes som vanlig lenke. Tjenesten har ikke noe offentlig API for live-status, og siden kan ikke bygges
 inn (`X-Frame-Options: DENY`).

@@ -19,3 +19,4 @@ ble tatt, står i git-historikken.
 | [0008](0008-no-pull-request-target.md) | Ingen `pull_request_target`, og automatisk merge av Dependabot på `pull_request` | Vedtatt |
 | [0009](0009-flylogg-pages-in-flylogg.md) | Sidene for Flylogg ligger i Flylogg | Vedtatt |
 | [0010](0010-monitoring-from-cloudflare.md) | Overvåking med cron i Workeren | Vedtatt |
+| [0011](0011-flight-totals-from-flylogg.md) | Flytall fra Flylogg, som summer | Vedtatt |

@@ -119,7 +119,7 @@ export const en: Dictionary = {
     year: 'Year',
     hoursColumn: 'Hours',
     flightsColumn: 'Flights',
-    source: (date) => `Calculated from the IGC logs from variometer and phone, last updated ${date}.`,
+    source: (date) => `Calculated from my flight log, last updated ${date}.`,
     date: 'Date',
     wing: 'Wing',
     wings: 'Wings',

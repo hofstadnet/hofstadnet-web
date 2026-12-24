@@ -26,6 +26,7 @@ Publisering, automatiske kontroller, overvåking og fremgangsmåter for vanlige 
 | `health.yml` | Hver time | Sikkerhetshoder på `/` og `/en/`, sertifikatets utløp, videresending fra www, og at `/api/status` gir en kjent status med ferskt tidspunkt. Åpner og lukker en issue. |
 | `production.yml` | Mandager | Lighthouse og tilgjengelighetstestene mot https://hofstad.net |
 | `infra.yml` | Endringer i `infra/`, mandager | OpenTofu: sjekk, plan, apply (med godkjenning) og ukentlig avvikssjekk |
+| `flight-stats.yml` (Flytall) | Mandager | Henter turene fra Flylogg og legger summene på utgivelsen «flight-stats». Av til `FLIGHT_STATS_ENABLED` er «true». |
 | `token-expiry.yml` | Mandager | Varsler når lesetokenet til OpenTofu har under 30 dager igjen. Skrivetokenet har samme utløpsdato. |
 | `dependabot-automerge.yml` | Dependabot-PR | Automatisk merge av patch og minor for npm og Actions, også `wrangler` (bygget pakker Workeren med den). OpenTofu-provideren og major merges manuelt. |
 
@@ -82,8 +83,15 @@ CT-varslingen under Notifications i Cloudflare når sertifikatsjekken kjører. V
 
 ### Oppdatere flystatistikken
 
-Kjør `npm run flight-stats` med mappen med IGC-filer (se [README](../README.md#flystatistikk)), og sjekk inn
-`src/data/flight-stats.json` i en PR.
+Tallene hentes fra Flylogg hver mandag ([beslutning 0011](decisions/0011-flight-totals-from-flylogg.md)). For å oppdatere
+med en gang: Actions → Flytall → Run workflow.
+
+Feiler jobben med «Flylogg svarte 401», er tokenet utløpt eller trukket tilbake. Lag et nytt i Flylogg under
+Innstillinger → API og MCP, legg det inn med `gh secret set FLYLOGG_TOKEN --env flight-stats`, og sett den nye datoen i
+utløpslisten i hofstadnet/operations.
+
+Reserven i `src/data/flight-stats.json` lages fra IGC-filer med `npm run flight-stats`
+(se [README](../README.md#flystatistikk)) og sjekkes inn i en PR.
 
 ### Endre utseendet
 

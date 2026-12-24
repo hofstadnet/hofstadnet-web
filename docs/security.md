@@ -105,9 +105,9 @@ Oppsettet er kode i `infra/` og endres bare via pull request. Se [infra/README.m
 
 ## Tilganger og nøkler
 
-Ingen nøkler ligger i repoet. Tokens som brukes av GitHub Actions, ligger som secrets i to GitHub-miljøer som bare
+Ingen nøkler ligger i repoet. Tokens som brukes av GitHub Actions, ligger som secrets i tre GitHub-miljøer som bare
 `main` kan bruke: lesetokenene i `tofu-plan`, og tokenene som kan endre sonen og skrive state, i `cloudflare`, som
-krever godkjenning. Repoet har ingen secrets.
+krever godkjenning. Tokenet til flytallene ligger i `flight-stats`. Repoet har ingen secrets.
 
 | Nøkkel | Type | Tilgang | Brukes av |
 |---|---|---|---|
@@ -115,15 +115,17 @@ krever godkjenning. Repoet har ingen secrets.
 | `hofstadnet-tofu` (`CLOUDFLARE_API_TOKEN`, miljøet `cloudflare`) | Cloudflare-kontotoken | hofstad.net: DNS, Zone Settings, Zone WAF, Bot Management og Dynamic URL Redirects (Edit), Zone (Read). Kontoen: Notifications (Edit). | `apply` i `infra.yml` |
 | `hofstadnet-tofu-state-read` (`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, miljøet `tofu-plan`) | R2-kontotoken | Object Read på bøtta `hofstadnet-tofu` | `plan` og `drift`: leser state |
 | `hofstadnet-tofu-state` (`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, miljøet `cloudflare`) | R2-kontotoken | Object Read & Write på bøtta `hofstadnet-tofu` | `apply`: skriver og låser state |
-| `TOFU_STATE_PASSPHRASE` (begge miljøene) | Passfrase | Krypterer og dekrypterer state og den lagrede planen | OpenTofu, både plan og apply |
-| `ALERT_EMAIL` (begge miljøene) | E-postadresse | Mottaker av varsler fra Cloudflare. Ligger som secret så den ikke står i det offentlige repoet, og er merket `sensitive` så den ikke vises i planer. | OpenTofu |
+| `TOFU_STATE_PASSPHRASE` (`tofu-plan` og `cloudflare`) | Passfrase | Krypterer og dekrypterer state og den lagrede planen | OpenTofu, både plan og apply |
+| `ALERT_EMAIL` (`tofu-plan` og `cloudflare`) | E-postadresse | Mottaker av varsler fra Cloudflare. Ligger som secret så den ikke står i det offentlige repoet, og er merket `sensitive` så den ikke vises i planer. | OpenTofu |
+| `FLYLOGG_TOKEN` (miljøet `flight-stats`) | Personlig token fra Flylogg | Bare lesing, men ser det samme som eieren i Flylogg, også klubbturer. | `flight-stats.yml`, som ikke installerer pakker |
+| `DEPLOY_HOOK_URL` (miljøet `flight-stats`, valgfri) | Adresse i Workers Builds | Kan bare starte et bygg av `main`. | `flight-stats.yml` |
 | `hofstadnet-web-builds` | Cloudflare-brukertoken, styrt av Workers Builds | Kontoen: Workers Scripts (Edit), Account Settings (Read). hofstad.net: Workers Routes (Edit). Bruker: Memberships og User Details (Read). | Publisering fra `main` og forhåndsvisninger |
 
 - Tokenene for OpenTofu har samme utløpsdato. `token-expiry.yml` sjekker lesetokenet og oppretter en issue 30 dager
   før. Skrivetokenet sjekkes ikke av en planlagt jobb, fordi jobber i miljøet `cloudflare` venter på godkjenning.
 - Pull requests får ingen nøkler: de kjører bare `check`. Planen kan bare lese Cloudflare og state. Bare `apply` i
   miljøet `cloudflare` kan endre sonen og skrive state.
-- En endret arbeidsflyt i en branch kan ikke hente nøklene, fordi begge miljøene bare tillater `main`, og `main`
+- En endret arbeidsflyt i en branch kan ikke hente nøklene, fordi miljøene bare tillater `main`, og `main`
   krever pull request med grønne sjekker.
 - Byggetokenet er et brukertoken fordi Workers Builds ennå ikke støtter kontotokens. Det har ingen utløpsdato, fordi
   publiseringen ellers ville stoppet.

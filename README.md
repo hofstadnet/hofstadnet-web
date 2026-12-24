@@ -131,8 +131,9 @@ forklaringer blir engelske også i RSS. Eksempel: `src/content/posts-en/clug-roa
 
 ### Flystatistikk
 
-Statistikken på «I lufta» og «Siste tur» på forsiden regnes ut lokalt fra IGC-filer og lagres som summer i
-`src/data/flight-stats.json`. Kjør skriptet etter nye turer og sjekk inn JSON-filen:
+Statistikken på «I lufta» og «Siste tur» på forsiden er summer fra Flylogg, som hentes hver mandag
+([beslutning 0011](docs/decisions/0011-flight-totals-from-flylogg.md)). Tester, forhåndsvisninger og lokale bygg bruker
+`src/data/flight-stats.json`, som også er reserven. Den lages lokalt fra IGC-filer:
 
 ```bash
 npm run flight-stats -- "<mappe med IGC-filer>" --exclude "<navn>,<navn>"

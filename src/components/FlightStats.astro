@@ -1,6 +1,6 @@
 ---
-// Samlet flystatistikk fra IGC-filene. Tallene lages lokalt med scripts/flight-stats.mjs og ligger i
-// src/data/flight-stats.json. Ingen spor eller posisjoner publiseres.
+// Samlet flystatistikk. Tallene ligger i src/data/flight-stats.json, som bygget av main bytter ut med summene fra
+// Flylogg (scripts/use-flight-stats.mjs). Ingen spor eller posisjoner publiseres.
 //
 // Søylene er SVG med bredde som attributt, ikke som style, så de virker med streng CSP.
 import data from '../data/flight-stats.json';

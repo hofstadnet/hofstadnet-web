@@ -125,7 +125,7 @@ export const nb = {
     year: 'År',
     hoursColumn: 'Timer',
     flightsColumn: 'Turer',
-    source: (date: string) => `Regnet ut fra IGC-loggene fra variometer og telefon, sist oppdatert ${date}.`,
+    source: (date: string) => `Regnet ut fra flyloggen min, sist oppdatert ${date}.`,
     date: 'Dato',
     wing: 'Vinge',
     wings: 'Vinger',

@@ -7,7 +7,7 @@ interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const text = t(lang);
 const s = text.status;
-// Siste loggførte tur fra IGC-filene (scripts/flight-stats.mjs). Oppdateres når skriptet kjøres etter nye turer.
+// Siste loggførte tur med spor, fra flytallene (scripts/use-flight-stats.mjs)
 const lastFlight = flightStats.lastFlight;
 const firstYear = new Date(flightStats.firstFlight).getFullYear();
 const statsUrl = `${urls(lang).area('luft')}#${text.anchors.flightStats}`;

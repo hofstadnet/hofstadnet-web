@@ -1,6 +1,7 @@
 # 0009: Sidene for Flylogg ligger i Flylogg
 
-- **Status:** Vedtatt. Erstatter [0007](0007-flylogg-pages.md).
+- **Status:** Vedtatt. Erstatter [0007](0007-flylogg-pages.md). Delen om personvernsiden er erstattet av
+  [0013](0013-shared-privacy-page.md).
 
 ## Bakgrunn
 [0007](0007-flylogg-pages.md) la hjemmesiden og personvernsiden for Flylogg på hofstad.net, fordi alt på

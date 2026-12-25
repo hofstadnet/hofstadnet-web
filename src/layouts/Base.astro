@@ -2,20 +2,23 @@
 import '@fontsource/barlow-semi-condensed/600.css';
 import '@fontsource/barlow-semi-condensed/700.css';
 import '../styles/base.css';
+import type { ShareImage } from '../lib/posts';
 import { t, urls, otherLang, type Lang } from '../i18n';
 
 // lang: språket til siden. alternate: den samme siden på det andre språket, eller forsiden eller arkivet der når
 // siden ikke er oversatt. translation sier om alternate er en oversettelse, og bare da får siden hreflang-lenker.
 interface Props {
   lang: Lang; alternate: string; translation?: boolean;
-  title?: string; description?: string; shareImage?: string; structuredData?: Record<string, unknown>;
+  title?: string; description?: string; shareImage?: ShareImage; structuredData?: Record<string, unknown>;
+  // article: datoene til et innlegg
+  article?: { published: Date; updated?: Date };
   // noindex: siden skal ikke i søkemotorer og får ingen canonical (404-siden)
   noindex?: boolean;
 }
-const { lang, alternate, translation = false, title, structuredData, noindex = false } = Astro.props;
+const { lang, alternate, translation = false, title, structuredData, noindex = false, article } = Astro.props;
 const text = t(lang);
 const other = otherLang(lang);
-const { description = text.site.description, shareImage = text.site.shareImage } = Astro.props;
+const { description = text.site.description, shareImage = { src: text.site.shareImage, width: 1200, height: 630, alt: '' } } = Astro.props;
 // Strukturert data (schema.org) for søkemotorer. type="application/ld+json" er data og kjøres aldri som skript,
 // så CSP stopper det ikke. «<» escapes så teksten ikke kan avslutte script-elementet.
 const jsonLd = structuredData ? JSON.stringify({ '@context': 'https://schema.org', ...structuredData }).replace(/</g, '\\u003c') : null;
@@ -49,10 +52,17 @@ const versions = { [lang]: canonical, [other]: alternateUrl } as Record<Lang, UR
     <link rel="alternate" type="application/rss+xml" title={text.site.feedTitle} href={urls(lang).rss} />
     <link rel="alternate" type="application/rss+xml" title={t(other).site.otherFeedTitle} href={urls(other).rss} />
     <meta property="og:site_name" content="Hofstad.NET" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+    {article?.updated && <meta property="article:modified_time" content={article.updated.toISOString()} />}
     <meta property="og:title" content={title ?? 'Hofstad.NET'} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(shareImage, Astro.site)} />
+    <meta property="og:image" content={new URL(shareImage.src, Astro.site)} />
+    {/* Med målene her vises bildet også første gang en lenke deles. */}
+    <meta property="og:image:width" content={String(shareImage.width)} />
+    <meta property="og:image:height" content={String(shareImage.height)} />
+    {shareImage.alt && <meta property="og:image:alt" content={shareImage.alt} />}
     <meta property="og:locale" content={text.ogLocale} />
     {translation && <meta property="og:locale:alternate" content={t(other).ogLocale} />}
     <meta name="twitter:card" content="summary_large_image" />

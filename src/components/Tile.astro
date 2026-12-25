@@ -6,10 +6,12 @@ import { areaName } from '../lib/areas';
 interface Props { post: Post; }
 const { post } = Astro.props;
 const d = post.data;
+// Flisen er 120 px bred, men inntil 124 px høy når teksten går over flere linjer. Bildet (240 × 184) må da være 162 px
+// bredt for å dekke høyden, så «sizes» er større enn bredden på flisen.
 ---
 <li>
   <a class:list={[{ 'has-video': d.hasVideo, 'no-img': !(d.thumbnail ?? d.image) }]} href={postUrl(post)}>
-    {(d.thumbnail ?? d.image) && <div class="media"><Picture src={(d.thumbnail ?? d.image)!} alt="" formats={['avif', 'webp']} width={240} height={184} fit="cover" position={d.thumbnail ? 'center' : d.imageFocus} loading="lazy" /></div>}
+    {(d.thumbnail ?? d.image) && <div class="media"><Picture src={(d.thumbnail ?? d.image)!} alt="" formats={['avif', 'webp']} width={240} height={184} widths={[240, 360, 480]} sizes="162px" fit="cover" position={d.thumbnail ? 'center' : d.imageFocus} loading="lazy" /></div>}
     <span>{d.areas.map((a) => areaName(a, post.lang)).join(' · ')}</span>
     <time datetime={formatDateIso(d.published)}>{formatDateShort(d.published, post.lang)}</time>
     <b>{d.title}</b>

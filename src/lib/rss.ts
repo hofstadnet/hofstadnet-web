@@ -42,7 +42,7 @@ export async function feed(context: APIContext, lang: Lang) {
     posts.map(async (p) => {
       const { Content } = await render(p.entry);
       const body = await container.renderToString(Content);
-      const image = await shareImage(p);
+      const image = (await shareImage(p))?.src;
       const top = image ? `<p><img src="${image}" alt="${p.data.imageAlt.replace(/"/g, '&quot;')}" /></p>` : '';
       return {
         title: p.data.title,

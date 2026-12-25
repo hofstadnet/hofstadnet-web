@@ -103,12 +103,19 @@ export function relatedPosts(current: Post, all: Post[], count = 3): Post[] {
     .map((r) => r.p);
 }
 
-// Delingsbilde (Open Graph, 1200 × 630) fra hovedbildet til et innlegg, eller fra det første innlegget i en
+export interface ShareImage { src: string; width: number; height: number; alt: string; }
+
+// Delingsbilde (Open Graph, 1200 × 630, eller mindre i samme format når originalen er mindre) fra hovedbildet til et innlegg, eller fra det første innlegget i en
 // liste som har bilde. Gir undefined når ingen har bilde, og da brukes standardbildet i Base.astro.
-export async function shareImage(posts: Post | Post[]): Promise<string | undefined> {
-  const image = [posts].flat().find((p) => p.data.image)?.data.image;
+export async function shareImage(posts: Post | Post[]): Promise<ShareImage | undefined> {
+  const post = [posts].flat().find((p) => p.data.image);
+  const image = post?.data.image;
   if (!image) return undefined;
-  return (await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src;
+  // Små bilder forstørres ikke, og da ville fila ikke hatt målene som oppgis i sidehodet
+  const width = Math.min(1200, image.width, Math.floor(image.height * 1200 / 630));
+  const height = Math.round(width * 630 / 1200);
+  const { src } = await getImage({ src: image, width, height, fit: 'cover', format: 'jpg' });
+  return { src, width, height, alt: post.data.imageAlt };
 }
 
 const formats = new Map<string, Intl.DateTimeFormat>();

@@ -3,6 +3,7 @@ import Base from './Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import type { Lang } from '../i18n';
+import type { ShareImage } from '../lib/posts';
 import '../styles/home.css';
 import '../styles/post.css';
 
@@ -10,11 +11,12 @@ import '../styles/post.css';
 // Språk og lenken til det andre språket er beskrevet i Base.astro.
 interface Props {
   lang: Lang; alternate: string; translation?: boolean;
-  title: string; description?: string; shareImage?: string; structuredData?: Record<string, unknown>; noindex?: boolean;
+  title: string; description?: string; shareImage?: ShareImage; structuredData?: Record<string, unknown>; noindex?: boolean;
+  article?: { published: Date; updated?: Date };
 }
-const { lang, alternate, translation, title, description, shareImage, structuredData, noindex } = Astro.props;
+const { lang, alternate, translation, title, description, shareImage, structuredData, noindex, article } = Astro.props;
 ---
-<Base lang={lang} alternate={alternate} translation={translation} title={title} description={description} shareImage={shareImage} structuredData={structuredData} noindex={noindex}>
+<Base lang={lang} alternate={alternate} translation={translation} title={title} description={description} shareImage={shareImage} article={article} structuredData={structuredData} noindex={noindex}>
   <div class="wrap">
     <Header lang={lang} alternate={alternate} />
     <main id="content">

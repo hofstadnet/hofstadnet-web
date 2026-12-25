@@ -29,7 +29,7 @@ const image = await shareImage(post);
 // Hovedbildet vises øverst, unntatt i videoinnlegg: der er det forhåndsbildet til videoen og ville kommet to ganger.
 const showImage = d.image && !d.hasVideo;
 ---
-<Page lang={lang} alternate={alternate} translation={post.translated} title={d.title} description={d.summary} shareImage={image} structuredData={postStructuredData(post, image)}>
+<Page lang={lang} alternate={alternate} translation={post.translated} title={d.title} description={d.summary} shareImage={image} article={{ published: d.published, updated: d.updated }} structuredData={postStructuredData(post, image?.src)}>
   <div class:list={['post-wrap', { 'has-toc': hasToc }]}>
     <article class="post" data-pagefind-body>
       <a class="back" href={u.posts} data-pagefind-ignore><Arrow type="arrow" flipped /> {text.back}</a>
@@ -53,7 +53,7 @@ const showImage = d.image && !d.hasVideo;
             src={d.image!}
             alt={d.imageAlt ?? ''}
             widths={[720, 1080, 1440]}
-            sizes="(max-width: 760px) 100vw, 720px"
+            sizes="(max-width: 760px) calc(100vw - 40px), 720px"
             loading="eager"
             fetchpriority="high"
             class={`focus-${d.imageFocus}`}

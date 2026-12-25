@@ -87,6 +87,16 @@ Teksten skrives i Markdown.
 
 Bygget stopper hvis et påkrevd felt mangler, et område er ukjent eller et bilde ikke finnes.
 
+Bilder fra mobil eller kamera klargjøres før de sjekkes inn:
+
+```bash
+npm run images -- mitt-innlegg bilde-a.jpg bilde-b.jpg
+```
+
+De lagres som `1.jpg`, `2.jpg` og så videre i en mappe med innleggets navn i `src/assets/images/`, uten posisjon og annen
+metadata, snudd riktig vei og høyst 2400 px. HEIC gjøres om til JPEG først. Hele veien fra stikkord til publisert
+innlegg står i [new-post.md](docs/guidelines/new-post.md).
+
 ### Video og bildegalleri
 
 Innlegg med video eller galleri lagres som `.mdx`. Eksempler: `src/content/posts/deltaker-i-foto-video-konk-2019.mdx`
@@ -147,7 +157,7 @@ forklaringer blir engelske også i RSS. Eksempel: `src/content/posts-en/clug-roa
 | `wrangler.jsonc` | Oppsett for Cloudflare Workers |
 | `infra/` | Cloudflare-sonen som kode (OpenTofu) |
 | `tests/` | Playwright-tester og godkjente skjermbilder |
-| `scripts/` | Forhåndsvisning og kontroller som kjøres i bygget |
+| `scripts/` | Forhåndsvisning, klargjøring av bilder og kontroller som kjøres i bygget |
 | `.github/` | Arbeidsflyter, Dependabot og CODEOWNERS |
 
 ## Lisens

@@ -11,6 +11,7 @@
     "build": "astro check && astro build && pagefind --site dist",
     "test:e2e": "playwright test",
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "images": "node scripts/prepare-images.mjs",
     "test:lighthouse": "lhci autorun",
     "preview": "node scripts/preview.mjs",
     "check": "astro check"
@@ -20,7 +21,8 @@
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.7",
     "@fontsource/barlow-semi-condensed": "5.3.1",
-    "astro": "7.4.14"
+    "astro": "7.4.14",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

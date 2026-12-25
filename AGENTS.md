@@ -13,7 +13,8 @@ Cloudflare-sonen som kode i `infra/` (OpenTofu).
 |---|---|
 | `npm ci` | Etter kloning og etter endringer i `package-lock.json` |
 | `npm run build` | Før hver pull request. Typesjekker og bygger. |
-| `npm run test:unit` | Etter endringer i `src/lib/` eller `scripts/` |
+| `npm run images -- <innlegg> <bilde> …` | Før nye bilder sjekkes inn. Fjerner posisjon og annen metadata. |
+| `npm run test:unit` | Etter endringer i `src/lib/` eller `scripts/`, og etter nye bilder |
 | `npm run test:e2e` | Etter endringer i sider, komponenter, stilark, skript eller Workeren |
 | `node scripts/check-docs.mjs` | Etter endringer i dokumentasjon, arbeidsflyter eller filstruktur |
 
@@ -24,6 +25,8 @@ Cloudflare-sonen som kode i `infra/` (OpenTofu).
 - Nye oppgaver vurderes fra flere perspektiver før de bygges ([task-review.md](docs/guidelines/task-review.md)).
 - Alle endringer går via pull request med grønne sjekker. Ikke push til `main`.
 - Oppdater dokumentasjonen i samme pull request som endringen ([documentation.md](docs/guidelines/documentation.md)).
+- Stikkord eller bilder til et innlegg følger [new-post.md](docs/guidelines/new-post.md): ingenting pushes før forfatteren
+  har godkjent utkastet.
 - Endringer i Cloudflare gjøres i `infra/`, aldri i dashbordet.
 - Ingen hemmeligheter, tokens eller private opplysninger i repoet. Repoet er offentlig.
 - Content-Security-Policy tillater ikke innebygd kode, og Trusted Types stopper `innerHTML` o.l.

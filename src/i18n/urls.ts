@@ -11,6 +11,7 @@ const areaSlugs = {
   en: { luft: 'air', natur: 'nature', vann: 'water', 'foto-video': 'photo-video', skjerm: 'screen' },
 } as const;
 type AreaId = keyof (typeof areaSlugs)['nb'];
+export const areaIds = Object.keys(areaSlugs.nb) as AreaId[];
 
 const sections = {
   nb: { home: '/', posts: '/innlegg/', area: '/omrade/', tags: '/stikkord/', search: '/sok/', privacy: '/personvern/', rss: '/rss.xml' },

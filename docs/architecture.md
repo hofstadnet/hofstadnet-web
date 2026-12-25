@@ -99,7 +99,7 @@ Adresser:
 |---|---|---|
 | `/` | `/en/` | Forside med flystatus, lenker og nyeste innlegg |
 | `/innlegg/` og `/innlegg/<filnavn>/` | `/en/posts/` og `/en/posts/<filnavn>/` | Arkiv og innlegg. Samme filnavn på begge språk. |
-| `/omrade/<id>/` | `/en/area/<navn>/` | Innlegg per område. Engelske navn: `air`, `nature`, `water`, `photo-video`, `screen`. |
+| `/omrade/<id>/` | `/en/area/<navn>/` | Innlegg per område. Engelske navn: `air`, `nature`, `water`, `photo-video`, `screen`. Områder uten innlegg vises ikke i menyen og har `noindex`, og kommer fram med det første innlegget. |
 | `/stikkord/` og `/stikkord/<stikkord>/` | `/en/tags/` og `/en/tags/<stikkord>/` | Innlegg per stikkord. Stikkordene er ulike på hvert språk. |
 | `/sok/` | `/en/search/` | Søk uten JavaScript, brukt av 404-siden og søkefeltet i Google |
 | `/personvern/` | `/en/privacy/` | Hva siden samler inn |

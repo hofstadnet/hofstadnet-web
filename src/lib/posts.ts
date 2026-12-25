@@ -23,12 +23,16 @@ export const typeLabel = (type: PostType, lang: Lang): string => t(lang).types[t
 
 const newestFirst = (a: Post, b: Post) => b.data.published.valueOf() - a.data.published.valueOf();
 
+// De visuelle testene bygger siden med POSTS_UNTIL (playwright.config.ts), så nye innlegg ikke endrer skjermbildene.
+const postsUntil = process.env.POSTS_UNTIL ? new Date(process.env.POSTS_UNTIL) : undefined;
+
 // Publiserte innlegg på et språk, nyeste først. Utkast tas bare med under lokal utvikling.
 // Engelske innlegg uten norsk innlegg med samme ID stopper bygget.
 export async function getPosts(lang: Lang = 'nb'): Promise<Post[]> {
   const norwegian = await getCollection('posts');
   const english = await getCollection('postsEn');
-  const visible = (e: CollectionEntry<'posts'>) => import.meta.env.DEV || !e.data.draft;
+  const visible = (e: CollectionEntry<'posts'>) =>
+    (import.meta.env.DEV || !e.data.draft) && (!postsUntil || e.data.published <= postsUntil);
 
   if (lang === 'nb') {
     const translated = new Set(english.map((e) => e.id));

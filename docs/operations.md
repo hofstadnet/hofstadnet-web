@@ -46,6 +46,8 @@ og CodeQL. Dermed må også Kvalitet være grønn før en Dependabot-oppdatering
   sjekker at mørk visning er standard også når systemet er lyst, og sender rapporter til `/api/csp`.
 - **Skjermbilder** (`tests/visual.spec.ts`): forside, innlegg og «I lufta» i mørk og lys visning på pc og mobil,
   den engelske forsiden i mørk visning på pc, og søkepanelet. Flystatusen er dekket til. Maks 1 % avvik.
+  Testene lager et eget bygg med innleggene til og med datoen i `playwright.config.ts`, så et nytt innlegg ikke krever nye
+  skjermbilder.
 
 ## Overvåking og varsler
 

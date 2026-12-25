@@ -102,7 +102,7 @@ Adresser:
 | `/omrade/<id>/` | `/en/area/<navn>/` | Innlegg per område. Engelske navn: `air`, `nature`, `water`, `photo-video`, `screen`. Områder uten innlegg vises ikke i menyen og har `noindex`, og kommer fram med det første innlegget. |
 | `/stikkord/` og `/stikkord/<stikkord>/` | `/en/tags/` og `/en/tags/<stikkord>/` | Innlegg per stikkord. Stikkordene er ulike på hvert språk. |
 | `/sok/` | `/en/search/` | Søk uten JavaScript, brukt av 404-siden og søkefeltet i Google |
-| `/personvern/` | `/en/privacy/` | Hva siden samler inn |
+| `/personvern/` | `/en/privacy/` | Personvernet for hofstad.net, Flylogg, Været og Status, med ett avsnitt per side ([0013](decisions/0013-shared-privacy-page.md)) |
 | `/rss.xml` | `/en/rss.xml` | RSS med hele innleggene |
 | `/404.html` | `/en/404.html` | Vises for ukjente adresser. Cloudflare leverer den nærmeste, så adresser under `/en/` får den engelske. Har `noindex` og ingen canonical. |
 | `/sitemap-index.xml` | | Nettstedskart for begge språk, med `lastmod` og lenker mellom språkversjonene |

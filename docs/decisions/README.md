@@ -17,7 +17,8 @@ ble tatt, står i git-historikken.
 | [0006](0006-logs-without-ip.md) | Logger uten IP og nettleserinfo | Vedtatt |
 | [0007](0007-flylogg-pages.md) | Offentlige sider for Flylogg på hofstad.net | Erstattet av [0009](0009-flylogg-pages-in-flylogg.md) |
 | [0008](0008-no-pull-request-target.md) | Ingen `pull_request_target`, og automatisk merge av Dependabot på `pull_request` | Vedtatt |
-| [0009](0009-flylogg-pages-in-flylogg.md) | Sidene for Flylogg ligger i Flylogg | Vedtatt |
+| [0009](0009-flylogg-pages-in-flylogg.md) | Sidene for Flylogg ligger i Flylogg | Personvernet erstattet av [0013](0013-shared-privacy-page.md) |
 | [0010](0010-monitoring-from-cloudflare.md) | Overvåking med cron i Workeren | Vedtatt |
 | [0011](0011-flight-totals-from-flylogg.md) | Flytall fra Flylogg, som summer | Erstattet av [0012](0012-no-flight-statistics.md) |
 | [0012](0012-no-flight-statistics.md) | Ingen flystatistikk på hofstad.net | Vedtatt |
+| [0013](0013-shared-privacy-page.md) | Én felles personvernside for alle sidene | Vedtatt |

@@ -1,7 +1,9 @@
 ---
 import Page from '../../layouts/Page.astro';
 import { t, urls, otherLang, type Lang } from '../../i18n';
-// Personvernsiden. Teksten står i src/i18n/nb.ts og en.ts («privacy») og skal si det samme på begge språk.
+// Den felles personvernsiden for hofstad.net, Flylogg, Været og Status, med ett avsnitt per side. De andre sidene
+// lenker hit med ankeret til sitt avsnitt (#flylogg, #vaeret, #status), så id-ene endres ikke. Teksten står i
+// src/i18n/nb.ts og en.ts («privacy») og skal si det samme på begge språk.
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const text = t(lang).privacy;
@@ -10,11 +12,22 @@ const text = t(lang).privacy;
   <article class="post">
     <h1>{text.title}</h1>
     <p class="summary">{text.summary}</p>
-    {text.sections.map((s) => (
-      <>
-        <h2>{s.heading}</h2>
-        <p>{s.text}</p>
-      </>
+    <nav aria-label={text.contents}>
+      <ul>
+        {text.sites.map((site) => <li><a href={`#${site.id}`}>{site.heading}</a></li>)}
+      </ul>
+    </nav>
+    {text.sites.map((site) => (
+      <section aria-labelledby={site.id}>
+        <h2 id={site.id}>{site.heading}</h2>
+        {site.sections.map((s) => (
+          <>
+            <h3>{s.heading}</h3>
+            <p>{s.text}</p>
+          </>
+        ))}
+      </section>
     ))}
+    <p><small>{text.updated}</small></p>
   </article>
 </Page>

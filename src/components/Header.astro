@@ -33,6 +33,15 @@ const otherText = t(other).language;
       <Icon name="search" class="ico" /><span>{text.header.search}</span>
     </a>
     {hero && <a class="handle" href="https://www.instagram.com/krishofs/" target="_blank" rel="noopener">@krishofs <Arrow /></a>}
+    {/* «Mer»: de andre sidene på domenet. Samme lenker står i menyene i Flylogg, Været og Status. */}
+    <details class="more" data-more>
+      <summary aria-label={text.header.more} title={text.header.more}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" /><circle cx="12" cy="12" r="1.7" /><circle cx="19" cy="12" r="1.7" /></svg></summary>
+      <div class="more-panel" role="group" aria-label={text.header.sites}>
+        <a href="https://flights.hofstad.net/">{text.header.flylogg} <Arrow /></a>
+        <a href="https://wx.hofstad.net/">{text.header.weather} <Arrow /></a>
+        <a href="https://status.hofstad.net/">{text.header.status} <Arrow /></a>
+      </div>
+    </details>
     <a class="lang-switch" href={alternate} hreflang={other} lang={other} aria-label={`${otherText.short} – ${otherText.label}`}>{otherText.short}</a>
     <button class="mode" type="button" role="switch" aria-checked="true" aria-label={text.client.theme.toLight} data-theme-toggle>
       <Icon name="moon" class="ico i-moon" /><Icon name="sun" class="ico i-sun" />
@@ -54,6 +63,7 @@ const otherText = t(other).language;
 <script>
   import '../scripts/theme.js';
   import '../scripts/search-panel.js';
+  import '../scripts/more-menu.js';
 </script>
 
 <style>
@@ -102,6 +112,28 @@ const otherText = t(other).language;
   .search-panel-results :global(a:hover), .search-panel-results :global(a:focus-visible) { color: var(--hover); }
   .search-panel-results :global(p) { margin: 0 4px 10px; font-size: 14px; color: var(--text); }
   .search-panel-results :global(mark) { background: none; color: var(--ink); font-weight: 700; }
+  /* «Mer»: rund knapp som søkeknappen på mobil, panelet under til høyre */
+  .more { position: relative; margin-left: 10px; }
+  .more summary { list-style: none; cursor: pointer; display: grid; place-items: center; width: 32px; height: 30px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary:hover { border-color: var(--soft); }
+  .more summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .more summary svg { width: 18px; height: 18px; fill: currentColor; }
+  :global(.hero) .more summary { color: #fff; border-color: rgba(255, 255, 255, .45); background: rgba(13, 34, 48, .25); }
+  .more-panel {
+    position: absolute; right: 0; top: calc(100% + 10px); z-index: 20; min-width: 220px; display: grid; gap: 2px; padding: 6px;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 16px 40px rgba(8, 16, 28, .35);
+  }
+  .top nav .more-panel a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 10px; color: var(--ink); font-size: 15.5px; }
+  .top nav .more-panel a:hover, .top nav .more-panel a:focus-visible { background: var(--rule); color: var(--ink); }
+  :global(.hero) .more-panel { background: rgba(13, 34, 48, .82); border-color: rgba(255, 255, 255, .18); -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15); }
+  :global(.hero) .top nav .more-panel a, :global(.hero) nav .more-panel a { color: #fff; text-shadow: none; }
+  :global(.hero) nav .more-panel a:hover { background: rgba(255, 255, 255, .14); }
+  .top nav .more + .lang-switch { margin-left: 6px; }
+  @media (max-width: 620px) { .more { margin-left: 2px; } .top nav .more + .lang-switch { margin-left: 4px; } }
+  /* Telefoner: menyen skal fortsatt få plass på én linje med logoen (se base.css), og panelet henger under høyre
+     kant av menyen, så det ikke går ut av skjermen */
+  @media (max-width: 460px) { .top nav { position: relative; } .more { position: static; margin-left: 0; } .more summary { width: 28px; } .top nav .more + .lang-switch { margin-left: 2px; } }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   @media (max-width: 620px) {
     .search-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -48,12 +48,12 @@ for (const path of pages) {
   }
 }
 
-// Breddene mellom 320 og 1280 px: vanlige telefoner, og rundt bruddpunktene i stilarkene (350, 460, 620 og 900 px)
+// Breddene mellom 320 og 1280 px: vanlige telefoner, og rundt bruddpunktene i stilarkene (380, 460, 500, 620, 720 og 900 px)
 for (const path of ['/', '/en/', '/omrade/luft/', '/en/area/air/', '/innlegg/clug-roadie-mtb-sykkelstativ/']) {
   test(`${path} får plass på alle skjermbredder`, async ({ page }) => {
     await page.goto(path);
     const tooWide: string[] = [];
-    for (const width of [320, 350, 351, 360, 375, 390, 402, 412, 430, 440, 460, 461, 480, 540, 620, 621, 768, 900, 901, 1024]) {
+    for (const width of [320, 350, 351, 360, 375, 380, 381, 390, 402, 412, 430, 440, 460, 461, 480, 500, 501, 540, 620, 621, 720, 721, 768, 900, 901, 1024]) {
       await page.setViewportSize({ width, height: 844 });
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (extra > 0) tooWide.push(`${width} px: ${extra} px for bred`);
@@ -266,4 +266,39 @@ test('bryteren gir lys visning, og valget huskes', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.goto('/en/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
+test('valget deles med de andre sidene på domenet (hn_visning)', async ({ page, context }) => {
+  await page.goto('/');
+  await page.locator('[data-theme-toggle]:visible').first().click();
+  const c = (await context.cookies()).find((x) => x.name === 'hn_visning');
+  expect(c?.value).toBe('light');
+  // Et valg på en annen side (Flylogg, Været, Status) går foran det som er lagret her
+  await context.addCookies([{ name: 'hn_visning', value: 'dark', url: page.url() }]);
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  // «Som systemet» fra Flylogg
+  await context.addCookies([{ name: 'hn_visning', value: 'auto', url: page.url() }]);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
+test('«Mer» lenker til Flylogg, Været og Status, og lukkes med Esc', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  const more = page.locator('[data-more]');
+  await more.locator('summary').click();
+  const links = more.locator('.more-panel a');
+  await expect(links).toHaveCount(3);
+  expect(await links.evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href))).toEqual([
+    'https://flights.hofstad.net/', 'https://wx.hofstad.net/', 'https://status.hofstad.net/',
+  ]);
+  // Panelet er helt innenfor skjermen
+  const box = await more.locator('.more-panel').boundingBox();
+  expect(box!.x).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(375);
+  await page.keyboard.press('Escape');
+  await expect(more).not.toHaveAttribute('open', '');
+  await expect(more.locator('summary')).toBeFocused();
 });

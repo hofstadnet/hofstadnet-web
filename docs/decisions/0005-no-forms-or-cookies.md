@@ -1,6 +1,7 @@
 # 0005: Ingen skjemaer og ingen informasjonskapsler
 
-- **Status:** Vedtatt
+- **Status:** Vedtatt. Informasjonskapselen for lys eller mørk visning er erstattet av
+  [0014](0014-shared-theme-cookie.md).
 
 ## Bakgrunn
 Siden er en personlig blogg med én forfatter. Skjemaer og informasjonskapsler gir mer angrepsflate, mer personvern å

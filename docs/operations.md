@@ -111,9 +111,10 @@ Issuen lister det som er galt. Den oppdateres når listen endrer seg, og lukkes 
 
 ### Når overvåkingen varsler
 
-E-posten «hofstadnet-web: ny feil i Workeren» med en linje som `monitor check=forside result=status-503
-dag=25desember26` betyr at sjekken har feilet to ganger med 70 sekunder mellom. Det kommer én e-post per feil per dag
-(UTC), også når feilen varer i flere dager.
+E-posten fra Cloudflare har emnet «[Alert] Workers real-time issue detected» og overskriften «Issue detected in
+hofstadnet-web». Den sier ikke hva som feilet. Trykk «Review the issue» for å se linjen, for eksempel
+`monitor check=forside result=status-503 dag=25desember26`. Den betyr at sjekken har feilet to ganger med 70 sekunder
+mellom. Det kommer én e-post per feil per dag (UTC), også når feilen varer i flere dager.
 
 1. Åpne siden selv, og kjør «Helsesjekk» for hånd for flere detaljer.
 2. `check` sier hva som feilet, og `result` hvorfor: en statuskode, `mangler-<hode>`, `tidsavbrudd`, `ingen-kontakt`, eller

@@ -7,7 +7,8 @@
 //
 // En sjekk som feiler, prøves én gang til etter 70 sekunder. Feiler den igjen, logges den med console.error. Det gir en
 // issue i Workers Observability, og Cloudflare sender e-post (docs/operations.md, «Når overvåkingen varsler»).
-// Loggen har bare faste verdier fra koden, aldri innhold fra svaret.
+// Cloudflare sender bare e-post første gang en issue oppstår. Linjen slutter derfor med dagen, så samme feil gir en ny
+// issue og en ny e-post neste dag den oppstår. Loggen har bare faste verdier fra koden, aldri innhold fra svaret.
 
 const SITE = 'https://hofstad.net';
 const TIMEOUT_MS = 20_000;
@@ -74,6 +75,15 @@ async function run(names, fetcher) {
   return results.filter(([, problem]) => problem);
 }
 
+const MONTHS = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober',
+  'november', 'desember'];
+
+/**
+ * Dagen i UTC, for eksempel «25desember26». Cloudflare bytter ut vanlige datoer (2026-12-25) og årstall med
+ * fire sifre når feil grupperes, og da ville flere dager blitt samme issue.
+ */
+export const day = (date) => `${date.getUTCDate()}${MONTHS[date.getUTCMonth()]}${date.getUTCFullYear() % 100}`;
+
 /** Kjører sjekkene og logger resultatet. Returnerer feilene som sto seg etter nytt forsøk. */
 export async function monitor(fetcher, wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))) {
   let problems = await run(Object.keys(CHECKS), fetcher);
@@ -82,6 +92,6 @@ export async function monitor(fetcher, wait = (ms) => new Promise((resolve) => s
     problems = await run(problems.map(([name]) => name), fetcher);
   }
   if (!problems.length) console.log('monitor result=ok');
-  for (const [name, problem] of problems) console.error(`monitor check=${name} result=${problem}`);
+  for (const [name, problem] of problems) console.error(`monitor check=${name} result=${problem} dag=${day(new Date())}`);
   return problems;
 }

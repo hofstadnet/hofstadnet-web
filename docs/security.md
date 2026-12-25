@@ -55,7 +55,7 @@ Workers Logs inneholder bare linjene Workeren skriver selv, og ingen personopply
 | Linje | Eksempel |
 |---|---|
 | Én linje per kall til `/api/` (`console.log`) | `api path=/api/status status=200 result=not-live cache=hit`, `api path=/api/csp status=204 reports=1` |
-| Overvåkingen hvert 5. minutt (`console.log`, eller `console.error` ved feil) | `monitor result=ok`, `monitor check=forside result=status-503` |
+| Overvåkingen hvert 5. minutt (`console.log`, eller `console.error` ved feil) | `monitor result=ok`, `monitor check=forside result=status-503 dag=25desember26` |
 | Brudd på CSP og Trusted Types (`console.warn`) | Se [Rapporter om brudd](#rapporter-om-brudd) |
 | Ukjent svar fra LiveTrack24 (`console.warn`) | `LiveTrack24: unknown-format (5120 tegn)`, `LiveTrack24: http-error 503`, `LiveTrack24: no-response TimeoutError`. Fast årsakskode og lengde, aldri innholdet i svaret |
 
@@ -69,8 +69,8 @@ Workers Logs inneholder bare linjene Workeren skriver selv, og ingen personopply
 - **Issues** (feilgrupperingen i Workers Observability) lagrer nettleserinfo (`user-agent`) og land (`cf-ipcountry`) for
   kall fra besøkende som ender med `console.error`, en feil i koden eller en 5xx-kode. Kall til `/api/` gjør derfor ingen
   av delene: uventede feil fanges, og svaret er «unknown» eller 204. Bare overvåkingen bruker `console.error`, og den
-  kjører uten noen besøkende. Stopper Cloudflare selv et kall, for eksempel ved for høyt minnebruk, kan det likevel bli
-  en issue. Detaljene slettes etter 7 dager.
+  kjører uten noen besøkende. To unntak styrer Cloudflare selv: et kall som stoppes, for eksempel ved for høyt
+  minnebruk, og kall som ligner leting etter svakheter («Potential vulnerability scan»). Detaljene slettes etter 7 dager.
 - Loggene lagres hos Cloudflare i inntil 7 dager (gratisplanen).
 
 ## Cloudflare-sonen

@@ -63,6 +63,11 @@ Endringer gjort i dashbordet blir rapportert av avvikssjekken og overskrevet ved
 
 - **Worker-varselet** «hofstadnet-web: ny feil i Workeren» (`workers_observability_real_time_issue`): Cloudflare-
   provideren godtar ikke varseltypen ennå. Legg det inn i `alerts` i `terraform.tfvars` og importer det når den gjør det.
+- **Regelen som starter Worker-varselet:** en «issue automation» for hofstadnet-web, med samme navn som varselet, som
+  slår inn ved første forekomst (`afterOccurrences: 1`). Uten den sendes det ingen e-post. Den ligger under
+  `/accounts/{konto}/workers/observability/issues/automations` i API-et. Ikke bruk regelen for feil som kommer tilbake
+  (`afterInactivitySeconds`): den varsler også hver gang en robot leter etter kjente svakheter, selv om issuen er satt
+  til «Ignored».
 - **Email Routing:** målet for videresendingen er en privat e-postadresse som ikke skal stå i et offentlig repo.
 - **Postene for selve siden** (hofstad.net og www) lages av Workeren som custom domain.
 - **API-tokenene og R2-bøtta** for OpenTofu, fordi koden ikke skal kunne lage sine egne nøkler.

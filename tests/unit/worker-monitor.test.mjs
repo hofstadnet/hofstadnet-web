@@ -1,7 +1,7 @@
 // Enhetstester for overvåkingen i Workeren (worker/monitor.js), uten nettverk og uten ventetid.
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { monitor, RETRY_MS } from '../../worker/monitor.js';
+import { day, monitor, RETRY_MS } from '../../worker/monitor.js';
 
 let lines;
 let errors;
@@ -54,7 +54,9 @@ test('feil som står seg, logges én gang hver med faste verdier', async () => {
     'https://hofstad.net/rss.xml': () => { throw new TypeError('hemmelig'); },
     'https://hofstad.net/pagefind/pagefind.js': () => { throw new DOMException('hemmelig', 'TimeoutError'); },
   }), wait);
-  assert.deepEqual(errors.sort(), [
+  const today = ` dag=${day(new Date())}`;
+  assert.ok(errors.every((line) => line.endsWith(today)));
+  assert.deepEqual(errors.map((line) => line.slice(0, -today.length)).sort(), [
     'monitor check=forside result=status-503',
     'monitor check=forside-en result=mangler-content-security-policy',
     'monitor check=rss result=ingen-kontakt',
@@ -62,6 +64,11 @@ test('feil som står seg, logges én gang hver med faste verdier', async () => {
     'monitor check=www result=feil-adresse',
   ]);
   assert.deepEqual(lines, []);
+});
+
+test('dagen skrives uten skilletegn, så Cloudflare ikke bytter den ut', () => {
+  assert.equal(day(new Date('2026-12-25T23:59:59Z')), '25desember26');
+  assert.equal(day(new Date('2027-01-01T00:00:00Z')), '1januar27');
 });
 
 test('/api/status: unknown, ukjent verdi, gammelt og ugyldig tidspunkt er feil', async () => {

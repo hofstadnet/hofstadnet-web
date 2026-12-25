@@ -168,6 +168,9 @@ Siden er på norsk (`lang="nb"`) på rot og på engelsk (`lang="en"`) under `/en
 - **Innlegg:** engelske versjoner ligger i `src/content/posts-en/` med samme filnavn, og har bare tittel, ingress,
   alt-tekst, stikkord og tekst. Resten hentes fra det norske innlegget (`getPosts` i `src/lib/posts.ts`). Engelske
   innlegg og lister finnes bare for oversatte innlegg.
+- **«Mer» og lys/mørk:** «Mer» i toppmenyen lenker til Flylogg, Været og Status, som har lenker hit og til hverandre i
+  sine menyer. Mørk visning er standard, og valget deles med de andre sidene i informasjonskapselen `hn_visning`
+  ([0014](decisions/0014-shared-theme-cookie.md)).
 - **Språkvelger:** «EN» eller «NO» ved siden av lys/mørk-knappen lenker til den samme siden på det andre språket.
   Uten oversettelse lenker den til arkivet (innlegg), oversikten over stikkord (enkeltstikkord) eller forsiden (404).
 - **For søkemotorer:** sider med oversettelse har `<link rel="alternate" hreflang>` for `nb`, `en` og `x-default`
@@ -197,6 +200,7 @@ konsekvenser og alternativene som ble vurdert.
 | [0007](decisions/0007-flylogg-pages.md) | Offentlige sider for Flylogg på hofstad.net (erstattet av 0009) |
 | [0008](decisions/0008-no-pull-request-target.md) | Ingen `pull_request_target`, og automatisk merge av Dependabot på `pull_request` |
 | [0009](decisions/0009-flylogg-pages-in-flylogg.md) | Sidene for Flylogg ligger i Flylogg |
+| [0014](decisions/0014-shared-theme-cookie.md) | Valget av lys eller mørk visning som informasjonskapsel på hele domenet |
 
 ### Videre utvikling
 

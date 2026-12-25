@@ -3,12 +3,14 @@ import Icon from './Icon.astro';
 import { areas, areaText } from '../lib/areas';
 import { inArea, type Post } from '../lib/posts';
 import { t, urls, type Lang } from '../i18n';
-// Raden med de fem områdene og antall innlegg i hvert.
+// Raden med områdene og antall innlegg i hvert. Områder uten innlegg vises ikke før det første innlegget er der,
+// bortsett fra på sin egen side.
 interface Props { lang: Lang; posts: Post[]; active?: string; }
 const { lang, posts, active } = Astro.props;
+const shown = areas.filter((a) => a.id === active || inArea(posts, a.id).length > 0);
 ---
 <ul class="areas" aria-label={t(lang).areasLabel}>
-  {areas.map((a) => (
+  {shown.map((a) => (
     <li>
       <a href={urls(lang).area(a.id)} aria-current={active === a.id ? 'page' : undefined}>
         <Icon name={a.icon} />

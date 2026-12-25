@@ -8,6 +8,8 @@ import AxeBuilder from '@axe-core/playwright';
 //  - ingen brudd på Content-Security-Policy og ingen JavaScript-feil
 const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
 const pages = [...sitemap.matchAll(/<loc>https:\/\/hofstad\.net([^<]*)<\/loc>/g)].map((m) => m[1]).concat('/finnes-ikke/', '/en/does-not-exist/');
+// Et område uten innlegg er ikke i nettstedskartet, men adressen virker og sjekkes likevel
+for (const path of ['/omrade/vann/', '/en/area/water/']) if (!pages.includes(path)) pages.push(path);
 
 const views = [
   { theme: 'dark', width: 1280, height: 900 },
@@ -157,6 +159,16 @@ test('søket finner innlegg på språket til siden', async ({ page }) => {
   const norwegian = page.locator('.search-results a');
   await expect(norwegian.first()).toHaveAttribute('href', /^\/innlegg\/clug-roadie-mtb-sykkelstativ\/$/);
   expect(await norwegian.evaluateAll((links) => links.every((a) => a.getAttribute('href')?.startsWith('/innlegg/')))).toBe(true);
+});
+
+// Områder uten innlegg er ikke i menyen, så besøkende ikke ender på en tom side. Tallet i menyen er antall innlegg.
+test('områdemenyen har bare områder med innlegg', async ({ page }) => {
+  for (const path of ['/', '/en/', '/innlegg/']) {
+    await page.goto(path);
+    const counts = await page.locator('.areas em').allTextContents();
+    expect(counts.length).toBeGreaterThan(0);
+    expect(counts.map(Number).every((n) => n > 0)).toBe(true);
+  }
 });
 
 // Et søk uten treff gir en vei videre, og den forsvinner når søket treffer

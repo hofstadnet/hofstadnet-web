@@ -89,7 +89,7 @@ const otherText = t(other).language;
   .search-panel form:focus-within { border-color: var(--accent); }
   .search-panel form > .ico { width: 18px; height: 18px; color: var(--soft); flex: none; }
   /* Bare vår egen lukkeknapp (×), ikke nettleserens tømmeknapp i søkefeltet */
-  .search-panel input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  .search-panel input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
   .search-panel input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 8px 0; border: 0; background: none; color: var(--ink); outline: none; }
   .search-panel button { all: unset; cursor: pointer; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: var(--soft); }
   .search-panel button:hover, .search-panel button:focus-visible { color: var(--ink); background: var(--rule); }

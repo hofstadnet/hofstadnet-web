@@ -3,7 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { existsSync, readdirSync, readFileSync, renameSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { counterpart, urls } from './src/i18n/urls.ts';
+import { areaIds, counterpart, urls } from './src/i18n/urls.ts';
 
 const SITE = 'https://hofstad.net';
 
@@ -13,16 +13,28 @@ const POSTS_DIR = 'src/content/posts';
 const POSTS_EN_DIR = 'src/content/posts-en';
 const postIds = (dir) => readdirSync(dir).filter((f) => /\.mdx?$/.test(f)).map((f) => [f.replace(/\.mdx?$/, ''), f]);
 const translated = new Set(postIds(POSTS_EN_DIR).map(([id]) => id));
+const frontmatter = (f) => readFileSync(`${POSTS_DIR}/${f}`, 'utf8').split(/^---$/m)[1] ?? '';
 const dates = new Map(
   postIds(POSTS_DIR)
     .flatMap(([id, f]) => {
-      const fm = readFileSync(`${POSTS_DIR}/${f}`, 'utf8').split(/^---$/m)[1] ?? '';
+      const fm = frontmatter(f);
       const field = (name) => fm.match(new RegExp(`^${name}:\\s*["']?(\\d{4}-\\d{2}-\\d{2})`, 'm'))?.[1];
       const date = field('updated') ?? field('published');
       return [[urls('nb').post(id), date], [urls('en').post(id), date]];
     })
     .filter(([, d]) => d),
 );
+
+// Områder uten publiserte innlegg er ikke med i nettstedskartet. Sidene har «noindex» til det første innlegget er der.
+const usedAreas = new Set(
+  postIds(POSTS_DIR).map(([, f]) => frontmatter(f)).filter((fm) => !/^draft:\s*true\b/m.test(fm))
+    .flatMap((fm) => (fm.match(/^areas:\s*\[([^\]]*)\]/m)?.[1] ?? '').split(',').map((id) => id.trim().replace(/^["']|["']$/g, ''))),
+);
+const emptyAreas = new Set(areaIds.filter((id) => !usedAreas.has(id)).flatMap((id) => [urls('nb').area(id), urls('en').area(id)]));
+const inSitemap = (page) => {
+  const { pathname } = new URL(page);
+  return pathname !== '/en/404/' && !emptyAreas.has(pathname);
+};
 
 // Hver side i nettstedskartet får lastmod (innlegg) og lenker til den samme siden på begge språk (hreflang),
 // når siden finnes på begge. Innlegg uten engelsk versjon og enkeltstikkord får ingen språklenker.
@@ -76,7 +88,7 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
-    sitemap({ serialize, filter: (page) => new URL(page).pathname !== '/en/404/' }),
+    sitemap({ serialize, filter: inSitemap }),
     notFoundPerLanguage,
   ],
   // Små skript ville ellers blitt lagt rett inn i HTML-en. CSP tillater bare skript fra egne filer.

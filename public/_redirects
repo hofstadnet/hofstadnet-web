@@ -26,6 +26,9 @@
 /tag/hpgt/                                     /stikkord/hpgt/                             301
 /tag/sykkel/                                   /stikkord/sykkel/                           301
 /tag/konkurranse/                              /stikkord/konkurranse/                      301
+/tag/hpgt                                      /stikkord/hpgt/                            301
+/tag/sykkel                                    /stikkord/sykkel/                          301
+/tag/konkurranse                               /stikkord/konkurranse/                     301
 /tag/*                                         /stikkord/                                  301
 # Vanlige adresser for nettstedskart, som søkemotorer prøver selv
 /sitemap.xml                                   /sitemap-index.xml                          301

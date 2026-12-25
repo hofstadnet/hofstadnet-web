@@ -15,7 +15,8 @@ logges med `console.error` og varsles på e-post gjennom varselet for nye feil i
 - Varsel etter omtrent fem til ti minutter, uten ny tjeneste, konto, hemmelighet eller kostnad.
 - Sjekken ser ikke at hele Cloudflare eller Workeren selv er nede. Det gjør de to sjekkene fra GitHub, men senere.
 - Cloudflare varsler bare første gang en issue oppstår, ikke når den kommer tilbake, heller ikke etter «Resolved».
-  Linjen i loggen har derfor med dagen, så samme feil gir én e-post per dag. Prøvd med testfeil 25.12.2026.
+  Linjen i loggen har derfor med dagen, så samme feil gir én e-post per dag. Prøvd med testfeil
+  fra en midlertidig Worker 25.12.2026, helt til innboksen.
 - Varselet trenger en egen regel i Cloudflare (issue automation) for å bli sendt. Den ligger utenfor `infra/`.
 - Sertifikatet kan ikke leses fra en Worker og sjekkes fortsatt av `health.yml`.
 

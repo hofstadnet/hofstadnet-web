@@ -21,15 +21,30 @@
 /category/video                                /omrade/foto-video/                         301
 /kontakt-oss                                   /#lenker                                    301
 /feed                                          /rss.xml                                    301
-# Andre gamle kategorier og stikkord. Stikkord uten egen side går til oversikten.
-/category/*                                    /innlegg/                                   301
+# Andre gamle kategorier og stikkord, én linje per adresse. Ikke bruk /tag/* eller /category/* her: i drift vinner et
+# slikt mønster over de mer presise linjene, selv om de står først. «wrangler dev» viser ikke det.
+/category/test                                 /innlegg/                                   301
+/category/generelt                             /innlegg/                                   301
+/category/turutstyr                            /innlegg/                                   301
+/category/turutstyr/                           /innlegg/                                   301
+/category/diy                                  /innlegg/                                   301
+/category/diy/                                 /innlegg/                                   301
+/tag/hpgt                                      /stikkord/hpgt/                             301
 /tag/hpgt/                                     /stikkord/hpgt/                             301
+/tag/sykkel                                    /stikkord/sykkel/                           301
 /tag/sykkel/                                   /stikkord/sykkel/                           301
+/tag/konkurranse                               /stikkord/konkurranse/                      301
 /tag/konkurranse/                              /stikkord/konkurranse/                      301
-/tag/hpgt                                      /stikkord/hpgt/                            301
-/tag/sykkel                                    /stikkord/sykkel/                          301
-/tag/konkurranse                               /stikkord/konkurranse/                     301
-/tag/*                                         /stikkord/                                  301
+/tag/clug                                      /stikkord/                                  301
+/tag/clug/                                     /stikkord/                                  301
+/tag/sykkelfeste                               /stikkord/                                  301
+/tag/sykkelfeste/                              /stikkord/                                  301
+/tag/kickstarter                               /stikkord/                                  301
+/tag/kickstarter/                              /stikkord/                                  301
+/tag/video                                     /stikkord/                                  301
+/tag/video/                                    /stikkord/                                  301
+/tag/2019                                      /stikkord/                                  301
+/tag/2019/                                     /stikkord/                                  301
 # Vanlige adresser for nettstedskart, som søkemotorer prøver selv
 /sitemap.xml                                   /sitemap-index.xml                          301
 /sitemap_index.xml                             /sitemap-index.xml                          301

@@ -148,7 +148,7 @@ export const en: Dictionary = {
     summary: 'In short: the site does not collect information about you, only anonymous visitor numbers.',
     sections: [
       { heading: 'No cookies or profiling',
-        text: 'Hofstad.NET uses no cookies and no ads, and does not track you between pages or websites. Fonts, images and scripts are served by the site itself, with one exception described below.' },
+        text: 'Hofstad.NET uses no cookies and no ads, and does not track you between pages or websites. Fonts, images and scripts are served by the site itself, with one exception described below. If you are signed in to the flight log, the weather page or the status page, they have set the cookie hn_innlogget=1 on the whole domain, so you only sign in once. It holds nothing about you, and your browser also sends it here, but Hofstad.NET does not read it.' },
       { heading: 'Visitor numbers',
         text: 'The site uses Cloudflare Web Analytics to count page views and measure how fast the pages load. A small script from Cloudflare sends the address of the page you are viewing, where you came from, browser type, country and load times. It uses no cookies, stores nothing in your browser and does not build a profile of you. I only see aggregated numbers.' },
       { heading: 'Flight status on the front page',

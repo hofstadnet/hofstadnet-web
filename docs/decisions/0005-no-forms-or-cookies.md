@@ -18,6 +18,9 @@ forklare og krav om samtykke, uten at siden trenger dem.
 - Workeren tar ikke imot innhold fra besøkende, bortsett fra CSP-rapporter fra nettleseren, som er begrenset i
   størrelse og logges uten personopplysninger (se [docs/security.md](../security.md#rapporter-om-brudd)).
 - Et skjema eller en informasjonskapsel krever en ny beslutning som erstatter denne.
+- Tillegg 25.12.2026: de innloggede sidene på underdomenene setter hintet `hn_innlogget=1` på hele domenet for felles
+  innlogging (beslutning 0028 i hofstadnet/flights). Nettleseren sender det også hit, men denne siden setter og leser
+  ingen informasjonskapsler, så beslutningen står. Personvernsiden sier det.
 
 ## Alternativer som ble vurdert
 **Kontaktskjema:** krever robotsjekk, rate limiting og et sted å lagre innsendinger, og gir lite for en personlig

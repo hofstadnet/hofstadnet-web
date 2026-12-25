@@ -154,7 +154,7 @@ export const nb = {
     summary: 'Kort fortalt: siden samler ikke inn opplysninger om deg, bare anonyme besøkstall.',
     sections: [
       { heading: 'Ingen informasjonskapsler eller profilering',
-        text: 'Hofstad.NET bruker ingen informasjonskapsler og ingen annonser, og følger deg ikke mellom sider eller nettsteder. Skrift, bilder og skript ligger på siden selv, med ett unntak som er beskrevet under.' },
+        text: 'Hofstad.NET bruker ingen informasjonskapsler og ingen annonser, og følger deg ikke mellom sider eller nettsteder. Skrift, bilder og skript ligger på siden selv, med ett unntak som er beskrevet under. Er du innlogget på Flylogg, værsiden eller statussiden, har de satt informasjonskapselen hn_innlogget=1 på hele domenet, så du slipper å logge inn på hver av dem. Den har ingenting om deg, og nettleseren sender den også hit, men Hofstad.NET leser den ikke.' },
       { heading: 'Besøkstall',
         text: 'Siden bruker Cloudflare Web Analytics for å telle sidevisninger og måle hvor raskt sidene lastes. Et lite skript fra Cloudflare sender adressen til siden du ser på, hvor du kom fra, nettlesertype, land og lastetider. Det bruker ingen informasjonskapsler, lagrer ingenting i nettleseren din og lager ingen profil av deg. Jeg ser bare samlede tall.' },
       { heading: 'Flystatus på forsiden',

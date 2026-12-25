@@ -4,7 +4,7 @@ summary: "Et kart over flystedene i Harstad, Kvæfjord og omegn, med vindretning
 published: 2026-09-24
 areas: [skjerm]
 type: project
-tags: [hpgt, flysteder, vaer]
+tags: [hpgt, flysteder, vær]
 image: ../../assets/images/flysteder.jpg
 imageAlt: "Kartet på flysteder.hpgt.com med flysteder og vindstatus"
 ---

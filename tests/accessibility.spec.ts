@@ -229,6 +229,28 @@ test('delingsbildet følger språket på siden', async ({ page }) => {
   expect(response.status()).toBe(200);
 });
 
+// Målene oppgis i sidehodet, så bildet må ha dem
+test('innlegg har riktige opplysninger for deling', async ({ page }) => {
+  await page.goto('/innlegg/clug-roadie-mtb-sykkelstativ/');
+  const meta = (property: string) => page.locator(`meta[property="${property}"]`);
+  await expect(meta('og:type')).toHaveAttribute('content', 'article');
+  await expect(meta('article:published_time')).toHaveAttribute('content', /^2015-10-16T/);
+  await expect(meta('og:image:alt')).toHaveAttribute('content', /.+/);
+  const path = new URL((await meta('og:image').getAttribute('content'))!).pathname;
+  const size = await page.evaluate(async (src) => {
+    const image = await createImageBitmap(await (await fetch(src)).blob());
+    return [image.width, image.height].map(String);
+  }, path);
+  await expect(meta('og:image:width')).toHaveAttribute('content', size[0]);
+  await expect(meta('og:image:height')).toHaveAttribute('content', size[1]);
+});
+
+// Forhåndsbildet er det største elementet øverst i videoinnlegg og skal ikke vente på layouten
+test('forhåndsbildet i videoinnlegg lastes med en gang', async ({ page }) => {
+  await page.goto('/innlegg/deltaker-i-foto-video-konk/');
+  await expect(page.locator('.video-play img')).toHaveAttribute('loading', 'eager');
+});
+
 // Mørk visning er standard, også når operativsystemet er satt til lys. Bare valget i bryteren gir lys visning,
 // og det huskes til neste side.
 test('mørk som standard, også med lys visning i systemet', async ({ page }) => {

@@ -152,6 +152,8 @@ Under innlegget lenker «Nyere innlegg» og «Eldre innlegg» til nabo-innleggen
 under ingressen og lastes før resten av bildene. Videoinnlegg (`hasVideo`) viser det ikke der, fordi det er
 forhåndsbildet til videoen. Strukturdataen (`src/lib/structured-data.ts`) har `BlogPosting` og en brødsmulesti
 (`BreadcrumbList`: Hofstad.NET › Alle innlegg › tittelen), så søkeresultatene kan vise stien i stedet for adressen.
+For deling har innleggene `og:type` `article` med datoer og alt-teksten til bildet, og alle sider oppgir målene på
+delingsbildet.
 
 ### Språk
 

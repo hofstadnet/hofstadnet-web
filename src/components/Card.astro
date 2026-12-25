@@ -9,6 +9,8 @@ const d = post.data;
 // Miniatyren brukes når innlegget har en; da er motivet allerede midt i bildet
 const thumb = d.thumbnail ?? d.image;
 const focus = d.thumbnail ? 'center' : d.imageFocus;
+// På mobil er bildet i små kort 108 px bredt og ca. 126 px høyt, og liggende bilder beskjæres i sidene. Høyden avgjør
+// derfor hvor stort bildet må være: et bilde på 16:9 må være ca. 225 px bredt for å være skarpt.
 ---
 <a class:list={['card', { lead: large, 'has-video': d.hasVideo }]} href={postUrl(post)}>
   {thumb && (
@@ -17,7 +19,7 @@ const focus = d.thumbnail ? 'center' : d.imageFocus;
       src={thumb}
       alt={d.imageAlt}
       widths={large ? [480, 900] : [360, 720]}
-      sizes={large ? '(max-width: 900px) 100vw, 420px' : '(max-width: 620px) 108px, 360px'}
+      sizes={large ? '(max-width: 900px) calc(100vw - 40px), 420px' : '(max-width: 620px) 225px, 360px'}
       loading="lazy"
       class={`focus-${focus}`}
     /></span>

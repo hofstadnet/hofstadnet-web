@@ -103,7 +103,7 @@ Innlegg med video eller galleri lagres som `.mdx`. Eksempler: `src/content/posts
 og `src/content/posts/clug-roadie-mtb-sykkelstativ.mdx`.
 
 - **Video:** `<Video id="..." title="..." poster={image} />`. Forhåndsvisningen er et lokalt bilde. Spilleren hentes
-  fra YouTube eller Vimeo først når den besøkende trykker.
+  fra YouTube eller Vimeo først når den besøkende trykker. Legg til `lazy` på videoer som står langt ned i innlegget.
 - **Galleri:** `<Gallery images={[{ src, alt, caption }]} />`. Ett stort bilde med småbilder under, blaing og
   fullskjerm.
 

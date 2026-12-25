@@ -5,15 +5,16 @@ import Arrow from './Arrow.astro';
 import { t, toLang, type Lang } from '../i18n';
 // Video med lokal forhåndsvisning. Spilleren hentes fra tjenesten først når den besøkende trykker.
 // lang settes i engelske innlegg, så teksten blir riktig også i RSS, der adressen ikke sier noe om språket.
-interface Props { service?: 'youtube' | 'vimeo'; id: string; title: string; poster: ImageMetadata; lang?: Lang; }
-const { service = 'youtube', id, title, poster, lang = toLang(Astro.currentLocale) } = Astro.props;
+// Forhåndsbildet står som regel øverst og lastes derfor med en gang. lazy settes på videoer lenger ned i et innlegg.
+interface Props { service?: 'youtube' | 'vimeo'; id: string; title: string; poster: ImageMetadata; lang?: Lang; lazy?: boolean; }
+const { service = 'youtube', id, title, poster, lang = toLang(Astro.currentLocale), lazy = false } = Astro.props;
 const text = t(lang).video;
 const serviceName = service === 'youtube' ? 'YouTube' : 'Vimeo';
 const link = service === 'youtube' ? `https://www.youtube.com/watch?v=${id}` : `https://vimeo.com/${id}`;
 ---
 <div class="video" data-pagefind-ignore data-video={service} data-id={id} data-title={title}>
   <button type="button" class="video-play" aria-label={text.play(title)}>
-    <Picture src={poster} formats={['avif', 'webp']} alt="" widths={[720, 1440]} sizes="(max-width: 760px) 100vw, 720px" />
+    <Picture src={poster} formats={['avif', 'webp']} alt="" widths={[720, 1080, 1440]} sizes="(max-width: 760px) calc(100vw - 40px), 720px" loading={lazy ? 'lazy' : 'eager'} fetchpriority={lazy ? undefined : 'high'} />
     <span class="play" aria-hidden="true"></span>
     <span class="label">{text.playLabel}</span>
   </button>

@@ -113,15 +113,16 @@ Issuen lister det som er galt. Den oppdateres når listen endrer seg, og lukkes 
 
 ### Når overvåkingen varsler
 
-E-posten «ny feil i Workeren» med en linje som `monitor check=forside result=status-503` betyr at sjekken har feilet to
-ganger med 70 sekunder mellom.
+E-posten «hofstadnet-web: ny feil i Workeren» med en linje som `monitor check=forside result=status-503
+dag=25desember26` betyr at sjekken har feilet to ganger med 70 sekunder mellom. Det kommer én e-post per feil per dag
+(UTC), også når feilen varer i flere dager.
 
 1. Åpne siden selv, og kjør «Helsesjekk» for hånd for flere detaljer.
 2. `check` sier hva som feilet, og `result` hvorfor: en statuskode, `mangler-<hode>`, `tidsavbrudd`, `ingen-kontakt`, eller
    for `/api/status` `unknown` (LiveTrack24 svarer ikke), `ugyldig-svar` og `gammelt-svar`.
 3. Kom feilen med en publisering, [rull tilbake](#rulle-tilbake).
-4. Merk issuen som **Resolved** når feilen er rettet: Workers & Pages → hofstadnet-web → Observability → Issues. Ellers
-   sender ikke Cloudflare e-post neste gang.
+4. Merk gjerne issuen som **Resolved** når feilen er rettet: Workers & Pages → hofstadnet-web → Observability → Issues.
+   Det holder listen ryddig, men har ikke noe å si for varslene.
 
 ### Når avvikssjekken lager en issue
 
@@ -154,5 +155,6 @@ Søk etter `csp-violation` i Workers Logs. `directive` viser hvilken regel som s
 ### Utsatt til provideren støtter det
 
 Worker-varselet «hofstadnet-web: ny feil i Workeren» (`workers_observability_real_time_issue`) ligger i Cloudflare,
-men ikke i `infra/`, fordi Cloudflare-provideren ennå ikke godtar den varseltypen. Dependabot foreslår nye versjoner
+men ikke i `infra/`, fordi Cloudflare-provideren ennå ikke godtar den varseltypen. Varselet sender ingenting uten
+regelen som starter det (se [infra/README.md](../infra/README.md#utenfor-koden)). Dependabot foreslår nye versjoner
 av provideren. Når typen støttes, legges varselet inn i `terraform.tfvars` og importeres.

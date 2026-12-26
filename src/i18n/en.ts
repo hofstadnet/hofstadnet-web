@@ -221,7 +221,7 @@ export const en: Dictionary = {
       ] },
       { id: 'luftrom', heading: 'Airspace', sections: [
         { heading: 'What is fetched and stored',
-          text: 'The shared airspace service fetches the airspace from openAIP (CC BY-NC 4.0) and compares it with luftrom.info at GitHub, once a day for Norway, Sweden and Finland and once a week for the rest of the world. It stores only the airspace, nothing about you. The flight log and the weather page send only the area or point they are going to show, never who is asking, and the service does not log the area.' },
+          text: 'The shared airspace service fetches the airspace from openAIP (CC BY-NC 4.0) and compares it with luftrom.info at GitHub, once a day for Norway, Sweden and Finland and once a week for the rest of the world. It also fetches NOTAMs for Norway, Sweden and Finland from the NOTAM service of the US Federal Aviation Administration (FAA) every 5 minutes. It stores only the airspace and NOTAMs, nothing about you. The flight log and the weather page send only the area or point they are going to show, never who is asking, and the service does not log the area.' },
       ] },
       { id: 'status', heading: 'Status page (Status)', sections: [
         { heading: 'The open part',

@@ -213,7 +213,7 @@ export const nb = {
         { heading: 'Innlogging og tilgang',
           text: 'Været har samme innlogging som Flylogg, og tilgangen følger Flylogg: Været spør Flylogg om e-postadressen din har tilgang, hver gang du bruker siden. Været lagrer ikke hvem som logger inn, og har ingen brukerprofil.' },
         { heading: 'Hva som lagres',
-          text: 'Været lagrer målinger fra værstasjoner og varsler fra værmodeller, ikke opplysninger om deg. Målingene og varslene hentes av serveren, så nettleseren din kontakter ikke kildene. Kartet hentes av nettleseren fra Kartverket og OpenTopoMap, som får vite hvilket område du ser på.' },
+          text: 'Været lagrer målinger fra værstasjoner og varsler fra værmodeller, ikke opplysninger om deg. Målingene, varslene og kartflisene hentes av serveren, så nettleseren din kontakter bare Været selv, aldri kildene eller kartleverandørene. Kildene er kreditert på siden.' },
         { heading: 'Posisjon',
           text: 'Trykker du på Nærmest, spør siden nettleseren om posisjonen din. Den brukes bare i nettleseren til å sortere stasjonene etter avstand, og sendes aldri til serveren. Siden husker bare at du har slått det på, ikke hvor du var.' },
         { heading: 'Tokener til API og MCP',

@@ -207,7 +207,7 @@ export const en: Dictionary = {
         { heading: 'Sign-in and access',
           text: 'The weather page has the same sign-in as the flight log, and access follows the flight log: the weather page asks the flight log whether your email address has access every time you use the site. The weather page does not store who signs in and has no user profile.' },
         { heading: 'What is stored',
-          text: 'The weather page stores readings from weather stations and forecasts from weather models, not information about you. The readings and forecasts are fetched by the server, so your browser does not contact the sources. The map is fetched by the browser from Kartverket and OpenTopoMap, which learn which area you are looking at.' },
+          text: 'The weather page stores readings from weather stations and forecasts from weather models, not information about you. The readings, forecasts and map tiles are fetched by the server, so your browser only contacts the weather page itself, never the sources or the map providers. The sources are credited on the page.' },
         { heading: 'Position',
           text: 'If you tap Nearest, the site asks the browser for your position. It is only used in the browser to sort the stations by distance, and is never sent to the server. The site only remembers that you turned it on, not where you were.' },
         { heading: 'Tokens for the API and MCP',

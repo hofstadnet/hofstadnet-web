@@ -153,7 +153,7 @@ export const en: Dictionary = {
     description: 'What Hofstad.NET, the flight log, the weather page and the status page store about you, and what they do not store.',
     summary: 'Privacy for all the sites on Hofstad.NET: hofstad.net, the flight log, the weather page and the status page. Hofstad.NET does not collect information about you, only anonymous visitor numbers. The flight log, the weather page and the status page have sign-in and only store what they need, as described here.',
     contents: 'Contents',
-    updated: 'Last changed 25 December 2026.',
+    updated: 'Last changed 26 December 2026.',
     sites: [
       { id: 'felles', heading: 'Common to all the sites', sections: [
         { heading: 'Who runs the sites',
@@ -167,7 +167,7 @@ export const en: Dictionary = {
         { heading: 'Logs',
           text: 'The logs from the sites never contain IP addresses, browser details, search terms or anything else after “?” in the address, or content from what you send.' },
         { heading: 'Hosting and processors',
-          text: 'All the sites are delivered through Cloudflare, which processes technical information such as IP addresses to deliver the sites and stop attacks. The databases and backups are stored at Cloudflare in Western Europe. Sign-in goes through Cloudflare Access and Google. The source code is hosted at GitHub, and the backup status page is served by GitHub Pages.' },
+          text: 'All the sites are delivered through Cloudflare, which processes technical information such as IP addresses to deliver the sites and stop attacks. The databases and backups are stored at Cloudflare in Western Europe. An encrypted copy of the backups is stored at Backblaze in the Netherlands, in a separate account. It is encrypted before it is sent, with a key only I have, so Backblaze cannot read it. Sign-in goes through Cloudflare Access and Google. The source code is hosted at GitHub, and the backup status page is served by GitHub Pages.' },
       ] },
       { id: 'hofstad-net', heading: 'hofstad.net', sections: [
         { heading: 'No tracking or profiling',
@@ -201,7 +201,7 @@ export const en: Dictionary = {
         { heading: 'Logs',
           text: 'An audit log that only I see shows who gave or removed access, deleted something, created an API key or changed the club, with name and time. The rows are deleted after one year, also when the account was deleted before that. Numbers about size, response times and errors are stored without any link to users.' },
         { heading: 'Deletion and backup',
-          text: 'If you delete a flight, its track is deleted with it. You can delete the profile picture, the keys and the links yourself, and the flights can be downloaded as ZIP or CSV. What is stored stays until you or I delete it. A backup of users, settings, flights, track files, suggestions for the takeoff register and the flights imported from other flight logs is also stored at Cloudflare. What you delete disappears from it after at most five weeks. If you want to delete your account and everything about you, contact me.' },
+          text: 'If you delete a flight, its track is deleted with it. You can delete the profile picture, the keys and the links yourself, and the flights can be downloaded as ZIP or CSV. What is stored stays until you or I delete it. A backup of users, settings, flights, track files, suggestions for the takeoff register and the flights imported from other flight logs is also stored at Cloudflare. What you delete disappears from it after at most five weeks. An encrypted copy of it is stored at Backblaze in the Netherlands, so it survives if something happens to Cloudflare. There, what you delete disappears after at most ten weeks. If you want to delete your account and everything about you, contact me.' },
       ] },
       { id: 'vaeret', heading: 'Weather page (Været)', sections: [
         { heading: 'Sign-in and access',
@@ -215,7 +215,7 @@ export const en: Dictionary = {
         { heading: 'In the browser',
           text: 'The weather page stores your favourites, filters, sorting and view, the choice between map and list and between wind and temperature, and whether Nearest is turned on, in your browser. It also stores the latest list of stations with readings, so the site can open without coverage. It is deleted when you are no longer signed in. The site’s own files are stored in the browser so it works offline, but never the readings. None of this is passed on.' },
         { heading: 'Backup',
-          text: 'The database can be restored to a point in time within the last 30 days, so what is deleted can remain there for at most 30 days. The weekly backup contains the readings and forecasts, not the tokens.' },
+          text: 'The database can be restored to a point in time within the last 30 days, so what is deleted can remain there for at most 30 days. The weekly backup contains the readings and forecasts, not the tokens. It is kept at Cloudflare for 35 days, and an encrypted copy of it is kept at Backblaze in the Netherlands for 40 days.' },
       ] },
       { id: 'status', heading: 'Status page (Status)', sections: [
         { heading: 'The open part',

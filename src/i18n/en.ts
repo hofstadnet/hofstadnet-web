@@ -225,7 +225,7 @@ export const en: Dictionary = {
         { heading: 'The open part',
           text: 'The status page shows whether the sites are up, uptime, response times and incidents. It stores nothing about you. The numbers are fetched by the server from the checks at GitHub, so your browser does not contact GitHub or the other sites.' },
         { heading: 'Advanced',
-          text: 'The advanced part is only for me. The sites send operational numbers there, such as jobs, errors and backups, without anything about users. The state at each report is stored for 30 days.' },
+          text: 'The advanced part is only for me. The sites send operational numbers there, such as jobs, charts of requests and response times, errors and backups, without anything about users. It also has a combined log of audit events and errors from the sites for the last 30 days, with time, action and whether it was me, a user or the system, but never which user. The status page only stores the latest report from each site, and the state at each report for 30 days.' },
         { heading: 'The backup page',
           text: 'The backup page at hofstadnet.github.io/status is served by GitHub Pages. The privacy rules of GitHub then apply.' },
       ] },

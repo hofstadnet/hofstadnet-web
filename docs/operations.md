@@ -10,8 +10,10 @@ Publisering, automatiske kontroller, overvåking og fremgangsmåter for vanlige 
   ikke svarer. Oppsettet ligger i `wrangler.jsonc`.
 - **Cloudflare-sonen:** `infra.yml` kjører OpenTofu. Pull requests får formatering og validering. Etter merge
   vises planen i kjøringen, og apply krever godkjenning i miljøet `cloudflare`. Se [infra/README.md](../infra/README.md).
-- **Statussiden:** [status.hofstad.net](https://status.hofstad.net) er Upptime i repoet
-  [hofstadnet/status](https://github.com/hofstadnet/status), publisert med GitHub Pages.
+- **Statussiden:** [status.hofstad.net](https://status.hofstad.net) er Workeren `hofstadnet-status` i repoet
+  [hofstadnet/status](https://github.com/hofstadnet/status), med adressen som custom domain (Cloudflare lager
+  DNS-posten, så den står ikke i `infra/`). Upptime i samme repo er reserve på GitHub Pages
+  (https://hofstadnet.github.io/status/).
 
 ## Arbeidsflyter
 

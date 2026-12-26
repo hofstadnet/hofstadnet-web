@@ -171,7 +171,7 @@ export const nb = {
         { heading: 'Lys eller mørk visning',
           text: 'Mørk visning er standard. Trykker du på bryteren for lys eller mørk visning (eller velger «som systemet» i Flylogg), lagres valget i nettleseren din og i informasjonskapselen hn_visning på hele domenet, så alle sidene viser det samme. Den har bare valget (light, dark eller auto), varer i ett år, settes først når du velger, og leses bare av nettleseren. Den sendes ikke til noen andre.' },
         { heading: 'Logger',
-          text: 'Loggene fra sidene har aldri IP-adresse, nettleserinfo, søkeord eller annet etter «?» i adressen, eller innhold fra det du sender inn.' },
+          text: 'Loggene fra sidene har aldri IP-adresse, nettleserinfo, søkeord eller annet etter «?» i adressen, eller innhold fra det du sender inn. Hvert kall fra nettleseren til Flylogg, Været og Status får en ny, tilfeldig sporings-ID, så jeg kan finne igjen ett kall som feilet. Den lagres ikke i nettleseren, gjenbrukes ikke og kobles aldri til deg. Den står i loggen for kallet, som Cloudflare tar vare på i 7 dager, og ved en feil vises de første tegnene som feilkode.' },
         { heading: 'Drift og underleverandører',
           text: 'Alle sidene leveres gjennom Cloudflare, som behandler tekniske opplysninger som IP-adresse for å levere sidene og stoppe angrep. Databasene og sikkerhetskopiene ligger hos Cloudflare i Vest-Europa. En kryptert kopi av sikkerhetskopiene ligger hos Backblaze i Nederland, på en egen konto. Den krypteres før den sendes, med en nøkkel bare jeg har, så Backblaze kan ikke lese den. Innloggingen går gjennom Cloudflare Access og Google. Kildekoden ligger hos GitHub, og reservesiden for Status leveres av GitHub Pages.' },
       ] },

@@ -234,6 +234,8 @@ export const nb = {
           text: 'Status viser om sidene er oppe, oppetiden, svartiden og hendelser. Den lagrer ingenting om deg. Tallene hentes av serveren fra sjekkene på GitHub, så nettleseren din spør ikke GitHub eller de andre sidene.' },
         { heading: 'Avansert',
           text: 'Den avanserte delen er bare for meg. Sidene sender driftstall dit, som jobber, grafer over kall og svartider, feil og kopier, uten noe om brukerne. Der står også en samlet logg over revisjon og feil fra sidene de siste 30 dagene, med tid, handling og om det var meg, en bruker eller systemet, men aldri hvem brukeren var. Statussiden lagrer bare den siste rapporten fra hver side, og tilstanden ved hver rapport i 30 dager.' },
+        { heading: 'Tokener til API og MCP',
+          text: 'Bare jeg kan lage tokener til API-et for statussiden. For hvert token lagres e-postadressen min, et navn, de første tegnene så jeg kjenner det igjen, SHA-256 av tokenet (aldri selve tokenet), når det ble laget og utløper, når det sist ble brukt og antall kall i dag. Et token slettes med en gang når det trekkes tilbake, og ellers 30 dager etter at det har utløpt.' },
         { heading: 'Reservesiden',
           text: 'Reservesiden på hofstadnet.github.io/status leveres av GitHub Pages. Da gjelder personvernreglene til GitHub.' },
       ] },

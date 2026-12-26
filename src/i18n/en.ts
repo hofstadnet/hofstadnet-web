@@ -228,6 +228,8 @@ export const en: Dictionary = {
           text: 'The status page shows whether the sites are up, uptime, response times and incidents. It stores nothing about you. The numbers are fetched by the server from the checks at GitHub, so your browser does not contact GitHub or the other sites.' },
         { heading: 'Advanced',
           text: 'The advanced part is only for me. The sites send operational numbers there, such as jobs, charts of requests and response times, errors and backups, without anything about users. It also has a combined log of audit events and errors from the sites for the last 30 days, with time, action and whether it was me, a user or the system, but never which user. The status page only stores the latest report from each site, and the state at each report for 30 days.' },
+        { heading: 'Tokens for the API and MCP',
+          text: 'Only I can create tokens for the status page API. For each token, my email address, a name, its first characters so I can recognise it, the SHA-256 of the token (never the token itself), when it was created and expires, when it was last used and the number of calls today are stored. A token is deleted at once when it is revoked, and otherwise 30 days after it expired.' },
         { heading: 'The backup page',
           text: 'The backup page at hofstadnet.github.io/status is served by GitHub Pages. The privacy rules of GitHub then apply.' },
       ] },

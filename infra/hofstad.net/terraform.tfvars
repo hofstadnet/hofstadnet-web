@@ -21,8 +21,8 @@ dns_records = {
     content = "\"v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiweykoi+o48IOGuP7GR3X0MOExCUDY/BCRHoWBnh3rChl7WhdyCxW3jgq1daEjPPqoi7sJvdg5hEQVsgVRQP4DcnQDVjGMbASQtrY4WmB1VebF+RPJB2ECPsEDTpeiI5ZyUAwJaVX7r6bznU67g7LvFq35yIo4sdlmtZGV+i0H4cpYH9+3JJ78k\" \"m4KXwaf9xUJCWF6nxeD+qG6Fyruw1Qlbds2r85U9dkNDVAS3gioCvELryh1TxKGiVTkg4wqHTyHfWsp7KD3WQHYJn0RyfJJu6YEmL77zonn7p2SRMvTMP3ZEXibnC9gz3nnhR6wcYL8Q7zXypKTMD58bTixDSJwIDAQAB\""
   }
 
-  # Statussiden på GitHub Pages (repoet hofstadnet/status)
-  status = { type = "CNAME", name = "status.hofstad.net", content = "hofstadnet.github.io", comment = "Statussiden (Upptime, GitHub Pages fra hofstadnet/status)" }
+  # status.hofstad.net står ikke her: den er et custom domain på Workeren hofstadnet-status (hofstadnet/status,
+  # worker/wrangler.jsonc), og Cloudflare lager posten selv. Upptime-reserven ligger på hofstadnet.github.io/status/.
   # Bekrefter at domenet tilhører GitHub-organisasjonen hofstadnet, og at bare den kan bruke det på GitHub Pages
   github_org   = { type = "TXT", name = "_gh-hofstadnet-o.hofstad.net", content = "\"b69f21ea56\"", comment = "Verifisert domene for GitHub-organisasjonen hofstadnet" }
   github_pages = { type = "TXT", name = "_github-pages-challenge-hofstadnet.hofstad.net", content = "\"73a60f8f2c9c365d26f1e369ef24cc\"", ttl = 300, comment = "Verifisert domene for GitHub Pages i hofstadnet" }

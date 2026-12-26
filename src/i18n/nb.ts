@@ -213,7 +213,7 @@ export const nb = {
       ] },
       { id: 'vaeret', heading: 'Været', sections: [
         { heading: 'Innlogging og tilgang',
-          text: 'Været har samme innlogging som Flylogg, og tilgangen følger Flylogg: Været spør Flylogg om e-postadressen din har tilgang, hver gang du bruker siden. Været lagrer ikke hvem som logger inn, og har ingen brukerprofil.' },
+          text: 'Været har samme innlogging som Flylogg. Tilgangen og nivået ditt kommer fra den felles kontoen (se Konto og nivåer over): Været spør kontoen om e-postadressen din har tilgang, og husker et ja i høyst ett minutt. Været lagrer ikke hvem som logger inn, og har ingen egen brukerprofil.' },
         { heading: 'Hva som lagres',
           text: 'Været lagrer målinger fra værstasjoner og varsler fra værmodeller, ikke opplysninger om deg. Målingene, varslene, kartflisene og luftrommet hentes av serveren, så nettleseren din kontakter bare Været selv, aldri kildene eller kartleverandørene. Luftrommet kommer fra den felles luftromstjenesten (se under). Kildene er kreditert på siden.' },
         { heading: 'Webkameraer',

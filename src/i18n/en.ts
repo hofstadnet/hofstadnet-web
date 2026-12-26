@@ -207,7 +207,7 @@ export const en: Dictionary = {
       ] },
       { id: 'vaeret', heading: 'Weather page (Været)', sections: [
         { heading: 'Sign-in and access',
-          text: 'The weather page has the same sign-in as the flight log, and access follows the flight log: the weather page asks the flight log whether your email address has access every time you use the site. The weather page does not store who signs in and has no user profile.' },
+          text: 'The weather page has the same sign-in as the flight log. Your access and level come from the shared account (see Account and levels above): the weather page asks the account whether your email address has access, and remembers a yes for at most one minute. The weather page does not store who signs in and has no user profile of its own.' },
         { heading: 'What is stored',
           text: 'The weather page stores readings from weather stations and forecasts from weather models, not information about you. The readings, forecasts, map tiles and airspace are fetched by the server, so your browser only contacts the weather page itself, never the sources or the map providers. The airspace comes from the shared airspace service (see below). The sources are credited on the page.' },
         { heading: 'Webcams',

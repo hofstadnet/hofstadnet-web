@@ -9,6 +9,9 @@ const text = strings();
 // (sporing aktiv eller ikke), og når det sist ble sjekket. Tekstene står i src/i18n/nb.ts og en.ts.
 const texts = { live: text.status.live, 'not-live': text.status['not-live'], unknown: text.status.unknown };
 const clock = new Intl.DateTimeFormat(text.locale, { hour: '2-digit', minute: '2-digit' });
+// Et svar som er sjekket for lenge siden (gammel kopi, klokke som går feil, fane som har stått åpen uten nett), sier
+// ikke noe om nå. Workeren sjekker hvert minutt, og overvåkingen godtar fem minutter (worker/monitor.js).
+const STALE_MS = 10 * 60_000;
 
 async function update() {
   if (!card || document.hidden) return;
@@ -18,9 +21,10 @@ async function update() {
     const response = await fetch('/api/status', { headers: { Accept: 'application/json' } });
     if (response.ok) {
       const data = await response.json();
-      if (data && Object.hasOwn(texts, data.status)) status = data.status;
       const t = data && typeof data.checked === 'string' ? new Date(data.checked) : null;
       if (t && !Number.isNaN(t.valueOf())) checked = t;
+      const fresh = checked && Math.abs(Date.now() - checked.valueOf()) <= STALE_MS;
+      if (fresh && Object.hasOwn(texts, data.status)) status = data.status;
     }
   } catch {
     // Behold «unknown»

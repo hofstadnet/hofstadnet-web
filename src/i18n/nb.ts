@@ -214,6 +214,8 @@ export const nb = {
           text: 'Været har samme innlogging som Flylogg, og tilgangen følger Flylogg: Været spør Flylogg om e-postadressen din har tilgang, hver gang du bruker siden. Været lagrer ikke hvem som logger inn, og har ingen brukerprofil.' },
         { heading: 'Hva som lagres',
           text: 'Været lagrer målinger fra værstasjoner og varsler fra værmodeller, ikke opplysninger om deg. Målingene, varslene, kartflisene og luftrommet hentes av serveren, så nettleseren din kontakter bare Været selv, aldri kildene eller kartleverandørene. Luftrommet kommer fra den felles luftromstjenesten (se under). Kildene er kreditert på siden.' },
+        { heading: 'Webkameraer',
+          text: 'Noen stasjoner har webkamera. Bildene hentes av serveren når du åpner dem, så nettleseren din kontakter bare Været selv, aldri kameraene. For noen kameraer tas bildene vare på i ett døgn, så du kan spole tilbake i dem, og slettes automatisk etterpå. De vises bare for dem som er logget inn. Bildene er tatt utendørs mot fjell og himmel, men folk kan være med langt unna. Ta kontakt med meg hvis du er med på et bilde og vil ha det slettet.' },
         { heading: 'Posisjon',
           text: 'Trykker du på Nærmest, spør siden nettleseren om posisjonen din. Den brukes bare i nettleseren til å sortere stasjonene etter avstand, og sendes aldri til serveren. Siden husker bare at du har slått det på, ikke hvor du var.' },
         { heading: 'Tokener til API og MCP',

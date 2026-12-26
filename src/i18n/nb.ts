@@ -159,7 +159,7 @@ export const nb = {
     description: 'Hva Hofstad.NET, Flylogg, Været og Status lagrer om deg, og hva de ikke lagrer.',
     summary: 'Personvernet for alle sidene på Hofstad.NET: hofstad.net, Flylogg, Været og Status. Hofstad.NET samler ikke inn opplysninger om deg, bare anonyme besøkstall. Flylogg, Været og Status har innlogging og lagrer bare det de trenger, som beskrevet her.',
     contents: 'Innhold',
-    updated: 'Sist endret 25. desember 2026.',
+    updated: 'Sist endret 26. desember 2026.',
     sites: [
       { id: 'felles', heading: 'Felles for alle sidene', sections: [
         { heading: 'Hvem som står bak',
@@ -173,7 +173,7 @@ export const nb = {
         { heading: 'Logger',
           text: 'Loggene fra sidene har aldri IP-adresse, nettleserinfo, søkeord eller annet etter «?» i adressen, eller innhold fra det du sender inn.' },
         { heading: 'Drift og underleverandører',
-          text: 'Alle sidene leveres gjennom Cloudflare, som behandler tekniske opplysninger som IP-adresse for å levere sidene og stoppe angrep. Databasene og sikkerhetskopiene ligger hos Cloudflare i Vest-Europa. Innloggingen går gjennom Cloudflare Access og Google. Kildekoden ligger hos GitHub, og reservesiden for Status leveres av GitHub Pages.' },
+          text: 'Alle sidene leveres gjennom Cloudflare, som behandler tekniske opplysninger som IP-adresse for å levere sidene og stoppe angrep. Databasene og sikkerhetskopiene ligger hos Cloudflare i Vest-Europa. En kryptert kopi av sikkerhetskopiene ligger hos Backblaze i Nederland, på en egen konto. Den krypteres før den sendes, med en nøkkel bare jeg har, så Backblaze kan ikke lese den. Innloggingen går gjennom Cloudflare Access og Google. Kildekoden ligger hos GitHub, og reservesiden for Status leveres av GitHub Pages.' },
       ] },
       { id: 'hofstad-net', heading: 'hofstad.net', sections: [
         { heading: 'Ingen sporing eller profilering',
@@ -207,7 +207,7 @@ export const nb = {
         { heading: 'Logger',
           text: 'En revisjonslogg som bare jeg ser, viser hvem som ga eller fjernet tilgang, slettet noe, laget en API-nøkkel eller endret klubben, med navn og tidspunkt. Radene slettes etter ett år, også når kontoen er slettet før det. Tall om størrelse, svartider og feil lagres uten kobling til brukere.' },
         { heading: 'Sletting og kopi',
-          text: 'Sletter du en tur, slettes sporet med den. Profilbildet, nøklene og koblingene kan du slette selv, og turene kan lastes ned som ZIP eller CSV. Det som er lagret, blir liggende til du eller jeg sletter det. En sikkerhetskopi av brukere, innstillinger, turer, sporfiler, forslag til startstedsregisteret og turene som er hentet inn fra andre flylogger, ligger også hos Cloudflare. Det du sletter, forsvinner fra den etter høyst fem uker. Vil du slette kontoen og alt om deg, ta kontakt med meg.' },
+          text: 'Sletter du en tur, slettes sporet med den. Profilbildet, nøklene og koblingene kan du slette selv, og turene kan lastes ned som ZIP eller CSV. Det som er lagret, blir liggende til du eller jeg sletter det. En sikkerhetskopi av brukere, innstillinger, turer, sporfiler, forslag til startstedsregisteret og turene som er hentet inn fra andre flylogger, ligger også hos Cloudflare. Det du sletter, forsvinner fra den etter høyst fem uker. En kryptert kopi av den ligger hos Backblaze i Nederland, så den tåler at noe skjer med Cloudflare. Der forsvinner det du sletter, etter høyst ti uker. Vil du slette kontoen og alt om deg, ta kontakt med meg.' },
       ] },
       { id: 'vaeret', heading: 'Været', sections: [
         { heading: 'Innlogging og tilgang',
@@ -221,7 +221,7 @@ export const nb = {
         { heading: 'I nettleseren',
           text: 'Været lagrer favorittene dine, filter, sortering og visning, valget mellom kart og liste og mellom vind og temperatur, og om Nærmest er slått på, i nettleseren din. Den lagrer også den siste listen over stasjoner med målinger, så siden kan åpnes uten dekning. Den slettes når du ikke er innlogget lenger. Sidens egne filer lagres i nettleseren for å virke uten nett, men aldri målingene. Ingenting av dette sendes videre.' },
         { heading: 'Kopi',
-          text: 'Databasen kan settes tilbake til et tidspunkt de siste 30 dagene, så det som slettes, kan finnes der i høyst 30 dager. Den ukentlige sikkerhetskopien har målingene og varslene, ikke tokenene.' },
+          text: 'Databasen kan settes tilbake til et tidspunkt de siste 30 dagene, så det som slettes, kan finnes der i høyst 30 dager. Den ukentlige sikkerhetskopien har målingene og varslene, ikke tokenene. Den ligger hos Cloudflare i 35 dager, og en kryptert kopi av den ligger hos Backblaze i Nederland i 40 dager.' },
       ] },
       { id: 'status', heading: 'Status', sections: [
         { heading: 'Den åpne delen',

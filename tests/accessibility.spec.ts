@@ -302,3 +302,15 @@ test('«Mer» lenker til Flylogg, Været og Status, og lukkes med Esc', async ({
   await expect(more).not.toHaveAttribute('open', '');
   await expect(more.locator('summary')).toBeFocused();
 });
+
+test('flystatusen: et svar som er sjekket for lenge siden, vises som ukjent', async ({ page }) => {
+  const checked = (min: number) => new Date(Date.now() - min * 60_000).toISOString();
+  let age = 1;
+  await page.route('**/api/status', (r) => r.fulfill({ json: { status: 'live', checked: checked(age) } }));
+  await page.goto('/');
+  const card = page.locator('[data-flight-status]');
+  await expect(card).toHaveAttribute('data-flight-status', 'live');
+  age = 60;
+  await page.reload();
+  await expect(card).toHaveAttribute('data-flight-status', 'unknown');
+});

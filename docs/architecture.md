@@ -118,7 +118,9 @@ hofstad.net og www.hofstad.net. `workers_dev` er slått av. Forhåndsvisninger a
 - **`GET /api/status`** svarer med `live`, `not-live` eller `unknown` (og tidspunktet `checked`) ut fra LiveTrack24 sin
   offentlige statusrute.
   Svaret mellomlagres i 60 sekunder, så besøk blir ikke til trafikk mot LiveTrack24. Tolkingen ligger i
-  `src/lib/livetrack-status.js`. Ukjente svar logges, og siden viser da en nøytral tekst.
+  `src/lib/livetrack-status.js`. Ukjente svar logges, og siden viser da en nøytral tekst. Er `checked` mer enn ti
+  minutter gammel (gammel kopi eller en fane som har stått åpen uten nett), viser kortet også «ukjent»
+  (`src/scripts/status.js`).
 - **`POST /api/csp`** tar imot rapporter når nettleseren stopper noe på grunn av Content-Security-Policy eller
   Trusted Types (`worker/csp-report.js`). Se [security.md](security.md#rapporter-om-brudd).
 

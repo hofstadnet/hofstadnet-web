@@ -208,6 +208,8 @@ export const en: Dictionary = {
           text: 'The weather page has the same sign-in as the flight log, and access follows the flight log: the weather page asks the flight log whether your email address has access every time you use the site. The weather page does not store who signs in and has no user profile.' },
         { heading: 'What is stored',
           text: 'The weather page stores readings from weather stations and forecasts from weather models, not information about you. The readings, forecasts and map tiles are fetched by the server, so your browser only contacts the weather page itself, never the sources or the map providers. The sources are credited on the page.' },
+        { heading: 'Webcams',
+          text: 'Some stations have a webcam. The images are fetched by the server when you open them, so your browser only contacts the weather page itself, never the cameras. For some cameras the images are kept for one day, so you can scroll back through them, and are deleted automatically afterwards. They are only shown to signed-in users. The images are taken outdoors towards mountains and sky, but people may appear in the distance. Contact me if you appear in an image and want it deleted.' },
         { heading: 'Position',
           text: 'If you tap Nearest, the site asks the browser for your position. It is only used in the browser to sort the stations by distance, and is never sent to the server. The site only remembers that you turned it on, not where you were.' },
         { heading: 'Tokens for the API and MCP',

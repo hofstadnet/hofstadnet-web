@@ -61,13 +61,16 @@ blocked_paths = {
 
 # Regelen gjelder hele sonen, også flights.hofstad.net: /api/mcp og /api/v1/... er det åpne API-et til flyloggen
 # (hofstadnet/flights), som Access slipper gjennom til Workeren. Gratisplanen har bare én regel, så den deles.
+# Kartflisene i Været (wx.hofstad.net) ligger også under /api/v1/, men holdes utenfor: ett kart henter 20–60 fliser
+# på en gang, og med dem i telleren ble kartet tomt og resten av siden stoppet i 10 sekunder. De står bak Access.
 rate_limit = {
-  paths           = ["/api/status", "/api/csp", "/api/mcp"]
-  path_prefixes   = ["/api/v1/"]
-  description     = "Begrens /api/status, /api/csp og API-et til flyloggen per IP"
-  requests        = 20
-  period_seconds  = 10
-  timeout_seconds = 10
+  paths                 = ["/api/status", "/api/csp", "/api/mcp"]
+  path_prefixes         = ["/api/v1/"]
+  exclude_path_prefixes = ["/api/v1/basemap/", "/api/v1/overlay/"]
+  description           = "Begrens /api/status, /api/csp og API-et til flyloggen og Været per IP, unntatt kartflisene"
+  requests              = 20
+  period_seconds        = 10
+  timeout_seconds       = 10
 }
 
 ai_bots        = "block"

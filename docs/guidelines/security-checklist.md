@@ -52,8 +52,8 @@ Gå gjennom punktene som gjelder endringen, før pull requesten lages. Bakgrunne
 
 - [ ] Endringer gjøres i `infra/`, ikke i dashbordet.
 - [ ] Planen viser bare det som er ment å endres.
-- [ ] Tokens får bare tilgangene de trenger, med utløpsdato. Nye tokens og utløpsdatoer meldes inn i
-      hofstadnet/operations, så varselet om utløp kommer derfra.
+- [ ] Tokens får bare tilgangene de trenger, med utløpsdato. Nye tokens og utløpsdatoer legges inn i
+      statussiden (Avansert › Avhengigheter), så varselet om utløp kommer derfra.
 
 ## Personvern
 

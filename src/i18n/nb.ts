@@ -227,7 +227,7 @@ export const nb = {
       ] },
       { id: 'luftrom', heading: 'Luftrom', sections: [
         { heading: 'Hva som hentes og lagres',
-          text: 'Den felles luftromstjenesten henter luftrommet fra openAIP (CC BY-NC 4.0) og sammenligner det med luftrom.info hos GitHub, én gang i døgnet for Norge, Sverige og Finland og én gang i uka for resten av verden. Den lagrer bare luftrommet, ingenting om deg. Flylogg og Været sender bare området eller punktet de skal vise, aldri hvem som spør, og tjenesten logger ikke området.' },
+          text: 'Den felles luftromstjenesten henter luftrommet fra openAIP (CC BY-NC 4.0) og sammenligner det med luftrom.info hos GitHub, én gang i døgnet for Norge, Sverige og Finland og én gang i uka for resten av verden. Den henter også NOTAM for Norge, Sverige og Finland fra NOTAM-tjenesten til den amerikanske luftfartsmyndigheten (FAA) hvert 5. minutt. Den lagrer bare luftrommet og NOTAM, ingenting om deg. Flylogg og Været sender bare området eller punktet de skal vise, aldri hvem som spør, og tjenesten logger ikke området.' },
       ] },
       { id: 'status', heading: 'Status', sections: [
         { heading: 'Den åpne delen',

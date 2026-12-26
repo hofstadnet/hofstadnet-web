@@ -47,11 +47,16 @@ resource "cloudflare_ruleset" "waf" {
 
 # Gratisplanen gir én regel og bare feltet Path, så alle stiene deler regelen og telleren. Eksakte stier står i
 # «paths», og stier med variabel del (f.eks. /api/v1/flights/<id>) i «path_prefixes».
+# Stier som starter med «exclude_path_prefixes», telles ikke (kartfliser: ett kart gir 20–60 kall på en gang).
 locals {
-  rate_limit_expression = var.rate_limit == null ? "" : join(" or ", concat(
+  rate_limit_match = var.rate_limit == null ? "" : join(" or ", concat(
     length(var.rate_limit.paths) > 0 ? ["(http.request.uri.path in {${join(" ", [for p in var.rate_limit.paths : "\"${p}\""])}})"] : [],
     [for p in var.rate_limit.path_prefixes : "starts_with(http.request.uri.path, \"${p}\")"],
   ))
+  rate_limit_exclude = var.rate_limit == null ? [] : [
+    for p in var.rate_limit.exclude_path_prefixes : "starts_with(http.request.uri.path, \"${p}\")"
+  ]
+  rate_limit_expression = length(local.rate_limit_exclude) == 0 ? local.rate_limit_match : "(${local.rate_limit_match}) and not (${join(" or ", local.rate_limit_exclude)})"
 }
 
 resource "cloudflare_ruleset" "rate_limit" {

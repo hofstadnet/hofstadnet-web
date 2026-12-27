@@ -41,6 +41,8 @@ infra/
   ikke: ett kart henter 20–60 fliser på en gang, og med dem i telleren ble kartet tomt og resten av siden stoppet i
   10 sekunder (desember 2026). Kamerabildene i Været (`/api/v1/cameras/`) er unntatt av samme grunn: lista og
   stasjonssiden viser flere bilder på en gang. Flisene og bildene står bak Access.
+  Den samlede siden (`app.hofstad.net`, hofstadnet/app) viser de samme API-ene under `/flylogg/`, `/vaeret/` og
+  `/status/`, så de samme stiene og unntakene står også med den stien foran.
 
 ## Flyt
 

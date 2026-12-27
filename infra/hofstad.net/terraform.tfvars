@@ -65,9 +65,10 @@ blocked_paths = {
 # på en gang, og med dem i telleren ble kartet tomt og resten av siden stoppet i 10 sekunder. De står bak Access.
 rate_limit = {
   paths                 = ["/api/status", "/api/csp", "/api/mcp"]
-  path_prefixes         = ["/api/v1/"]
-  exclude_path_prefixes = ["/api/v1/basemap/", "/api/v1/overlay/", "/api/v1/cameras/"]
-  description           = "Begrens /api/status, /api/csp og API-et til flyloggen og Været per IP, unntatt kartflisene og kamerabildene"
+  # De samme API-ene under stiene på den samlede siden (app.hofstad.net, hofstadnet/app)
+  path_prefixes         = ["/api/v1/", "/flylogg/api/v1/", "/vaeret/api/v1/", "/status/api/v1/"]
+  exclude_path_prefixes = ["/api/v1/basemap/", "/api/v1/overlay/", "/api/v1/cameras/", "/vaeret/api/v1/basemap/", "/vaeret/api/v1/overlay/", "/vaeret/api/v1/cameras/"]
+  description           = "Begrens /api/status, /api/csp og API-et til flyloggen og Været per IP, også på den samlede siden, unntatt kartflisene og kamerabildene"
   requests              = 20
   period_seconds        = 10
   timeout_seconds       = 10

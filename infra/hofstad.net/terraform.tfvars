@@ -63,9 +63,9 @@ blocked_paths = {
 # (hofstadnet/flights), som Access slipper gjennom til Workeren. Gratisplanen har bare én regel, så den deles.
 # Kartflisene i Været (wx.hofstad.net) ligger også under /api/v1/, men holdes utenfor: ett kart henter 20–60 fliser
 # på en gang, og med dem i telleren ble kartet tomt og resten av siden stoppet i 10 sekunder. De står bak Access.
+# De samme API-ene ligger også under /flylogg/, /vaeret/ og /status/ på den samlede siden (app.hofstad.net, hofstadnet/app).
 rate_limit = {
   paths                 = ["/api/status", "/api/csp", "/api/mcp"]
-  # De samme API-ene under stiene på den samlede siden (app.hofstad.net, hofstadnet/app)
   path_prefixes         = ["/api/v1/", "/flylogg/api/v1/", "/vaeret/api/v1/", "/status/api/v1/"]
   exclude_path_prefixes = ["/api/v1/basemap/", "/api/v1/overlay/", "/api/v1/cameras/", "/vaeret/api/v1/basemap/", "/vaeret/api/v1/overlay/", "/vaeret/api/v1/cameras/"]
   description           = "Begrens /api/status, /api/csp og API-et til flyloggen og Været per IP, også på den samlede siden, unntatt kartflisene og kamerabildene"

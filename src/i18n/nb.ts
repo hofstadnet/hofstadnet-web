@@ -159,7 +159,7 @@ export const nb = {
     description: 'Hva Hofstad.NET, Flylogg, Været og Status lagrer om deg, og hva de ikke lagrer.',
     summary: 'Personvernet for alle sidene på Hofstad.NET: hofstad.net, Flylogg, Været og Status. Hofstad.NET samler ikke inn opplysninger om deg, bare anonyme besøkstall. Flylogg, Været og Status har innlogging og lagrer bare det de trenger, som beskrevet her.',
     contents: 'Innhold',
-    updated: 'Sist endret 26. desember 2026.',
+    updated: 'Sist endret 28. desember 2026.',
     sites: [
       { id: 'felles', heading: 'Felles for alle sidene', sections: [
         { heading: 'Hvem som står bak',
@@ -191,7 +191,7 @@ export const nb = {
       ] },
       { id: 'flylogg', heading: 'Flylogg', sections: [
         { heading: 'Innlogging',
-          text: 'Flylogg får bare e-postadressen din fra innloggingen, og lagrer den ikke i databasen: der står bare en sjekksum (SHA-256) som kobler adressen til brukeren din. Når jeg gir deg tilgang, lagres navnet ditt, klubben, sjekksummen og en forkortet adresse (første bokstav og domenet), så jeg kjenner deg igjen. Tilgangen gis nå i den felles kontoen (se Konto og nivåer over), og Flylogg spør den når du logger inn. Da kommer navnet ditt derfra første gang. Noen adresser kan fortsatt stå på en eldre tilgangsliste i oppsettet av tjenesten, til de er flyttet. Navnet ditt og klubben kommer derfra, eller fra en forespørsel om medlemskap som jeg godkjenner. Forsiden av Flylogg setter ingen informasjonskapsler utover innloggingen og valget av visning.' },
+          text: 'Flylogg får bare e-postadressen din fra innloggingen, og lagrer den ikke i databasen: der står bare en sjekksum (SHA-256) som kobler adressen til brukeren din. Tilgangen gis bare i den felles kontoen (se Konto og nivåer over), og Flylogg spør den når du logger inn. Navnet ditt kommer derfra første gang, og klubben fra en forespørsel om medlemskap som jeg godkjenner. Tokener til API og MCP lages også i kontoen. Forsiden av Flylogg setter ingen informasjonskapsler utover innloggingen og valget av visning.' },
         { heading: 'Hva som lagres',
           text: 'Turene du logger: dato, tider, startsted og landing, vinge, vind, notater, hva du lærte, vurderinger, statistikk og sporfilen (IGC eller KML). Serveren lagrer et lite sammendrag av sporet (antall punkter, tid og lengde) for å sjekke tallene på turen. I tillegg utstyret ditt, egne startsteder, oppgavene du lager (punkter med posisjon, og resultatet for turene du har flydd dem med), innstillinger (også samlingene du lager, med navn, datoer og notat, som bare du ser) og profilen: sertifikater, en kort tekst om deg og et profilbilde hvis du laster opp et. Nøkler til API-et lagres bare som sjekksum, og en kobling til en annen flylogg lagres kryptert. Når du sist brukte Flylogg, lagres som ett tidspunkt som skrives over (høyst én gang i timen), ikke som en logg. Bare jeg ser det.' },
         { heading: 'Hvem som ser hva',
@@ -221,7 +221,7 @@ export const nb = {
         { heading: 'Posisjon',
           text: 'Trykker du på Nærmest, spør siden nettleseren om posisjonen din. Den brukes bare i nettleseren til å sortere stasjonene etter avstand, og sendes aldri til serveren. Siden husker bare at du har slått det på, ikke hvor du var.' },
         { heading: 'Tokener til API og MCP',
-          text: 'Lager du et token, lagres en sjekksum av tokenet (aldri selve tokenet), de første tegnene så du kjenner det igjen, navnet du gir det, e-postadressen din, når det ble laget og utløper, når det sist ble brukt og hvor mange kall det har gjort i dag, som ett tall som skrives over hver dag. Tokenet kan bare lese, og virker bare så lenge du har tilgang. Du kan trekke det tilbake når som helst, og da slettes det med en gang. Jeg kan se og trekke tilbake alle tokenene. Et token som er gått ut, slettes 30 dager etter utløpet, og tokenene til den som har mistet tilgangen, slettes i den daglige ryddingen.' },
+          text: 'Tokenene lages i den felles kontoen (se Konto og nivåer over). Været lagrer bare hvor mange kall hvert token har gjort i dag, som ett tall som skrives over hver dag, sammen med kontoens id for tokenet. Været lagrer ingen e-postadresser for tokenene, og de tidligere tokenene herfra er slettet.' },
         { heading: 'I nettleseren',
           text: 'Været lagrer favorittene dine, filter, sortering og visning, valget mellom kart og liste og mellom vind og temperatur, om luftrommet vises, og om Nærmest er slått på, i nettleseren din. Den lagrer også den siste listen over stasjoner med målinger, så siden kan åpnes uten dekning. Den slettes når du ikke er innlogget lenger. Sidens egne filer lagres i nettleseren for å virke uten nett, men aldri målingene. Ingenting av dette sendes videre.' },
         { heading: 'Kopi',
@@ -237,7 +237,7 @@ export const nb = {
         { heading: 'Avansert',
           text: 'Den avanserte delen er bare for meg. Sidene sender driftstall dit, som jobber, grafer over kall og svartider, feil og kopier, uten noe om brukerne. Der står også en samlet logg over revisjon og feil fra sidene de siste 30 dagene, med tid, handling og om det var meg, en bruker eller systemet, men aldri hvem brukeren var. Statussiden lagrer bare den siste rapporten fra hver side, og tilstanden ved hver rapport i 30 dager.' },
         { heading: 'Tokener til API og MCP',
-          text: 'Bare jeg kan lage tokener til API-et for statussiden. For hvert token lagres e-postadressen min, et navn, de første tegnene så jeg kjenner det igjen, SHA-256 av tokenet (aldri selve tokenet), når det ble laget og utløper, når det sist ble brukt og antall kall i dag. Et token slettes med en gang når det trekkes tilbake, og ellers 30 dager etter at det har utløpt.' },
+          text: 'Tokenene lages i den felles kontoen (se Konto og nivåer over), og bare jeg kan bruke dem mot statussiden. Statussiden lagrer bare hvor mange kall hvert token har gjort i dag, som ett tall som skrives over hver dag, sammen med kontoens id for tokenet.' },
         { heading: 'Reservesiden',
           text: 'Reservesiden på hofstadnet.github.io/status leveres av GitHub Pages. Da gjelder personvernreglene til GitHub.' },
       ] },

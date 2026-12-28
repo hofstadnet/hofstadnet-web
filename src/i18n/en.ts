@@ -153,7 +153,7 @@ export const en: Dictionary = {
     description: 'What Hofstad.NET, the flight log, the weather page and the status page store about you, and what they do not store.',
     summary: 'Privacy for all the sites on Hofstad.NET: hofstad.net, the flight log, the weather page and the status page. Hofstad.NET does not collect information about you, only anonymous visitor numbers. The flight log, the weather page and the status page have sign-in and only store what they need, as described here.',
     contents: 'Contents',
-    updated: 'Last changed 26 December 2026.',
+    updated: 'Last changed 28 December 2026.',
     sites: [
       { id: 'felles', heading: 'Common to all the sites', sections: [
         { heading: 'Who runs the sites',
@@ -185,7 +185,7 @@ export const en: Dictionary = {
       ] },
       { id: 'flylogg', heading: 'Flight log (Flylogg)', sections: [
         { heading: 'Sign-in',
-          text: 'The flight log only gets your email address from the sign-in, and does not store it in the database: only a checksum (SHA-256) that links the address to your user is stored. When I give you access, your name, club, the checksum and a shortened address (first letter and the domain) are stored, so I can recognise you. Access is now given in the shared account (see Account and levels above), and the flight log asks it when you sign in. Your name then comes from there the first time. Some addresses may still be on an older access list in the service configuration until they are moved. Your name and club come from there, or from a membership request that I approve. The front page of the flight log sets no cookies beyond the sign-in and the choice of mode.' },
+          text: 'The flight log only gets your email address from the sign-in, and does not store it in the database: only a checksum (SHA-256) that links the address to your user is stored. Access is only given in the shared account (see Account and levels above), and the flight log asks it when you sign in. Your name comes from there the first time, and your club from a membership request that I approve. Tokens for the API and MCP are also created in the account. The front page of the flight log sets no cookies beyond the sign-in and the choice of mode.' },
         { heading: 'What is stored',
           text: 'The flights you log: date, times, takeoff and landing, wing, wind, notes, what you learned, ratings, statistics and the track file (IGC or KML). The server stores a small summary of the track (number of points, time and length) to check the numbers on the flight. Also your equipment, your own takeoffs, the tasks you create (points with positions, and the result for the flights you have flown them with), settings (including the gatherings you create, with name, dates and a note, which only you see) and your profile: certificates, a short text about you and a profile picture if you upload one. API keys are only stored as checksums, and a link to another flight log is stored encrypted. When you last used the flight log is stored as one timestamp that is overwritten (at most once an hour), not as a log. Only I see it.' },
         { heading: 'Who sees what',
@@ -215,7 +215,7 @@ export const en: Dictionary = {
         { heading: 'Position',
           text: 'If you tap Nearest, the site asks the browser for your position. It is only used in the browser to sort the stations by distance, and is never sent to the server. The site only remembers that you turned it on, not where you were.' },
         { heading: 'Tokens for the API and MCP',
-          text: 'If you create a token, a checksum of the token (never the token itself) is stored, along with its first characters so you can recognise it, the name you give it, your email address, when it was created and expires, when it was last used and how many calls it has made today, as one number that is overwritten every day. The token can only read, and only works as long as you have access. You can revoke it at any time, and it is then deleted at once. I can see and revoke all tokens. An expired token is deleted 30 days after it expired, and the tokens of someone who has lost access are deleted in the daily clean-up.' },
+          text: 'Tokens are created in the shared account (see Account and levels above). The weather service only stores how many calls each token has made today, as one number that is overwritten every day, together with the account\'s id for the token. It stores no email addresses for tokens, and the earlier tokens from here have been deleted.' },
         { heading: 'In the browser',
           text: 'The weather page stores your favourites, filters, sorting and view, the choice between map and list and between wind and temperature, whether the airspace is shown, and whether Nearest is turned on, in your browser. It also stores the latest list of stations with readings, so the site can open without coverage. It is deleted when you are no longer signed in. The site’s own files are stored in the browser so it works offline, but never the readings. None of this is passed on.' },
         { heading: 'Backup',
@@ -231,7 +231,7 @@ export const en: Dictionary = {
         { heading: 'Advanced',
           text: 'The advanced part is only for me. The sites send operational numbers there, such as jobs, charts of requests and response times, errors and backups, without anything about users. It also has a combined log of audit events and errors from the sites for the last 30 days, with time, action and whether it was me, a user or the system, but never which user. The status page only stores the latest report from each site, and the state at each report for 30 days.' },
         { heading: 'Tokens for the API and MCP',
-          text: 'Only I can create tokens for the status page API. For each token, my email address, a name, its first characters so I can recognise it, the SHA-256 of the token (never the token itself), when it was created and expires, when it was last used and the number of calls today are stored. A token is deleted at once when it is revoked, and otherwise 30 days after it expired.' },
+          text: 'Tokens are created in the shared account (see Account and levels above), and only I can use them for the status page. The status page only stores how many calls each token has made today, as one number that is overwritten every day, together with the account\'s id for the token.' },
         { heading: 'The backup page',
           text: 'The backup page at hofstadnet.github.io/status is served by GitHub Pages. The privacy rules of GitHub then apply.' },
       ] },

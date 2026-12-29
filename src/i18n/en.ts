@@ -235,6 +235,16 @@ export const en: Dictionary = {
         { heading: 'The backup page',
           text: 'The backup page at hofstadnet.github.io/status is served by GitHub Pages. The privacy rules of GitHub then apply.' },
       ] },
+      { id: 'kunnskap', heading: 'Knowledge (Kunnskap)', sections: [
+        { heading: 'Sign-in and access',
+          text: 'Kunnskap at app.hofstad.net/kunnskap/ has the same sign-in as the other sites. Access comes from the shared account (see Account and levels above), and I can give access to Kunnskap alone. Kunnskap stores nothing about you: not which lessons you have read, and not your answers.' },
+        { heading: 'The example days',
+          text: 'The exercises have example days with tracks from real flights that I have chosen: my own, and flights other pilots flew from the same takeoff on the same day. The other pilots are shown only as “Pilot 2”, “Pilot 3” and so on, without name, club or glider, and the tracks are simplified to a few hundred points. Only people I have given access to Kunnskap can see them. If you do not want your flight to be included, tell me and I will remove it.' },
+        { heading: 'Weather in the exercises',
+          text: 'The forecast and measurements in the exercises are fetched by your browser from Været on the same site, with your own sign-in. Kunnskap does not store them.' },
+        { heading: 'Copies',
+          text: 'The content keeps all earlier versions. A backup is taken every night and kept at Cloudflare for 35 days.' },
+      ] },
     ],
   },
   gallery: {

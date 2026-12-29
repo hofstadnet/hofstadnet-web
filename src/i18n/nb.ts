@@ -243,6 +243,16 @@ export const nb = {
         { heading: 'Reservesiden',
           text: 'Reservesiden på hofstadnet.github.io/status leveres av GitHub Pages. Da gjelder personvernreglene til GitHub.' },
       ] },
+      { id: 'kunnskap', heading: 'Kunnskap', sections: [
+        { heading: 'Innlogging og tilgang',
+          text: 'Kunnskap på app.hofstad.net/kunnskap/ har samme innlogging som de andre sidene. Tilgangen kommer fra den felles kontoen (se Konto og nivåer over), og jeg kan gi tilgang bare til Kunnskap. Kunnskap lagrer ingenting om deg: ikke hvilke leksjoner du har lest, og ikke svarene dine.' },
+        { heading: 'Eksempeldagene',
+          text: 'Øvelsene har eksempeldager med spor fra ekte turer som jeg har valgt ut: mine egne, og turer andre piloter fløy fra samme startsted samme dag. De andre pilotene vises bare som «Pilot 2», «Pilot 3» og så videre, uten navn, klubb eller vinge, og sporene er forenklet til noen hundre punkter. Bare de jeg har gitt tilgang til Kunnskap, ser dem. Vil du ikke at turen din skal være med, sier du fra, så fjerner jeg den.' },
+        { heading: 'Været i øvelsene',
+          text: 'Varsel og målinger i øvelsene hentes av nettleseren din fra Været på samme side, med din egen innlogging. Kunnskap lagrer dem ikke.' },
+        { heading: 'Kopi',
+          text: 'Innholdet har alle tidligere versjoner. En sikkerhetskopi tas hver natt og ligger hos Cloudflare i 35 dager.' },
+      ] },
     ],
   },
   gallery: {

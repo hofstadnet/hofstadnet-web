@@ -42,10 +42,12 @@ og CodeQL. Dermed må også Kvalitet være grønn før en Dependabot-oppdatering
   siden selv. Den ukentlige målingen i drift tar med begge, og der gir ytelse og beste praksis under 90 advarsel.
   Ytelsesbudsjett per side: JavaScript 40 kB, CSS 25 kB, skrift 60 kB, bilder 400 kB, totalt 600 kB og maks 5
   forespørsler til tredjeparter.
-- **Tilgjengelighet** (`tests/accessibility.spec.ts`): axe mot WCAG 2.2 AA på alle sider i nettstedskartet, på norsk
-  og engelsk, i mørk og lys visning, på 320 og 1280 px. Stopper også ved horisontal rulling, CSP-brudd og
-  JavaScript-feil. Hovedsidene sjekkes for horisontal rulling på bredder fra 320 til 1024 px. Egne tester søker på begge språk, sjekker språkvelgeren og `<html lang>`, blar i galleriet,
-  sjekker at mørk visning er standard også når systemet er lyst, og sender rapporter til `/api/csp`.
+- **Tilgjengelighet** (`tests/accessibility.spec.ts`): axe mot WCAG 2.2 AA på alle sider i nettstedskartet og på
+  logosiden, på norsk og engelsk, i mørk og lys visning, på 320 og 1280 px. Stopper også ved horisontal rulling,
+  CSP-brudd og JavaScript-feil. Hovedsidene sjekkes for horisontal rulling på bredder fra 320 til 1024 px. Egne tester
+  søker på begge språk, sjekker språkvelgeren og `<html lang>`, blar i galleriet, sjekker at mørk visning er standard
+  også når systemet er lyst, henter alle logofilene, prøver logosiden med og uten JavaScript, og sender rapporter til
+  `/api/csp`.
 - **Skjermbilder** (`tests/visual.spec.ts`): forside, innlegg og «I lufta» i mørk og lys visning på pc og mobil,
   den engelske forsiden i mørk visning på pc, og søkepanelet. Flystatusen er dekket til. Maks 1 % avvik.
   Testene lager et eget bygg med innleggene til og med datoen i `playwright.config.ts`, så et nytt innlegg ikke krever nye
@@ -91,6 +93,17 @@ Når en endring skal endre skjermbildene:
 1. Kjør Actions → Kvalitet → Run workflow på grenen med «update_screenshots».
 2. Last ned artefakten «screenshots» og se gjennom bildene.
 3. Legg dem i `tests/screenshots/` i samme PR.
+
+### Endre eller legge til en logofil
+
+Andre sider peker på filene i `public/assets/logo/`, så en fil får aldri nytt navn og fjernes ikke
+([beslutning 0016](decisions/0016-logo-page.md)).
+
+- **Ny utgave av en logo:** legg den nye filen over den gamle, med samme navn og samme mål.
+- **Ny variant:** legg filen i mappen, før den opp i `src/lib/logos.ts`, og gi varianten et navn på begge språk i
+  «logo» i `src/i18n/nb.ts` og `src/i18n/en.ts`. Testene stopper hvis en fil i mappen ikke står på siden.
+
+Filene skal være uten metadata og uten intern tekst i `<title>` og `<desc>`, fordi repoet er offentlig.
 
 ### Endre Cloudflare-oppsettet
 

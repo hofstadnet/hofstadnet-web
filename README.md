@@ -145,14 +145,14 @@ forklaringer blir engelske også i RSS. Eksempel: `src/content/posts-en/clug-roa
 | `src/content/posts/` | Innleggene, én fil per innlegg |
 | `src/content/posts-en/` | Engelske versjoner av innleggene, med samme filnavn |
 | `src/content.config.ts` | Innholdsmodellen innleggene valideres mot |
-| `src/pages/` | Tynne ruter for forside, innlegg, arkiv, områder, stikkord, søk, RSS, personvern og 404, norsk på rot og engelsk i `src/pages/en/`. Filnavnene følger adressene. |
+| `src/pages/` | Tynne ruter for forside, innlegg, arkiv, områder, stikkord, søk, RSS, personvern, logo og 404, norsk på rot og engelsk i `src/pages/en/`. Filnavnene følger adressene. |
 | `src/components/pages/` | Innholdet i hver side, felles for begge språk |
 | `src/components/`, `src/layouts/` | Byggeklossene sidene er satt sammen av |
 | `src/i18n/` | Tekster på norsk og engelsk (`src/i18n/nb.ts`, `src/i18n/en.ts`), adresser per språk (`src/i18n/urls.ts`) og tekstene til skriptene (`src/i18n/client.ts`) |
-| `src/lib/` | Områder, hjelpefunksjoner for innlegg, ruter, RSS, strukturert data og tolking av flystatus |
+| `src/lib/` | Områder, hjelpefunksjoner for innlegg, ruter, RSS, strukturert data, logofilene og tolking av flystatus |
 | `src/scripts/`, `src/styles/` | Skript og stilark |
 | `src/assets/images/` | Bilder som optimaliseres ved bygg |
-| `public/` | Filer som kopieres uendret, blant annet `_headers`, `_redirects` og `.well-known/security.txt` |
+| `public/` | Filer som kopieres uendret, blant annet `_headers`, `_redirects`, `.well-known/security.txt` og logofilene i `public/assets/logo/`, som vises på `/logo/` |
 | `worker/` | Workeren for `/api/status` og `/api/csp` |
 | `wrangler.jsonc` | Oppsett for Cloudflare Workers |
 | `infra/` | Cloudflare-sonen som kode (OpenTofu) |
@@ -169,7 +169,8 @@ Innholdet er ikke omfattet av MIT-lisensen. Alle rettigheter er forbeholdt for:
 
 - bildene i `src/assets/images/`
 - innleggene i `src/content/posts/` og `src/content/posts-en/`
-- logoen og ikonene med Hofstad.NET-merket i `public/`, `public/assets/logo/` og delingsbildet
+- logoen og ikonene med Hofstad.NET-merket i `public/` og `public/assets/logo/`, tegningene
+  `public/assets/logo-on-shirts.svg` og `public/assets/logo-on-mug.svg`, og delingsbildet
   `public/og-image-1200x630.png` og `public/og-image-en-1200x630.png`
 
 © Kristoffer D. Hofstad. Skjermbildene av hpgt.com og flysteder.hpgt.com inneholder bilder fra Harstad Hang og

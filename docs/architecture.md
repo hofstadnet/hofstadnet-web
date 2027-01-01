@@ -103,6 +103,7 @@ Adresser:
 | `/stikkord/` og `/stikkord/<stikkord>/` | `/en/tags/` og `/en/tags/<stikkord>/` | Innlegg per stikkord. Stikkordene er ulike på hvert språk. |
 | `/sok/` | `/en/search/` | Søk uten JavaScript, brukt av 404-siden og søkefeltet i Google |
 | `/personvern/` | `/en/privacy/` | Personvernet for bloggen. Appen har sin egen side, og gamle lenker til app-avsnittene sendes dit ([0015](decisions/0015-privacy-page-for-the-blog-only.md)) |
+| `/logo/` | `/en/logo/` | Logoen i alle varianter, med nedlasting og faste adresser til filene. Åpen for den som har adressen, men uten lenke fra de andre sidene, utenfor nettstedskartet og med `noindex` ([0016](decisions/0016-logo-page.md)) |
 | `/rss.xml` | `/en/rss.xml` | RSS med hele innleggene |
 | `/404.html` | `/en/404.html` | Vises for ukjente adresser. Cloudflare leverer den nærmeste, så adresser under `/en/` får den engelske. Har `noindex` og ingen canonical. |
 | `/sitemap-index.xml` | | Nettstedskart for begge språk, med `lastmod` og lenker mellom språkversjonene |
@@ -186,6 +187,15 @@ Siden er på norsk (`lang="nb"`) på rot og på engelsk (`lang="en"`) under `/en
 (`src/scripts/search-panel.js`), og `/` åpner det fra tastaturet. Utdragene bygges som DOM-noder, ikke HTML, så søket
 fungerer under Trusted Types.
 
+### Logosiden
+
+`/logo/` viser logofilene i `public/assets/logo/`. `src/lib/logos.ts` sier hvilke filer som hører til hvilken variant,
+og har fargekodene. Andre nettsteder kan vise filene direkte, fordi alt under `/assets/` har
+`Cross-Origin-Resource-Policy: cross-origin`. Ikonene og delingsbildet på rot har det ikke, så de kan bare lastes ned.
+
+Prøvefeltet øverst på siden (`src/scripts/logo.js`) henter bildet, filene og adressen fra variantene lenger ned, så
+hver adresse står ett sted. Nedlastingen virker uten JavaScript.
+
 ## Beslutninger
 
 Valg som binder siden for lengre tid, står som beslutningsnotater i [decisions/](decisions/README.md), med bakgrunn,
@@ -204,6 +214,7 @@ konsekvenser og alternativene som ble vurdert.
 | [0009](decisions/0009-flylogg-pages-in-flylogg.md) | Sidene for Flylogg ligger i Flylogg |
 | [0014](decisions/0014-shared-theme-cookie.md) | Valget av lys eller mørk visning som informasjonskapsel på hele domenet |
 | [0015](decisions/0015-privacy-page-for-the-blog-only.md) | Personvernsiden gjelder bare bloggen, appen har sin egen |
+| [0016](decisions/0016-logo-page.md) | Logosiden er åpen, men skjult, og logofilene har faste adresser |
 
 ### Videre utvikling
 

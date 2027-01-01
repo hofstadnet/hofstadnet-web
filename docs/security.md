@@ -146,6 +146,10 @@ krever godkjenning. Repoet har ingen secrets.
   arbeidsflytene (`npm ci --ignore-scripts`) og i Workers Builds og lokalt (`ignore-scripts` i `.npmrc`), og
   `npm audit signatures` stopper bygget hvis en pakke mangler gyldig signatur fra registeret. Svarer registeret med
   feil, prøves det tre ganger før bygget stopper.
+- `overrides` i `package.json` løfter underavhengigheter der pakken som bruker dem, selv krever en eldre versjon:
+  `css-select` og `css-what` i `svgo` (via `astro`), og `ws` i `miniflare` (via `wrangler`). De står som minsteversjon
+  (`^`), så låsefilen kan løftes videre uten at de endres. En overstyring fjernes når pakken selv krever minst den
+  versjonen.
 - Dependabot foreslår nye versjoner én gang i måneden, tidligst 7 dager etter utgivelse, og 30 dager for
   major-versjoner av npm-pakker.
   Patch og minor for npm og Actions merges automatisk når alle sjekker er grønne, etter kriteriene i

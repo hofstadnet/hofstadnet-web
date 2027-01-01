@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+// Knapp som kopierer en adresse eller en fargekode (src/scripts/logo.js). Den er skjult til skriptet kjører, fordi den
+// ikke virker uten JavaScript. Teksten i <slot /> er valgfri. Uten tekst er knappen bare et ikon, og «label» er navnet.
+interface Props { value: string; label: string; title?: string; }
+const { value, label, title } = Astro.props;
+---
+<button type="button" class="copy" data-copy={value} aria-label={label} title={title} hidden>
+  <Icon name="copy" class="copy-icon" /><Icon name="check" class="check-icon" /><slot />
+</button>
+
+<style>
+  .copy { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--soft); font: inherit; cursor: pointer; }
+  .copy[hidden] { display: none; }
+  .copy:hover { color: var(--hover); }
+  .copy :global(svg) { width: 17px; height: 17px; flex: none; }
+  /* Ikonet blir en hake rett etter at noe er kopiert */
+  .copy :global(.check-icon), .copy[data-copied] :global(.copy-icon) { display: none; }
+  .copy[data-copied] { color: var(--accent); }
+  .copy[data-copied] :global(.check-icon) { display: block; }
+</style>

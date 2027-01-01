@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { test, expect } from '@playwright/test';
+import { readdirSync, readFileSync } from 'node:fs';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 // Sjekker alle sidene i nettstedskartet, i mørk og lys visning, på mobil (320 px) og pc (1280 px):
@@ -8,8 +8,8 @@ import AxeBuilder from '@axe-core/playwright';
 //  - ingen brudd på Content-Security-Policy og ingen JavaScript-feil
 const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
 const pages = [...sitemap.matchAll(/<loc>https:\/\/hofstad\.net([^<]*)<\/loc>/g)].map((m) => m[1]).concat('/finnes-ikke/', '/en/does-not-exist/');
-// Et område uten innlegg er ikke i nettstedskartet, men adressen virker og sjekkes likevel
-for (const path of ['/omrade/vann/', '/en/area/water/']) if (!pages.includes(path)) pages.push(path);
+// Et område uten innlegg og logosiden er ikke i nettstedskartet, men adressene virker og sjekkes likevel
+for (const path of ['/omrade/vann/', '/en/area/water/', '/logo/', '/en/logo/']) if (!pages.includes(path)) pages.push(path);
 
 const views = [
   { theme: 'dark', width: 1280, height: 900 },
@@ -49,7 +49,7 @@ for (const path of pages) {
 }
 
 // Breddene mellom 320 og 1280 px: vanlige telefoner, og rundt bruddpunktene i stilarkene (380, 460, 500, 620, 720 og 900 px)
-for (const path of ['/', '/en/', '/omrade/luft/', '/en/area/air/', '/innlegg/clug-roadie-mtb-sykkelstativ/']) {
+for (const path of ['/', '/en/', '/omrade/luft/', '/en/area/air/', '/innlegg/clug-roadie-mtb-sykkelstativ/', '/logo/', '/en/logo/']) {
   test(`${path} får plass på alle skjermbredder`, async ({ page }) => {
     await page.goto(path);
     const tooWide: string[] = [];
@@ -112,6 +112,7 @@ const translations = [
   { nb: '/innlegg/clug-roadie-mtb-sykkelstativ/', en: '/en/posts/clug-roadie-mtb-sykkelstativ/' },
   { nb: '/omrade/luft/', en: '/en/area/air/' },
   { nb: '/personvern/', en: '/en/privacy/' },
+  { nb: '/logo/', en: '/en/logo/' },
 ];
 
 for (const pair of translations) {
@@ -307,4 +308,145 @@ test('flystatusen: et svar som er sjekket for lenge siden, vises som ukjent', as
   age = 60;
   await page.reload();
   await expect(card).toHaveAttribute('data-flight-status', 'unknown');
+});
+
+// --- Logosiden (/logo/): åpen for den som har adressen, men ikke i meny, nettstedskart eller søkemotorer
+
+function consoleErrors(page: Page) {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(`JavaScript: ${e.message}`));
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !/cloudflareinsights|Failed to load resource|ERR_/i.test(m.text())) errors.push(m.text());
+  });
+  return errors;
+}
+
+test('logosiden er ikke i søkemotorer, nettstedskartet eller på forsiden', async ({ page }) => {
+  for (const path of ['/logo/', '/en/logo/']) {
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    expect(sitemap).not.toContain(`${path}<`);
+  }
+  for (const path of ['/', '/en/', '/personvern/']) {
+    await page.goto(path);
+    await expect(page.locator('a[href*="/logo/"]')).toHaveCount(0);
+  }
+});
+
+// Adressene til logofilene er faste, og andre sider peker på dem. Alle filene i mappen skal stå på siden, alle filene
+// på siden skal finnes, og adressen som kopieres, skal være adressen til filen ved siden av.
+test('alle logofilene står på logosiden og kan hentes', async ({ page }) => {
+  const inRepo = readdirSync('public/assets/logo').map((name) => `/assets/logo/${name}`).sort();
+  const files = new Set<string>();
+  for (const path of ['/logo/', '/en/logo/']) {
+    await page.goto(path);
+    const links = await page.locator('main a[download]').evaluateAll((list) => [...new Set(list.map((a) => a.getAttribute('href')!))]);
+    expect(links.filter((f) => f.startsWith('/assets/')).sort()).toEqual(inRepo);
+    for (const link of links) files.add(link);
+
+    const tiles = await page.locator('.file').evaluateAll((list) => list.map((file) => ({
+      href: file.querySelector('a')!.getAttribute('href')!, copy: file.querySelector<HTMLElement>('[data-copy]')?.dataset.copy,
+    })));
+    // Filer på rot kan ikke settes inn på andre nettsteder, og har ingen knapp for å kopiere adressen
+    for (const { href, copy } of tiles) expect(copy).toBe(href.startsWith('/assets/') ? `https://hofstad.net${href}` : undefined);
+  }
+  const missing: string[] = [];
+  for (const file of files) {
+    const response = await page.request.get(file);
+    const type = response.headers()['content-type'] ?? '';
+    if (response.status() !== 200 || !type.startsWith('image/')) missing.push(`${file}: ${response.status()} ${type}`);
+  }
+  expect(missing).toEqual([]);
+});
+
+test('prøvefeltet viser varianten som er valgt, og kopierer adressen til den', async ({ page, context, baseURL }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(baseURL!).origin });
+  const errors = consoleErrors(page);
+  await page.goto('/logo/', { waitUntil: 'networkidle' });
+  const box = page.locator('[data-try]');
+  const image = box.locator('[data-try-image]');
+  const svg = box.locator('[data-try-file="SVG"]');
+  const png = box.locator('[data-try-file="PNG"]');
+  const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
+  await expect(image).toHaveAttribute('src', '/assets/logo/logo-horisontal-mork.svg');
+
+  // Alle valgene har en variant med en fil
+  for (const variant of ['Horisontal', 'Emblem', 'Stablet', 'Ordmerke', 'Profilbilde', 'Mikroikon']) {
+    for (const color of ['Mørk bakgrunn', 'Lys bakgrunn', 'Sort', 'Hvit']) {
+      await box.getByRole('radio', { name: variant }).check();
+      await box.getByRole('radio', { name: color }).check();
+      await expect(image).toHaveAttribute('alt', `${variant}: ${color}`);
+      await expect(svg).toHaveAttribute('href', (await image.getAttribute('src'))!);
+    }
+  }
+  // Mikroikonet finnes bare som SVG, og bare profilbildet kan beskjæres
+  await expect(png).toBeHidden();
+  await expect(box.getByRole('checkbox', { name: 'Rund beskjæring' })).toBeHidden();
+
+  await box.getByRole('radio', { name: 'Stablet' }).check();
+  await box.getByRole('radio', { name: 'Sort' }).check();
+  await expect(png).toHaveAttribute('href', '/assets/logo/logo-stablet-sort-800.png');
+  await box.getByRole('button', { name: 'Kopier adresse' }).click();
+  await expect(page.getByRole('status')).toHaveText('Kopiert: https://hofstad.net/assets/logo/logo-stablet-sort.svg');
+  expect(await clipboard()).toBe('https://hofstad.net/assets/logo/logo-stablet-sort.svg');
+
+  // Bredden følger glideren, også fra tastaturet, og logoen holder seg innenfor feltet
+  const range = box.getByRole('slider', { name: 'Bredde' });
+  await range.focus();
+  await page.keyboard.press('Home');
+  await expect(box.locator('[data-try-width-text]')).toHaveText('16 px');
+  expect((await image.boundingBox())!.width).toBe(16);
+  await page.keyboard.press('End');
+  const [logo, stage] = [(await image.boundingBox())!, (await box.locator('[data-try-stage]').boundingBox())!];
+  expect(logo.height).toBeLessThan(stage.height);
+  expect(logo.width).toBeLessThan(stage.width);
+
+  // Knappene på flisene og fargene
+  await page.getByRole('button', { name: 'Kopier adresse – Emblem: Rundt, PNG' }).click();
+  expect(await clipboard()).toBe('https://hofstad.net/assets/logo/emblem-rund-1024.png');
+  await page.getByRole('button', { name: 'Kopier #C8F238, Lime' }).click();
+  expect(await clipboard()).toBe('#C8F238');
+
+  expect(errors, 'feil i konsollen').toEqual([]);
+});
+
+// Flisene og prøvefeltet klipper det som stikker ut, så siden ruller ikke vannrett når noe er for bredt
+test('ingenting på logosiden blir klippet på smale skjermer', async ({ page }) => {
+  for (const path of ['/logo/', '/en/logo/']) {
+    await page.goto(path);
+    for (const width of [320, 360, 390, 620, 621, 900, 901, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const clipped = await page.locator('main').evaluate((main) => {
+        const found: string[] = [];
+        for (const box of main.querySelectorAll('.logo-tile, .preview, .try, .stage, .compare')) {
+          const outer = box.getBoundingClientRect();
+          for (const el of box.querySelectorAll('a, button, img, label, h3, code')) {
+            const r = el.getBoundingClientRect();
+            if (r.width === 0) continue;
+            if (r.left < outer.left - 1 || r.right > outer.right + 1 || r.top < outer.top - 1 || r.bottom > outer.bottom + 1) {
+              found.push(`${box.className}: ${el.getAttribute('aria-label') ?? el.getAttribute('src') ?? el.textContent!.trim()}`);
+            }
+          }
+        }
+        return found;
+      });
+      expect(clipped, `${path} på ${width} px`).toEqual([]);
+    }
+  }
+});
+
+test('logosiden kan brukes uten JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto('/logo/');
+  await expect(page.locator('[data-try-image]')).toBeVisible();
+  await expect(page.locator('[data-copy]:visible')).toHaveCount(0);
+  await expect(page.locator('[data-try-choices]')).toHaveAttribute('inert', '');
+  // Playwright søker ikke etter tekst i <noscript>, så avsnittet finnes med CSS
+  await expect(page.locator('main noscript p')).toBeVisible();
+  const download = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'SVG – last ned Horisontal: På lys bakgrunn' }).click();
+  expect((await download).suggestedFilename()).toBe('logo-horisontal-lys.svg');
+  await context.close();
 });

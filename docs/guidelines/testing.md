@@ -11,7 +11,7 @@ det er satt opp i hofstad.net. Arbeidsflytene og grensene er beskrevet i [docs/o
 | Enhetstester | `tests/unit/`: tolkingen av LiveTrack24, logglinjene og størrelsesgrensen i Workeren, klargjøringen av bilder, og at ingen bilder i repoet har metadata | `npm run test:unit` |
 | Statisk kontroll | `astro check` (typer og innholdsmodell), `tofu validate`, zizmor | `npm run build` |
 | Bygg-kontroller | Ingen innebygd kode, gyldig `security.txt`, dokumentasjonen | `node scripts/check-csp.mjs`, `node scripts/check-security-txt.mjs`, `node scripts/check-docs.mjs` |
-| Ende-til-ende og tilgjengelighet | `tests/accessibility.spec.ts`: alle sider i nettstedskartet, mørk og lys, 320 og 1280 px, hovedsidene på alle bredder mellom, CSP-brudd og JavaScript-feil, søk, galleri og `/api/csp` | `npm run test:e2e` |
+| Ende-til-ende og tilgjengelighet | `tests/accessibility.spec.ts`: alle sider i nettstedskartet, mørk og lys, 320 og 1280 px, hovedsidene på alle bredder mellom, CSP-brudd og JavaScript-feil, søk, galleri, logosiden og `/api/csp` | `npm run test:e2e` |
 | Visuelle tester | `tests/visual.spec.ts` og `tests/screenshots/` (bare Linux), mot et eget bygg med faste innlegg | `npm run test:e2e` i CI |
 | Ytelse | `lighthouserc.json` med poenggrenser og ytelsesbudsjett | `npm run test:lighthouse` |
 | Infrastruktur | Planen på pull requesten | `infra.yml` |
@@ -24,7 +24,7 @@ Testene kjører mot det ferdige bygget med de samme sikkerhetshodene som i drift
 ## Regler for repoet
 
 - [ ] Ny side eller ny adresse kommer automatisk med i tilgjengelighetstestene via nettstedskartet. Sjekk at den er
-      med.
+      med. Sider med `noindex` er ikke i nettstedskartet og legges i listen øverst i `tests/accessibility.spec.ts`.
 - [ ] Nytt skript i nettleseren testes i `tests/accessibility.spec.ts` med en test som bruker det, så brudd på
       Trusted Types og CSP oppdages.
 - [ ] Ny adresse under `/api/` får en test av metoder og statuskoder, på samme måte som `/api/csp`.

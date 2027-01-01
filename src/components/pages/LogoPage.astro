@@ -1,0 +1,235 @@
+---
+import Page from '../../layouts/Page.astro';
+import CopyButton from '../CopyButton.astro';
+import Icon from '../Icon.astro';
+import LogoTile from '../LogoTile.astro';
+import { compareSizes, logoColors, logoSections, tryColors, tryVariants, webIcons } from '../../lib/logos';
+import { t, urls, otherLang, type Lang } from '../../i18n';
+
+// Logoen i alle varianter, med nedlasting og faste adresser andre sider kan peke på (beslutning 0016). Siden er åpen
+// for den som har adressen, men er ikke i menyen, nettstedskartet (astro.config.mjs) eller søkemotorer. Filene og
+// fargene står i src/lib/logos.ts. Alt utenom prøvefeltet og kopieringen virker uten JavaScript.
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const text = t(lang).logo;
+const sections = logoSections(lang);
+// Prøvefeltet begynner med den første varianten i den første fargen. Resten styres av src/scripts/logo.js.
+const first = sections[0].versions[0];
+const firstWidth = tryVariants[0].width;
+const address = (label: string) => new URL(first.files.find((f) => f.label === label)!.path, Astro.site).href;
+const contents = [...sections.map((s) => text.sections[s.id]), text.colors];
+---
+<Page lang={lang} alternate={urls(otherLang(lang)).logo} translation title={text.title} description={text.description} noindex>
+  <div class="page-head">
+    <p class="eyebrow">{text.eyebrow}</p>
+    <h1>{text.heading}</h1>
+    <p>{text.intro}</p>
+  </div>
+  <nav class="jump" aria-label={text.contents}>
+    <ul>{contents.map((c) => <li><a href={`#${c.anchor}`}>{c.name}</a></li>)}</ul>
+  </nav>
+
+  <section aria-labelledby={text.try.anchor}>
+    <h2 id={text.try.anchor}>{text.try.heading}</h2>
+    <div class="try" data-try>
+      <div class="stage" data-surface={first.surface} data-try-stage>
+        <img src={first.image} alt={`${text.sections[sections[0].id].name}: ${text.try.colorNames.dark}`} width={firstWidth} height={Math.round((firstWidth * first.height) / first.width)} data-try-image />
+      </div>
+      <div class="try-side">
+        {/* inert: valgene kan ikke brukes før skriptet kjører, så ingen havner i felt som ikke gjør noe */}
+        <div class="choices" data-try-choices inert>
+          <fieldset>
+            <legend class="eyebrow">{text.try.variant}</legend>
+            {tryVariants.map((v, i) => (
+              <label><input type="radio" name="logo-variant" value={v.id} data-width={v.width} checked={i === 0} /><span>{text.sections[v.id].name}</span></label>
+            ))}
+          </fieldset>
+          <fieldset>
+            <legend class="eyebrow">{text.try.colors}</legend>
+            {tryColors.map((c, i) => (
+              <label><input type="radio" name="logo-color" value={c.id} data-background={c.surface} checked={i === 0} /><span>{text.try.colorNames[c.id]}</span></label>
+            ))}
+          </fieldset>
+          <div class="try-width">
+            <label class="eyebrow" for="logo-width">{text.try.width}</label>
+            <span data-try-width-text>{firstWidth} px</span>
+            <input id="logo-width" type="range" min="16" max={firstWidth} value={firstWidth} data-try-width />
+          </div>
+          <label class="try-crop" data-try-crop hidden><input type="checkbox" checked />{text.try.crop}</label>
+        </div>
+        <p class="try-files">
+          {['SVG', 'PNG'].map((label) => (
+            <a class:list={['button', { primary: label === 'SVG' }]} href={new URL(address(label)).pathname} download data-try-file={label}><Icon name="down" />{text.try.download(label)}</a>
+          ))}
+        </p>
+      </div>
+      <p class="try-address">
+        <code data-try-address>{address('SVG')}</code>
+        <CopyButton value={address('SVG')} label={text.copyAddress}>{text.copyAddress}</CopyButton>
+      </p>
+    </div>
+    <noscript><p class="note">{text.try.noscript}</p></noscript>
+  </section>
+
+  {sections.map((s) => (
+    <section aria-labelledby={text.sections[s.id].anchor}>
+      <h2 id={text.sections[s.id].anchor}>{text.sections[s.id].name}</h2>
+      <p class="intro">{text.sections[s.id].text}</p>
+      {s.id === 'micro' && (
+        <div class="compare" role="img" aria-label={text.compare(compareSizes.join(', '))}>
+          {[['emblem-rund.svg', text.sections.emblem.name], ['ikon-mikro.svg', text.sections.micro.name]].map(([image, name]) => (
+            <div class="compare-row">
+              <b>{name}</b>
+              {compareSizes.map((size) => <span><img src={`/assets/logo/${image}`} alt="" width={size} height={size} loading="lazy" /></span>)}
+            </div>
+          ))}
+          <div class="compare-row"><b></b>{compareSizes.map((size) => <span>{size} px</span>)}</div>
+        </div>
+      )}
+      {s.id === 'print' && (
+        <div class="examples">
+          <img src="/assets/logo-on-shirts.svg" alt={text.examples.shirts} width="840" height="480" loading="lazy" />
+          <img src="/assets/logo-on-mug.svg" alt={text.examples.mug} width="840" height="480" loading="lazy" />
+        </div>
+      )}
+      <ul class:list={['tiles', `columns-${s.columns}`]}>
+        {s.versions.map((v) => <LogoTile lang={lang} section={s} version={v} />)}
+      </ul>
+      {s.id === 'micro' && (
+        <p class="note web-icons">{text.webIcons} {webIcons.map((name) => <a href={`/${name}`} download>{name}</a>)}</p>
+      )}
+    </section>
+  ))}
+
+  <section aria-labelledby={text.colors.anchor}>
+    <h2 id={text.colors.anchor}>{text.colors.name}</h2>
+    <p class="intro">{text.colors.text}</p>
+    <ul class="colors">
+      {logoColors.map((c) => (
+        <li>
+          {/* SVG, fordi fargen ikke kan stå i et style-attributt (Content-Security-Policy) */}
+          <svg class="swatch" width="44" height="44" aria-hidden="true" focusable="false"><rect width="44" height="44" fill={c.hex} /></svg>
+          <span><b>{text.colors.names[c.id]}</b><code>{c.hex}</code></span>
+          <CopyButton value={c.hex} label={text.colors.copyLabel(c.hex, text.colors.names[c.id])} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <p class="note">{text.rights}</p>
+  <div class="copy-status" role="status" data-copy-status></div>
+</Page>
+
+<script>
+  import '../../scripts/logo.js';
+</script>
+
+<style>
+  h2 { font-size: 1.6rem; line-height: 1.15; margin-bottom: 6px; scroll-margin-top: 24px; }
+  .intro { margin: 0 0 18px; max-width: 42em; }
+  .note { margin: 0 0 16px; font-size: 14px; color: var(--soft); }
+
+  .jump ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 40px; padding: 0; }
+  .jump a { display: block; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 999px; font-size: 14px; color: var(--text); text-decoration: none; }
+  .jump a:hover, .jump a:focus-visible { border-color: var(--accent); color: var(--ink); }
+
+  /* Flatene logoene vises på. De er like i lys og mørk visning, og beholdes ved utskrift og i høykontrast. */
+  :global([data-surface]) { background: var(--bg); forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  :global([data-surface="navy"]) { background: #14243F; }
+  :global([data-surface="white"]) { background: #FFFFFF; }
+  :global([data-surface="black"]) { background: #0B1524; }
+
+  /* Prøvefeltet: logoen til venstre, valgene til høyre og adressen under */
+  .try { display: grid; grid-template-columns: minmax(0, 1fr) 340px; margin-top: 14px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--surface); overflow: hidden; }
+  .stage { display: grid; place-items: center; min-height: 440px; overflow: hidden; border-right: 1px solid var(--rule); transition: background-color .2s ease; }
+  .stage img { display: block; }
+  .stage img.round { border-radius: 50%; box-shadow: 0 0 0 1px rgba(127, 140, 150, .45); }
+  .try-side { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 22px 20px 20px; }
+  .choices { display: grid; gap: 22px; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+  legend { padding: 0; }
+  /* Radioknappen ligger usynlig over pillen, så den virker som en vanlig radioknapp med tastatur og skjermleser */
+  fieldset label { position: relative; }
+  fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  fieldset span { display: block; padding: 6px 13px; border: 1px solid var(--rule); border-radius: 999px; font-size: 14.5px; line-height: 1.4; color: var(--text); }
+  fieldset input:hover + span { border-color: var(--soft); }
+  fieldset input:checked + span { border-color: var(--accent); background: var(--lime); color: #10293A; }
+  fieldset input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .try-width { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+  .try-width span { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--soft); }
+  .try-width input { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 26px; margin: 0; background: none; cursor: pointer; }
+  .try-width input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--soft); }
+  .try-width input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--soft); }
+  .try-width input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border: 3px solid var(--surface); border-radius: 50%; background: var(--accent); }
+  .try-width input::-moz-range-thumb { box-sizing: border-box; width: 22px; height: 22px; border: 3px solid var(--surface); border-radius: 50%; background: var(--accent); }
+  .try-width input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; border-radius: 999px; }
+  .try-crop { display: flex; align-items: center; gap: 9px; font-size: 14.5px; cursor: pointer; }
+  .try-crop[hidden] { display: none; }
+  .try-crop input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+  .try-crop input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .try-files { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+  .button { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 6px; border: 1px solid var(--rule); border-radius: 4px; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .button:hover { border-color: var(--soft); }
+  .button.primary { border-color: var(--lime); background: var(--lime); color: #10293A; }
+  .button.primary:hover { border-color: #D6F85E; background: #D6F85E; }
+  .button[hidden] { display: none; }
+  .button :global(svg) { width: 17px; height: 17px; flex: none; color: inherit; }
+  .try-address { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 58px; margin: 0; padding: 10px 20px; border-top: 1px solid var(--rule); }
+  code { font: 14px/1.5 ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, Menlo, monospace; color: var(--text); }
+  .try-address code { min-width: 0; overflow-wrap: anywhere; }
+  .try-address :global(.copy) { flex: none; min-height: 36px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 999px; font-size: 14.5px; color: var(--ink); }
+  .try-address :global(.copy:hover) { border-color: var(--soft); }
+
+  .tiles { list-style: none; display: grid; gap: 16px; margin: 0; padding: 0; }
+  .columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .compare { margin-bottom: 16px; padding: 18px 20px 12px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--surface); }
+  .compare-row { display: grid; grid-template-columns: 110px 72px 56px 48px 48px; align-items: center; min-height: 60px; }
+  .compare-row:last-child { min-height: 30px; }
+  .compare-row b { font: 600 1.02rem/1.25 var(--display); color: var(--ink); }
+  .compare-row span { display: grid; place-items: center; font-size: 13px; color: var(--soft); white-space: nowrap; }
+  .compare-row img { display: block; }
+
+  .web-icons { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 14px 0 0; }
+  .web-icons a { padding: 3px 0; }
+  .web-icons a:hover { color: var(--hover); }
+
+  .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .examples img { display: block; width: 100%; height: auto; border-radius: var(--r); background: var(--ice); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+  .colors { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; margin: 0; padding: 0; }
+  .colors li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 10px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--surface); }
+  .colors b { display: block; font: 600 1.02rem/1.25 var(--display); color: var(--ink); }
+  .colors code { font-size: 13.5px; color: var(--soft); }
+  .colors :global(.copy) { width: 36px; height: 36px; }
+  .swatch { display: block; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); forced-color-adjust: none; }
+
+  /* Sier hva som ble kopiert. Elementet er alltid på siden, så skjermlesere leser opp teksten når den kommer. */
+  .copy-status { position: fixed; left: 50%; bottom: 20px; z-index: 50; width: max-content; max-width: min(640px, calc(100vw - 32px)); transform: translateX(-50%); }
+  .copy-status:not(:empty) { padding: 11px 18px; border: 1px solid var(--panel-rule); border-radius: 12px; background: var(--panel); box-shadow: 0 10px 30px rgba(8, 16, 28, .35); color: #fff; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+
+  @media (max-width: 900px) {
+    .try { grid-template-columns: minmax(0, 1fr); }
+    .stage { min-height: 0; height: 260px; border-right: 0; border-bottom: 1px solid var(--rule); }
+    .columns-3, .columns-4, .colors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* Den siste av et odde antall fliser får hele bredden */
+    .tiles > :global(:last-child:nth-child(odd)) { grid-column: 1 / -1; }
+    .tiles > :global(:last-child:nth-child(odd) .preview) { aspect-ratio: 5 / 2; }
+  }
+  @media (max-width: 620px) {
+    .tiles { gap: 10px; }
+    .try-side { padding: 18px 16px 16px; }
+    .try-address { flex-direction: column; align-items: stretch; padding: 14px 16px 16px; }
+    .examples { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .colors { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .compare { padding: 14px 12px 8px; }
+    .compare-row { grid-template-columns: minmax(0, 1fr) 56px 42px 36px 42px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .stage { transition: none; } }
+  @media (forced-colors: active) {
+    fieldset input:checked + span { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+  }
+  @media print { .jump, .try, .copy-status { display: none; } }
+</style>

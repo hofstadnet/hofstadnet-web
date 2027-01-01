@@ -8,7 +8,8 @@
           { "not": { "href_matches": "/api/*" } },
           { "not": { "href_matches": "/pagefind/*" } },
           { "not": { "href_matches": "/*.xml" } },
-          { "not": { "selector_matches": "[target=_blank]" } }
+          { "not": { "selector_matches": "[target=_blank]" } },
+          { "not": { "selector_matches": "[download]" } }
         ]
       },
       "eagerness": "moderate"

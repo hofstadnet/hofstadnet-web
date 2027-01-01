@@ -24,3 +24,4 @@ ble tatt, står i git-historikken.
 | [0013](0013-shared-privacy-page.md) | Én felles personvernside for alle sidene | Erstattet av [0015](0015-privacy-page-for-the-blog-only.md) |
 | [0014](0014-shared-theme-cookie.md) | Valget av lys eller mørk visning som informasjonskapsel på hele domenet | Vedtatt |
 | [0015](0015-privacy-page-for-the-blog-only.md) | Personvernsiden gjelder bare bloggen | Vedtatt |
+| [0016](0016-logo-page.md) | Logosiden er åpen, men skjult, og logofilene har faste adresser | Vedtatt |

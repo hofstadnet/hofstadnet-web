@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+import CopyButton from './CopyButton.astro';
+import { canLinkTo, type LogoSection, type LogoVersion } from '../lib/logos';
+import { t, type Lang } from '../i18n';
+// Én variant av logoen på logosiden: bildet på flaten den er laget for, navnet og filene. Prøvefeltet øverst på siden
+// finner varianten og filene her (data-try-as), så adressene står bare ett sted.
+interface Props { lang: Lang; section: LogoSection; version: LogoVersion; }
+const { lang, section, version } = Astro.props;
+const text = t(lang).logo;
+const name = text.versions[version.name];
+const fullName = `${text.sections[section.id].name}: ${name}`;
+---
+<li class="logo-tile" data-try-as={version.tryAs}>
+  <div class:list={['preview', section.shape]} data-surface={version.surface}>
+    {/* Navnet under sier det samme som en alt-tekst ville gjort */}
+    <img src={version.image} alt="" width={version.width} height={version.height} loading="lazy" />
+  </div>
+  <div class="about-file">
+    <h3>{name}</h3>
+    <div class="files">
+      {version.files.map((f) => (
+        <span class="file">
+          <a href={f.path} download aria-label={text.downloadLabel(f.label, fullName)} data-file={f.label}><Icon name="down" class="down-icon" />{f.label}</a>
+          {canLinkTo(f.path) && <CopyButton value={new URL(f.path, Astro.site).href} label={text.copyFileLabel(f.label, fullName)} title={text.copyAddress} />}
+        </span>
+      ))}
+    </div>
+  </div>
+</li>
+
+<style>
+  .logo-tile { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--rule); border-radius: var(--r); background: var(--surface); overflow: hidden; }
+  /* Feltet følger bredden på flisen, og bildet følger feltet, så de samme reglene gjelder på mobil og pc */
+  .preview { position: relative; aspect-ratio: 1; border-bottom: 1px solid var(--rule); }
+  .preview img { position: absolute; inset: 0; margin: auto; width: 76%; height: 76%; object-fit: contain; }
+  .wide { aspect-ratio: 5 / 2; }
+  .medium, .round { aspect-ratio: 3 / 2; }
+  .icon { aspect-ratio: 5 / 2; }
+  .banner { aspect-ratio: 16 / 9; }
+  .banner img { width: 88%; height: auto; }
+  /* Profilbilder og mikroikoner har egen bakgrunn. En tynn ring viser hvor de slutter når den er lik bakgrunnen på siden. */
+  .round img { width: auto; aspect-ratio: 1; border-radius: 50%; }
+  .icon img { width: 64px; height: 64px; border-radius: 12px; }
+  .round img, .icon img, .banner img { box-shadow: 0 0 0 1px var(--rule); }
+
+  .about-file { display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; padding: 12px 14px 14px; }
+  h3 { font-size: 1.05rem; line-height: 1.25; }
+  .files { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* Nedlasting og kopiering i samme pille. Bredden er fast, så ingenting flytter seg når kopieringsknappen kommer. */
+  .file { display: flex; flex: 1 1 104px; max-width: 150px; min-height: 36px; border: 1px solid var(--rule); border-radius: 999px; font-size: 14px; }
+  .file:hover { border-color: var(--soft); }
+  .file a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 8px; border-radius: 999px; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .file a:hover { color: var(--hover); }
+  .file a :global(.down-icon) { width: 15px; height: 15px; flex: none; }
+  .file :global(.copy) { flex: none; width: 36px; border-left: 1px solid var(--rule); border-radius: 0 999px 999px 0; }
+
+  @media (max-width: 620px) {
+    .medium, .round { aspect-ratio: 1; }
+    .icon { aspect-ratio: 3 / 2; }
+    .about-file { padding: 10px 10px 12px; }
+    .file { max-width: none; }
+  }
+  /* På de smaleste skjermene er det ikke plass til både pilen og kopieringsknappen i pillen */
+  @media (max-width: 350px) { .file a :global(.down-icon) { display: none; } }
+</style>

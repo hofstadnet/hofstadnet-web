@@ -31,9 +31,11 @@ const usedAreas = new Set(
     .flatMap((fm) => (fm.match(/^areas:\s*\[([^\]]*)\]/m)?.[1] ?? '').split(',').map((id) => id.trim().replace(/^["']|["']$/g, ''))),
 );
 const emptyAreas = new Set(areaIds.filter((id) => !usedAreas.has(id)).flatMap((id) => [urls('nb').area(id), urls('en').area(id)]));
+// Logosiden er åpen for den som har adressen, men skal ikke i søkemotorer (beslutning 0016). Den har også «noindex».
+const hiddenPages = new Set(['/en/404/', urls('nb').logo, urls('en').logo]);
 const inSitemap = (page) => {
   const { pathname } = new URL(page);
-  return pathname !== '/en/404/' && !emptyAreas.has(pathname);
+  return !hiddenPages.has(pathname) && !emptyAreas.has(pathname);
 };
 
 // Hver side i nettstedskartet får lastmod (innlegg) og lenker til den samme siden på begge språk (hreflang),

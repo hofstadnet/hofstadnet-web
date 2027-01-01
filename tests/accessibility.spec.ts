@@ -294,7 +294,7 @@ test('personvernsiden handler bare om bloggen, og gamle lenker til app-avsnitten
   await page.goto('/personvern/#flylogg');
   await page.waitForURL('https://app.hofstad.net/personvern/#flylogg');
   await page.goto('/en/privacy/#felles');
-  await page.waitForURL('https://app.hofstad.net/privacy/#felles');
+  await page.waitForURL('https://app.hofstad.net/personvern/#felles');
 });
 
 test('flystatusen: et svar som er sjekket for lenge siden, vises som ukjent', async ({ page }) => {

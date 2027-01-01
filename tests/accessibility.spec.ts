@@ -284,23 +284,17 @@ test('valget deles med de andre sidene på domenet (hn_visning)', async ({ page,
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
-test('«Mer» lenker til Flylogg, Været og Status, og lukkes med Esc', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/');
-  const more = page.locator('[data-more]');
-  await more.locator('summary').click();
-  const links = more.locator('.more-panel a');
-  await expect(links).toHaveCount(3);
-  expect(await links.evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href))).toEqual([
-    'https://flights.hofstad.net/', 'https://wx.hofstad.net/', 'https://status.hofstad.net/',
-  ]);
-  // Panelet er helt innenfor skjermen
-  const box = await more.locator('.more-panel').boundingBox();
-  expect(box!.x).toBeGreaterThanOrEqual(0);
-  expect(box!.x + box!.width).toBeLessThanOrEqual(375);
-  await page.keyboard.press('Escape');
-  await expect(more).not.toHaveAttribute('open', '');
-  await expect(more.locator('summary')).toBeFocused();
+test('personvernsiden handler bare om bloggen, og gamle lenker til app-avsnittene sendes videre', async ({ page }) => {
+  for (const path of ['/personvern/', '/en/privacy/']) {
+    await page.goto(path);
+    const html = await page.locator('main').innerHTML();
+    for (const word of ['Flylogg', 'Været', 'app.hofstad', 'flights.', 'wx.', 'Konto']) expect(html).not.toContain(word);
+  }
+  await page.route('https://app.hofstad.net/**', (r) => r.fulfill({ body: 'app' }));
+  await page.goto('/personvern/#flylogg');
+  await page.waitForURL('https://app.hofstad.net/personvern/#flylogg');
+  await page.goto('/en/privacy/#felles');
+  await page.waitForURL('https://app.hofstad.net/privacy/#felles');
 });
 
 test('flystatusen: et svar som er sjekket for lenge siden, vises som ukjent', async ({ page }) => {

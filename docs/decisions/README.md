@@ -21,5 +21,6 @@ ble tatt, står i git-historikken.
 | [0010](0010-monitoring-from-cloudflare.md) | Overvåking med cron i Workeren | Vedtatt |
 | [0011](0011-flight-totals-from-flylogg.md) | Flytall fra Flylogg, som summer | Erstattet av [0012](0012-no-flight-statistics.md) |
 | [0012](0012-no-flight-statistics.md) | Ingen flystatistikk på hofstad.net | Vedtatt |
-| [0013](0013-shared-privacy-page.md) | Én felles personvernside for alle sidene | Vedtatt |
+| [0013](0013-shared-privacy-page.md) | Én felles personvernside for alle sidene | Erstattet av [0015](0015-privacy-page-for-the-blog-only.md) |
 | [0014](0014-shared-theme-cookie.md) | Valget av lys eller mørk visning som informasjonskapsel på hele domenet | Vedtatt |
+| [0015](0015-privacy-page-for-the-blog-only.md) | Personvernsiden gjelder bare bloggen | Vedtatt |

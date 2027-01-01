@@ -156,6 +156,10 @@ krever godkjenning. Repoet har ingen secrets.
   [hofstadnet/guidelines](https://github.com/hofstadnet/guidelines/blob/main/github-security.md#automatisk-merge).
   `wrangler` er med, fordi bygget pakker Workeren med den uten å publisere. OpenTofu-provideren (endrer Cloudflare)
   og major-versjoner merges manuelt.
+- `npm install` velger bare versjoner som har vært ute i minst 7 dager, også for underavhengigheter
+  (`min-release-age` i `.npmrc`). Sikkerhetsoppdateringer fra Dependabot venter ikke, og `npm ci` installerer låsefilen
+  som den er. Haster en sikkerhetsrettelse som legges inn for hånd, unntas bare den pakken, med
+  `--min-release-age-exclude=<pakke>`. Grensen krever npm 11.10 eller nyere, og unntaket npm 11.17.
 - Arbeidsflyter har bare lesetilgang som utgangspunkt og `persist-credentials: false`. Jobber som trenger mer, ber om
   det selv.
 - Ingen arbeidsflyt bruker `pull_request_target`, som GitHub blokkerer i offentlige repoer. Automatisk merge av

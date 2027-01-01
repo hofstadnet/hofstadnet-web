@@ -24,7 +24,7 @@ utenfor omfanget, med mindre de fører til et konkret angrep.
   sletting av `main` er blokkert.
 - Actions er låst til commit-SHA. npm-pakker installeres fra låsefilen uten installasjonsskript, og bygget stopper
   hvis en pakke mangler gyldig signatur fra registeret.
-- Dependabot foreslår oppdateringer månedlig, med en ventetid på 7 dager.
+- Dependabot foreslår oppdateringer månedlig, med en ventetid på 7 dager. `npm install` har samme ventetid.
 - Arbeidsflyter har bare lesetilgang som standard og bruker `persist-credentials: false`.
 - Repoet har ingen hemmeligheter. Tokenene ligger i to GitHub-miljøer som bare tillater `main`: lesetokenene i
   `tofu-plan`, og tokenene som kan endre Cloudflare, i `cloudflare`, som krever godkjenning.

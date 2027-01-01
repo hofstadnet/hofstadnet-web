@@ -17,21 +17,21 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/mdx": "8.1.6",
+    "@astrojs/mdx": "8.2.1",
     "@astrojs/rss": "4.0.20",
-    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/sitemap": "3.7.8",
     "@fontsource/barlow-semi-condensed": "5.3.1",
-    "astro": "7.4.14",
-    "sharp": "0.35.5"
+    "astro": "7.5.3",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@lhci/cli": "0.18.0",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.1",
     "pagefind": "1.6.0",
     "typescript": "6.0.3",
-    "wrangler": "4.171.0"
+    "wrangler": "4.177.0"
   },
   "overrides": {
     "miniflare": {

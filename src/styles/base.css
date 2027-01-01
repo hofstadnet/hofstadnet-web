@@ -112,7 +112,7 @@ html[data-status="air"] .status .dot { background: var(--orange); animation: pin
   .hero header.top nav a.search-button { border-color: rgba(255, 255, 255, .4); color: #fff; }
 }
 /* Telefoner (til og med 460 px, også de store): logo og meny på én linje. «Lenker» skjules (til 500 px), fordi
-   lenkene ligger rett under flystatusen på forsiden, og menyen med «Mer» ellers blir bredere enn skjermen. */
+   lenkene ligger rett under flystatusen på forsiden, og menyen ellers blir bredere enn skjermen. */
 @media (max-width: 460px) {
   .top { column-gap: 6px; }
   .top > a img { height: 30px; }

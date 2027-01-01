@@ -102,7 +102,7 @@ Adresser:
 | `/omrade/<id>/` | `/en/area/<navn>/` | Innlegg per område. Engelske navn: `air`, `nature`, `water`, `photo-video`, `screen`. Områder uten innlegg vises ikke i menyen og har `noindex`, og kommer fram med det første innlegget. |
 | `/stikkord/` og `/stikkord/<stikkord>/` | `/en/tags/` og `/en/tags/<stikkord>/` | Innlegg per stikkord. Stikkordene er ulike på hvert språk. |
 | `/sok/` | `/en/search/` | Søk uten JavaScript, brukt av 404-siden og søkefeltet i Google |
-| `/personvern/` | `/en/privacy/` | Personvernet for hofstad.net, Flylogg, Været og Status, med ett avsnitt per side ([0013](decisions/0013-shared-privacy-page.md)) |
+| `/personvern/` | `/en/privacy/` | Personvernet for bloggen. Appen har sin egen side, og gamle lenker til app-avsnittene sendes dit ([0015](decisions/0015-privacy-page-for-the-blog-only.md)) |
 | `/rss.xml` | `/en/rss.xml` | RSS med hele innleggene |
 | `/404.html` | `/en/404.html` | Vises for ukjente adresser. Cloudflare leverer den nærmeste, så adresser under `/en/` får den engelske. Har `noindex` og ingen canonical. |
 | `/sitemap-index.xml` | | Nettstedskart for begge språk, med `lastmod` og lenker mellom språkversjonene |
@@ -170,8 +170,8 @@ Siden er på norsk (`lang="nb"`) på rot og på engelsk (`lang="en"`) under `/en
 - **Innlegg:** engelske versjoner ligger i `src/content/posts-en/` med samme filnavn, og har bare tittel, ingress,
   alt-tekst, stikkord og tekst. Resten hentes fra det norske innlegget (`getPosts` i `src/lib/posts.ts`). Engelske
   innlegg og lister finnes bare for oversatte innlegg.
-- **«Mer» og lys/mørk:** «Mer» i toppmenyen lenker til Flylogg, Været og Status, som har lenker hit og til hverandre i
-  sine menyer. Mørk visning er standard, og valget deles med de andre sidene i informasjonskapselen `hn_visning`
+- **Lys/mørk:** bloggen har ingen meny til de andre sidene på domenet ([0015](decisions/0015-privacy-page-for-the-blog-only.md)).
+  Mørk visning er standard, og valget deles med de andre sidene i informasjonskapselen `hn_visning`
   ([0014](decisions/0014-shared-theme-cookie.md)).
 - **Språkvelger:** «EN» eller «NO» ved siden av lys/mørk-knappen lenker til den samme siden på det andre språket.
   Uten oversettelse lenker den til arkivet (innlegg), oversikten over stikkord (enkeltstikkord) eller forsiden (404).
@@ -203,6 +203,7 @@ konsekvenser og alternativene som ble vurdert.
 | [0008](decisions/0008-no-pull-request-target.md) | Ingen `pull_request_target`, og automatisk merge av Dependabot på `pull_request` |
 | [0009](decisions/0009-flylogg-pages-in-flylogg.md) | Sidene for Flylogg ligger i Flylogg |
 | [0014](decisions/0014-shared-theme-cookie.md) | Valget av lys eller mørk visning som informasjonskapsel på hele domenet |
+| [0015](decisions/0015-privacy-page-for-the-blog-only.md) | Personvernsiden gjelder bare bloggen, appen har sin egen |
 
 ### Videre utvikling
 

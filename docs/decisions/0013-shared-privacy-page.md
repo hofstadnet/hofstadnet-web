@@ -1,6 +1,7 @@
 # 0013: Én felles personvernside for alle sidene
 
-- **Status:** Vedtatt. Erstatter delen om personvern i [0009](0009-flylogg-pages-in-flylogg.md).
+- **Status:** Erstattet av [0015](0015-privacy-page-for-the-blog-only.md). Erstattet delen om personvern i
+  [0009](0009-flylogg-pages-in-flylogg.md).
 
 ## Bakgrunn
 Hofstad.NET, Flylogg, Været og Status deler domene, innlogging (Cloudflare Access og hintet `hn_innlogget`) og

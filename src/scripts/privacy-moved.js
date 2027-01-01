@@ -4,6 +4,6 @@
 const MOVED = ['felles', 'flylogg', 'vaeret', 'luftrom', 'status', 'kunnskap'];
 const id = location.hash.slice(1);
 if (MOVED.includes(id)) {
-  const path = location.pathname.startsWith('/en/') ? '/privacy/' : '/personvern/';
-  location.replace(`https://app.hofstad.net${path}#${id}`);
+  // Appen har bare norsk personvernside, også for lenker fra den engelske siden her
+  location.replace(`https://app.hofstad.net/personvern/#${id}`);
 }
